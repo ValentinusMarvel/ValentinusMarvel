@@ -1,0 +1,90 @@
+{
+  "updated_date": "2026-12-12",
+  "total_contributions": 740,
+  "total_commits": 662,
+  "total_prs": 71,
+  "repo_count": 8,
+  "total_stars": 2,
+  "followers": 5,
+  "current_streak": 2,
+  "longest_streak": 9,
+  "weekly_16": [
+    6,
+    10,
+    8,
+    63,
+    31,
+    8,
+    4,
+    5,
+    12,
+    0,
+    1,
+    0,
+    174,
+    0,
+    4,
+    1
+  ],
+  "top_languages": [
+    {
+      "name": "C#",
+      "bytes": 617292,
+      "pct": 21.367362790884435,
+      "color": "#34D399"
+    },
+    {
+      "name": "TypeScript",
+      "bytes": 542030,
+      "pct": 18.762193019742828,
+      "color": "#818CF8"
+    },
+    {
+      "name": "PHP",
+      "bytes": 541515,
+      "pct": 18.744366461424715,
+      "color": "#A78BFA"
+    },
+    {
+      "name": "Python",
+      "bytes": 513024,
+      "pct": 17.75815971765501,
+      "color": "#38BDF8"
+    },
+    {
+      "name": "JavaScript",
+      "bytes": 269434,
+      "pct": 9.32637070656862,
+      "color": "#FBBF24"
+    },
+    {
+      "name": "CSS",
+      "bytes": 162017,
+      "pct": 5.608166017526103,
+      "color": "#60A5FA"
+    },
+    {
+      "name": "Java",
+      "bytes": 146762,
+      "pct": 5.080119129870112,
+      "color": "#FB923C"
+    },
+    {
+      "name": "ShaderLab",
+      "bytes": 96874,
+      "pct": 3.353262156328186,
+      "color": "#F472B6"
+    }
+  ],
+  "repo_stars": {
+    "projek-jarkom": 0,
+    "mindpath": 1,
+    "ShrimpQuest": 0,
+    "Projek-Keamanan-Informasi": 0,
+    "tugas-git-245150201111027": 0,
+    "snake-arena-microservices": 1,
+    "anatomy-xr": 0,
+    "itch-profile": 0
+  },
+  "has_private_scope": true
+}

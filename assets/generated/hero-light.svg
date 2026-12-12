@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="252" viewBox="0 0 880 252" role="img" aria-label="Valentinus Marvel — Multidisciplinary Builder — AI &amp; Privacy ML · Full-Stack &amp; WebXR · Indie Game Dev">
+  <defs>
+    <clipPath id="hero-clip">
+      <rect x="0.5" y="0.5" width="879" height="251" rx="20"/>
+    </clipPath>
+    <pattern id="dot-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#CBD5E1" opacity="0.55"/>
+    </pattern>
+    <radialGradient id="orb1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb3" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb4" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FB7185" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FB7185" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0891B2"/>
+      <stop offset="50%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <style>
+      @keyframes driftA {
+        0%, 100% { transform: translate(0px, 0px) scale(1); }
+        50% { transform: translate(28px, -16px) scale(1.08); }
+      }
+      @keyframes driftB {
+        0%, 100% { transform: translate(0px, 0px) scale(1); }
+        50% { transform: translate(-24px, 18px) scale(1.06); }
+      }
+      @keyframes driftC {
+        0%, 100% { transform: translate(0px, 0px) scale(1); }
+        50% { transform: translate(18px, 14px) scale(1.1); }
+      }
+      @keyframes pulseDot {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+      .orb-a { animation: driftA 11s ease-in-out infinite; transform-origin: 180px 60px; }
+      .orb-b { animation: driftB 13s ease-in-out infinite; transform-origin: 690px 80px; }
+      .orb-c { animation: driftC 15s ease-in-out infinite; transform-origin: 500px 220px; }
+      .pulse { animation: pulseDot 2.4s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#hero-clip)">
+    <rect width="880" height="252" fill="#FFFFFF"/>
+    <rect width="880" height="252" fill="url(#dot-grid)"/>
+    <circle class="orb-a" cx="160" cy="45" r="240" fill="url(#orb1)"/>
+    <circle class="orb-b" cx="715" cy="58" r="260" fill="url(#orb2)"/>
+    <circle class="orb-c" cx="480" cy="235" r="220" fill="url(#orb3)"/>
+    <circle cx="820" cy="220" r="160" fill="url(#orb4)"/>
+    <rect x="0" y="0" width="880" height="4" fill="url(#accent-line)"/>
+  </g>
+
+  <rect x="0.5" y="0.5" width="879" height="251" rx="20" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Top Status Row -->
+  <g transform="translate(36, 28)">
+    <rect width="248.8" height="26" rx="13" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+    <circle class="pulse" cx="14" cy="13" r="4" fill="#059669"/>
+    <text x="25" y="16.8" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="600" letter-spacing="0.4" fill="#059669">BUILDING AI, 3D WEB &amp; INDIE GAMES</text>
+  </g>
+
+  <g transform="translate(552.0, 28)">
+    <rect width="292.0" height="26" rx="13" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="146.0" y="16.8" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="500" fill="#475569">@ValentinusMarvel  ·  740 contribs / yr</text>
+  </g>
+
+  <!-- Main Display Name -->
+  <text x="36" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-0.8" fill="#0F172A">Valentinus Marvel</text>
+  <rect x="36" y="128" width="136" height="4" rx="2" fill="url(#accent-line)"/>
+
+  <!-- Crisp Subtitle -->
+  <text x="36" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#475569">Multidisciplinary Builder — AI &amp; Privacy ML · Full-Stack &amp; WebXR · Indie Game Dev</text>
+
+  <!-- Discipline Chips -->
+  <g transform="translate(36.0,196.0)"><rect width="210.7" height="30" rx="15" fill="#ECFEFF" stroke="#A5F3FC" stroke-width="1"/><circle cx="14" cy="15" r="3.5" fill="#0891B2"/><text x="25" y="19.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#0891B2">Deep Learning &amp; Privacy ML</text></g><g transform="translate(256.7,196.0)"><rect width="257.8" height="30" rx="15" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1"/><circle cx="14" cy="15" r="3.5" fill="#7C3AED"/><text x="25" y="19.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#7C3AED">Full-Stack, Microservices &amp; WebXR</text></g><g transform="translate(524.5,196.0)"><rect width="224.2" height="30" rx="15" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/><circle cx="14" cy="15" r="3.5" fill="#059669"/><text x="25" y="19.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#059669">Unity 2D/3D &amp; Custom Shaders</text></g>
+</svg>
