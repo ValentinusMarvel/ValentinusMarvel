@@ -1,9 +1,9 @@
 {
   "updated_date": "2026-12-12",
-  "total_contributions": 745,
-  "total_commits": 629,
+  "total_contributions": 747,
+  "total_commits": 630,
   "total_prs": 104,
-  "repo_count": 9,
+  "repo_count": 10,
   "total_stars": 2,
   "followers": 5,
   "current_streak": 2,
@@ -24,48 +24,48 @@
     174,
     0,
     4,
-    6
+    8
   ],
   "top_languages": [
     {
       "name": "C#",
       "bytes": 617292,
-      "pct": 21.097731990051503
+      "pct": 20.399192217209105
+    },
+    {
+      "name": "TypeScript",
+      "bytes": 615107,
+      "pct": 20.326986138085122
     },
     {
       "name": "Python",
       "bytes": 548012,
-      "pct": 18.729888453652574
-    },
-    {
-      "name": "TypeScript",
-      "bytes": 542030,
-      "pct": 18.525436374629212
+      "pct": 18.10974729194157
     },
     {
       "name": "PHP",
       "bytes": 541515,
-      "pct": 18.507834766354886
+      "pct": 17.895045737676803
     },
     {
       "name": "JavaScript",
       "bytes": 269434,
-      "pct": 9.208682958806426
+      "pct": 8.903786143108153
     },
     {
       "name": "CSS",
-      "bytes": 163950,
-      "pct": 5.603463449662305
+      "bytes": 191065,
+      "pct": 6.313983756441129
     },
     {
       "name": "Java",
       "bytes": 146762,
-      "pct": 5.016014045741624
+      "pct": 4.849935278898872
     },
     {
       "name": "ShaderLab",
       "bytes": 96874,
-      "pct": 3.310947961101471
+      "pct": 3.2013234366392482
     }
   ],
   "repo_stars": {
@@ -77,7 +77,8 @@
     "snake-arena-microservices": 1,
     "anatomy-xr": 0,
     "itch-profile": 0,
-    "ValentinusMarvel": 0
+    "ValentinusMarvel": 0,
+    "valentinusmarvel.github.io": 0
   },
   "has_private_scope": true,
   "grid_weeks": 53,

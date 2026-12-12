@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="286" height="54" viewBox="0 0 286 54" role="img" aria-label="Email">
-  <rect x="0.75" y="0.75" width="284.5" height="52.5" rx="2" fill="#F4F1EA" stroke="#141413" stroke-width="1.5"/>
-  <rect x="1" y="1" width="44" height="52" fill="#D93829"/>
-  <line x1="45" y1="1" x2="45" y2="53" stroke="#141413" stroke-width="1"/>
-  <g transform="translate(13,13)" stroke="#FAF8F4" stroke-width="1.6" fill="none" stroke-linecap="square"><rect x="1" y="3" width="16" height="12"/><polyline points="1.5,4 9,10 16.5,4"/></g>
-  <text x="58" y="23" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#141413">Email</text>
-  <text x="58" y="40" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.2" fill="#4A4944">valentinus.marvel06@gmail.com</text>
-  <text x="272" y="31" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#141413">&#8599;</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="212" height="54" viewBox="0 0 212 54" role="img" aria-label="Email">
+  <rect x="0.75" y="0.75" width="210.5" height="52.5" rx="2" fill="#F4F1EA" stroke="#141413" stroke-width="1.5"/>
+  <rect x="1" y="1" width="40" height="52" fill="#D93829"/>
+  <line x1="41" y1="1" x2="41" y2="53" stroke="#141413" stroke-width="1"/>
+  <g transform="translate(11,13)" stroke="#FAF8F4" stroke-width="1.6" fill="none" stroke-linecap="square"><rect x="1" y="3" width="16" height="12"/><polyline points="1.5,4 9,10 16.5,4"/></g>
+  <text x="52" y="23" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#141413">Email</text>
+  <text x="52" y="39.5" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.6" fill="#4A4944">valentinus.marvel06</text>
+  <text x="201" y="30.5" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#141413">&#8599;</text>
 </svg>

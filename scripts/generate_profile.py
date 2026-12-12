@@ -645,16 +645,24 @@ def render_masthead(config: dict[str, Any], metrics: dict[str, Any], mode: str) 
 
 
 def link_glyph(link_id: str, color: str) -> str:
+    if link_id == "portfolio":
+        return (
+            f'<g transform="translate(11,13)" stroke="{color}" stroke-width="1.6" fill="none" stroke-linecap="square">'
+            f'<polygon points="9,1.5 16.5,5.5 16.5,12.5 9,16.5 1.5,12.5 1.5,5.5"/>'
+            f'<polyline points="1.5,5.5 9,9.5 16.5,5.5"/>'
+            f'<line x1="9" y1="9.5" x2="9" y2="16.5"/>'
+            f"</g>"
+        )
     if link_id == "email":
         return (
-            f'<g transform="translate(13,13)" stroke="{color}" stroke-width="1.6" fill="none" stroke-linecap="square">'
+            f'<g transform="translate(11,13)" stroke="{color}" stroke-width="1.6" fill="none" stroke-linecap="square">'
             f'<rect x="1" y="3" width="16" height="12"/>'
             f'<polyline points="1.5,4 9,10 16.5,4"/>'
             f"</g>"
         )
     if link_id == "itch":
         return (
-            f'<g transform="translate(13,13)" stroke="{color}" stroke-width="1.6" fill="none" stroke-linecap="square">'
+            f'<g transform="translate(11,13)" stroke="{color}" stroke-width="1.6" fill="none" stroke-linecap="square">'
             f'<rect x="1" y="4" width="16" height="10" rx="2"/>'
             f'<line x1="5.5" y1="7" x2="5.5" y2="11"/><line x1="3.5" y1="9" x2="7.5" y2="9"/>'
             f'<circle cx="12.5" cy="8.2" r="1" fill="{color}" stroke="none"/>'
@@ -662,7 +670,7 @@ def link_glyph(link_id: str, color: str) -> str:
             f"</g>"
         )
     return (
-        f'<g transform="translate(13,13)" stroke="{color}" stroke-width="1.8" fill="none" stroke-linecap="square">'
+        f'<g transform="translate(11,13)" stroke="{color}" stroke-width="1.8" fill="none" stroke-linecap="square">'
         f'<line x1="4" y1="2.5" x2="4" y2="15.5"/>'
         f'<polyline points="13.5,3 5.5,9 14,15.5"/>'
         f"</g>"
@@ -673,31 +681,44 @@ def render_connect_button(link: dict[str, Any], mode: str) -> str:
     t = THEMES[mode]
     acc = t["accents"][link["accent"]]
     surf = link.get("surface", "paper")
-    if surf == "invert":
+    if surf == "crimson":
+        bg = acc["bg"]
+        fg = acc["fg"]
+        sub = acc["sub"]
+        icon_bg = t["invert_bg"]
+        icon_fg = t["invert_fg"]
+        border = t["rule"]
+    elif surf == "invert":
         bg = t["invert_bg"]
         fg = t["invert_fg"]
         sub = t["invert_sub"]
+        icon_bg = acc["bg"]
+        icon_fg = acc["fg"]
         border = t["rule"]
     elif surf == "paper_alt":
         bg = t["paper_alt"]
         fg = t["ink"]
         sub = t["ink_sub"]
+        icon_bg = acc["bg"]
+        icon_fg = acc["fg"]
         border = t["rule"]
     else:
         bg = t["paper"]
         fg = t["ink"]
         sub = t["ink_sub"]
+        icon_bg = acc["bg"]
+        icon_fg = acc["fg"]
         border = t["rule"]
 
-    w, h = 286, 54
+    w, h = 212, 54
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(link['label'])}">
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="2" fill="{bg}" stroke="{border}" stroke-width="1.5"/>
-  <rect x="1" y="1" width="44" height="{h - 2}" fill="{acc['bg']}"/>
-  <line x1="45" y1="1" x2="45" y2="{h - 1}" stroke="{border}" stroke-width="1"/>
-  {link_glyph(link['id'], acc['fg'])}
-  <text x="58" y="23" font-family="{FONT_SANS}" font-size="13" font-weight="700" fill="{fg}">{esc(link['label'])}</text>
-  <text x="58" y="40" font-family="{FONT_MONO}" font-size="10.2" fill="{sub}">{esc(link['sub'])}</text>
-  <text x="{w - 14}" y="31" text-anchor="end" font-family="{FONT_SANS}" font-size="14" font-weight="700" fill="{fg}">&#8599;</text>
+  <rect x="1" y="1" width="40" height="{h - 2}" fill="{icon_bg}"/>
+  <line x1="41" y1="1" x2="41" y2="{h - 1}" stroke="{border}" stroke-width="1"/>
+  {link_glyph(link['id'], icon_fg)}
+  <text x="52" y="23" font-family="{FONT_SANS}" font-size="13" font-weight="700" fill="{fg}">{esc(link['label'])}</text>
+  <text x="52" y="39.5" font-family="{FONT_MONO}" font-size="9.6" fill="{sub}">{esc(link['sub'])}</text>
+  <text x="{w - 11}" y="30.5" text-anchor="end" font-family="{FONT_SANS}" font-size="13.5" font-weight="700" fill="{fg}">&#8599;</text>
 </svg>
 """
 

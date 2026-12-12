@@ -35,9 +35,17 @@
   ],
   "links": [
     {
+      "id": "portfolio",
+      "label": "Portfolio",
+      "sub": "3D Interactive Site",
+      "url": "https://valentinusmarvel.github.io",
+      "accent": "crimson",
+      "surface": "crimson"
+    },
+    {
       "id": "email",
       "label": "Email",
-      "sub": "valentinus.marvel06@gmail.com",
+      "sub": "valentinus.marvel06",
       "url": "mailto:valentinus.marvel06@gmail.com",
       "accent": "crimson",
       "surface": "paper"
@@ -45,7 +53,7 @@
     {
       "id": "itch",
       "label": "itch.io",
-      "sub": "valentinusmarvel.itch.io",
+      "sub": "Indie Games",
       "url": "https://valentinusmarvel.itch.io",
       "accent": "jade",
       "surface": "invert"

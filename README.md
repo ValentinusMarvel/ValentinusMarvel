@@ -7,25 +7,32 @@
 </p>
 
 <p align="center">
+  <a href="https://valentinusmarvel.github.io">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/btn-portfolio-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/generated/btn-portfolio-light.svg" />
+      <img alt="Interactive 3D Portfolio" src="./assets/generated/btn-portfolio-light.svg" width="23.8%" />
+    </picture>
+  </a>&nbsp;
   <a href="mailto:valentinus.marvel06@gmail.com">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/btn-email-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./assets/generated/btn-email-light.svg" />
-      <img alt="Email Valentinus Marvel" src="./assets/generated/btn-email-light.svg" width="32%" />
+      <img alt="Email Valentinus Marvel" src="./assets/generated/btn-email-light.svg" width="23.8%" />
     </picture>
   </a>&nbsp;
   <a href="https://valentinusmarvel.itch.io">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/btn-itch-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./assets/generated/btn-itch-light.svg" />
-      <img alt="Valentinus Marvel on itch.io" src="./assets/generated/btn-itch-light.svg" width="32%" />
+      <img alt="Valentinus Marvel on itch.io" src="./assets/generated/btn-itch-light.svg" width="23.8%" />
     </picture>
   </a>&nbsp;
   <a href="https://www.kaggle.com/valentinusmarvel06">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/btn-kaggle-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./assets/generated/btn-kaggle-light.svg" />
-      <img alt="Valentinus Marvel on Kaggle" src="./assets/generated/btn-kaggle-light.svg" width="32%" />
+      <img alt="Valentinus Marvel on Kaggle" src="./assets/generated/btn-kaggle-light.svg" width="23.8%" />
     </picture>
   </a>
 </p>
