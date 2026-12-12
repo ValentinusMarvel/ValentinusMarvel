@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ValentinusMarvel GitHub Profile — Swiss Editorial + Crimson Pop-Ink SVG Engine.
+ValentinusMarvel GitHub Profile: Dynamic Adaptive Dark/Light SVG & Strict-Grid Snake Engine.
 Zero external dependencies (Python 3 standard library only).
 Generates adaptive Dark + Light SVGs including a custom strictly-in-bounds
 53x7 Contribution Snake animation from live GitHub GraphQL telemetry.
