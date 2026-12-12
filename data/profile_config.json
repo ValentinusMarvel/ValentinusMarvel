@@ -97,9 +97,9 @@
       "art": "prism",
       "url": "",
       "lines": [
-        "Interactive 3D & WebXR human",
-        "anatomy exhibition built for",
-        "browser-native spatial study."
+        "Interactive 3D & WebXR",
+        "human anatomy lab built",
+        "for spatial exploration."
       ],
       "tags": ["TypeScript", "WebXR", "Rust", "Docker"]
     },
@@ -115,8 +115,8 @@
       "art": "pond",
       "url": "https://valentinusmarvel.itch.io",
       "lines": [
-        "Mobile 2D shrimp-farming and",
-        "resource sim crafted in Unity",
+        "Mobile 2D shrimp-farming",
+        "& resource sim in Unity",
         "with custom HLSL shaders."
       ],
       "tags": ["C#", "Unity", "HLSL", "2D Sim"]

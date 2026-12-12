@@ -833,29 +833,68 @@ def project_wide_pane(
     )
 
 
-def project_compact_corner(art: str, w: float, color: str) -> str:
+def project_compact_corner(art: str, w: float, color: str, bg: str) -> str:
+    # Rich, prominent right-hand editorial illustration column (x: 204..314, y: 18..156)
+    div_line = f'<line x1="202" y1="20" x2="202" y2="156" stroke="{color}" stroke-opacity="0.22" stroke-width="1"/>'
     if art == "prism":
-        # Fully inset, unclipped 3-tone architectural isometric prism
         return (
-            f'<g transform="translate({w - 86:.1f}, 14)">'
-            f'<polygon points="34,4 64,20 34,36 4,20" fill="{color}" fill-opacity="0.20"/>'
-            f'<polygon points="4,20 34,36 34,68 4,52" fill="{color}" fill-opacity="0.10"/>'
-            f'<polygon points="34,36 64,20 64,52 34,68" fill="{color}" fill-opacity="0.04"/>'
-            f'<polygon points="34,4 64,20 64,52 34,68 4,52 4,20" fill="none" stroke="{color}" stroke-opacity="0.72" stroke-width="1.25" stroke-linejoin="round"/>'
-            f'<polyline points="4,20 34,36 64,20" fill="none" stroke="{color}" stroke-opacity="0.65" stroke-width="1.15" stroke-linejoin="round"/>'
-            f'<line x1="34" y1="36" x2="34" y2="68" stroke="{color}" stroke-opacity="0.65" stroke-width="1.15"/>'
-            f'<polygon points="34,13 50,21.5 34,30 18,21.5" fill="{color}" fill-opacity="0.22" stroke="{color}" stroke-opacity="0.88" stroke-width="0.95" stroke-dasharray="2.5 2" stroke-linejoin="round"/>'
-            f'<circle cx="34" cy="36" r="2" fill="{color}" fill-opacity="0.9"/>'
-            f"</g>"
+            f'<g>'
+            f'{div_line}'
+            f'<g transform="translate(208, 22)">'
+            # Scan base ellipse & Z-axis laser
+            f'<ellipse cx="52" cy="112" rx="42" ry="12" fill="{color}" fill-opacity="0.08" stroke="{color}" stroke-opacity="0.34" stroke-width="1" stroke-dasharray="3 3"/>'
+            f'<line x1="52" y1="6" x2="52" y2="122" stroke="{color}" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="2 3"/>'
+            # Outer exploded spatial wireframe volume
+            f'<polygon points="52,12 92,33 92,82 52,103 12,82 12,33" fill="{color}" fill-opacity="0.06" stroke="{color}" stroke-opacity="0.52" stroke-width="1.15" stroke-linejoin="round"/>'
+            f'<polyline points="12,33 52,54 92,33" fill="none" stroke="{color}" stroke-opacity="0.35" stroke-width="1"/>'
+            # Exploded axial dissection slices L3, L2, L1
+            f'<polygon points="52,66 80,80 52,94 24,80" fill="{color}" fill-opacity="0.14" stroke="{color}" stroke-opacity="0.6" stroke-width="1.05" stroke-linejoin="round"/>'
+            f'<polygon points="52,44 82,59 52,74 22,59" fill="{color}" fill-opacity="0.26" stroke="{color}" stroke-opacity="0.92" stroke-width="1.3" stroke-linejoin="round"/>'
+            f'<polygon points="52,51 66,58 52,65 38,58" fill="{color}" fill-opacity="0.28" stroke="{color}" stroke-opacity="0.9" stroke-width="0.9" stroke-dasharray="2 2"/>'
+            f'<polygon points="52,22 78,35 52,48 26,35" fill="{color}" fill-opacity="0.18" stroke="{color}" stroke-opacity="0.72" stroke-width="1.1" stroke-linejoin="round"/>'
+            # Axis nodes & layer labels
+            f'<circle cx="52" cy="35" r="2.1" fill="{color}"/>'
+            f'<circle cx="52" cy="59" r="2.6" fill="{color}"/>'
+            f'<circle cx="52" cy="80" r="2.1" fill="{color}"/>'
+            f'<line x1="82" y1="59" x2="96" y2="59" stroke="{color}" stroke-opacity="0.68" stroke-width="1"/>'
+            f'<text x="98" y="62" font-family="{FONT_MONO}" font-size="7.8" font-weight="700" fill="{color}" fill-opacity="0.88">L2</text>'
+            f'<line x1="78" y1="35" x2="96" y2="35" stroke="{color}" stroke-opacity="0.45" stroke-width="1"/>'
+            f'<text x="98" y="38" font-family="{FONT_MONO}" font-size="7.8" font-weight="600" fill="{color}" fill-opacity="0.68">L1</text>'
+            f'</g></g>'
         )
-    tiles = ""
-    for r in range(4):
-        for c in range(4):
-            if c + (3 - r) < 2:
-                continue
-            op = 0.72 if (r == 1 and c == 2) else (0.38 if (r + c) % 2 == 0 else 0.16)
-            tiles += f'<rect x="{c * 16}" y="{r * 16}" width="13" height="13" rx="1.5" fill="{color}" fill-opacity="{op}"/>'
-    return f'<g transform="translate({w - 82:.1f}, 14)">{tiles}</g>'
+
+    # pond: rich 2D shrimp-farming basin with HLSL water ripple lines + O2/LV resource gauges
+    depth_map = [
+        [0.12, 0.22, 0.34, 0.26, 0.14],
+        [0.20, 0.42, 0.62, 0.48, 0.22],
+        [0.18, 0.38, 0.56, 0.68, 0.30],
+        [0.12, 0.24, 0.32, 0.26, 0.14],
+    ]
+    cells_svg = "".join(
+        f'<rect x="{8 + c * 18.5:.1f}" y="{10 + r * 17.5:.1f}" width="15.5" height="14.5" rx="1.5" fill="{color}" fill-opacity="{op}"/>'
+        for r, row in enumerate(depth_map)
+        for c, op in enumerate(row)
+    )
+    return (
+        f'<g>'
+        f'{div_line}'
+        f'<g transform="translate(210, 22)">'
+        f'<rect x="2" y="4" width="102" height="80" rx="2" fill="{color}" fill-opacity="0.06" stroke="{color}" stroke-opacity="0.4" stroke-width="1.15"/>'
+        f'{cells_svg}'
+        f'<path d="M 10 38 Q 30 31, 50 38 T 96 38" fill="none" stroke="{bg}" stroke-opacity="0.9" stroke-width="1.5" stroke-linecap="round"/>'
+        f'<path d="M 14 59 Q 36 52, 58 59 T 94 59" fill="none" stroke="{bg}" stroke-opacity="0.74" stroke-width="1.35" stroke-linecap="round"/>'
+        f'<circle cx="52" cy="36" r="3" fill="{bg}"/>'
+        f'<circle cx="71" cy="54" r="2.6" fill="{bg}"/>'
+        f'<circle cx="32" cy="53" r="2" fill="{bg}" fill-opacity="0.85"/>'
+        f'<text x="4" y="99" font-family="{FONT_MONO}" font-size="7.6" font-weight="700" fill="{color}" fill-opacity="0.78">O2</text>'
+        f'<rect x="19" y="93" width="38" height="5" rx="1" fill="{color}" fill-opacity="0.18"/>'
+        f'<rect x="19" y="93" width="30" height="5" rx="1" fill="{color}" fill-opacity="0.78"/>'
+        f'<text x="64" y="99" font-family="{FONT_MONO}" font-size="7.6" font-weight="700" fill="{color}" fill-opacity="0.78">LV</text>'
+        f'<rect x="79" y="93" width="24" height="5" rx="1" fill="{color}" fill-opacity="0.18"/>'
+        f'<rect x="79" y="93" width="17" height="5" rx="1" fill="{color}" fill-opacity="0.78"/>'
+        f'<text x="4" y="116" font-family="{FONT_MONO}" font-size="7.6" font-weight="600" fill="{color}" fill-opacity="0.68">POND SIM / HLSL</text>'
+        f'</g></g>'
+    )
 
 
 def render_project_card(proj: dict[str, Any], metrics: dict[str, Any], mode: str) -> str:
@@ -929,15 +968,16 @@ def render_project_card(proj: dict[str, Any], metrics: dict[str, Any], mode: str
         title_block = f'<text x="22" y="56" font-family="{FONT_SANS}" font-size="18.5" font-weight="800" letter-spacing="-0.4" fill="{fg}">{esc(proj["title"])}</text>'
         desc_y0 = 84
     else:
-        visual_svg = project_compact_corner(proj["art"], w=w, color=art_primary)
+        visual_svg = project_compact_corner(proj["art"], w=w, color=art_primary, bg=bg)
         title_block = (
-            f'<text x="22" y="56" font-family="{FONT_SANS}" font-size="21" font-weight="800" letter-spacing="-0.5" fill="{fg}">{esc(proj["title"])}</text>'
-            f'<text x="22" y="75" font-family="{FONT_SANS}" font-size="12.5" font-weight="600" fill="{sub}">{esc(proj.get("subtitle", ""))}</text>'
+            f'<text x="20" y="54" font-family="{FONT_SANS}" font-size="20" font-weight="800" letter-spacing="-0.5" fill="{fg}">{esc(proj["title"])}</text>'
+            f'<text x="20" y="72" font-family="{FONT_SANS}" font-size="12" font-weight="600" fill="{sub}">{esc(proj.get("subtitle", ""))}</text>'
         )
-        desc_y0 = 100
+        desc_y0 = 96
 
+    desc_x = 22 if is_wide else 20
     lines_svg = "".join(
-        f'<text x="22" y="{desc_y0 + i * 18.5}" font-family="{FONT_SANS}" font-size="12.2" fill="{sub}">{esc(line)}</text>'
+        f'<text x="{desc_x}" y="{desc_y0 + i * 18}" font-family="{FONT_SANS}" font-size="11.8" fill="{sub}">{esc(line)}</text>'
         for i, line in enumerate(proj["lines"])
     )
 
