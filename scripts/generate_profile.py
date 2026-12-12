@@ -8,6 +8,7 @@ Generates adaptive Dark + Light SVGs including a custom strictly-in-bounds
 
 from __future__ import annotations
 
+from collections import deque
 import datetime as dt
 import html
 import json
@@ -895,89 +896,163 @@ def render_analytics(metrics: dict[str, Any], mode: str) -> str:
 """
 
 
+def _flood_free_count(
+    start: tuple[int, int],
+    blocked: set[tuple[int, int]],
+    valid: set[tuple[int, int]],
+    cap: int = 16,
+) -> int:
+    """Count reachable unblocked cells from `start` up to `cap` to prevent corner traps."""
+    seen: set[tuple[int, int]] = set(blocked)
+    q: deque[tuple[int, int]] = deque()
+    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        nb = (start[0] + dx, start[1] + dy)
+        if nb in valid and nb not in seen:
+            seen.add(nb)
+            q.append(nb)
+    count = 0
+    while q and count < cap:
+        cx, cy = q.popleft()
+        count += 1
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nb = (cx + dx, cy + dy)
+            if nb in valid and nb not in seen:
+                seen.add(nb)
+                q.append(nb)
+    return count
+
+
+def _bfs_avoiding_body(
+    head: tuple[int, int],
+    target: tuple[int, int],
+    body: list[tuple[int, int]],
+    valid: set[tuple[int, int]],
+) -> list[tuple[int, int]] | None:
+    """
+    Shortest simple orthogonal path from `head` to `target` that NEVER touches
+    any currently occupied body cell (`set(body)`). Because the path is simple
+    and disjoint from `body`, every 6-cell sliding window along `body + path`
+    is guaranteed free of self-collisions and 180-degree U-turns.
+    """
+    blocked = set(body)
+    q: deque[tuple[int, int]] = deque([head])
+    parent: dict[tuple[int, int], tuple[int, int] | None] = {head: None}
+
+    while q:
+        cur = q.popleft()
+        if cur == target:
+            out: list[tuple[int, int]] = []
+            node: tuple[int, int] | None = cur
+            while node is not None and node != head:
+                out.append(node)
+                node = parent[node]
+            out.reverse()
+            return out
+
+        cx, cy = cur
+        # Prefer continuing smoothly along x/y directions
+        for dx, dy in ((1, 0), (0, 1), (-1, 0), (0, -1)):
+            nb = (cx + dx, cy + dy)
+            if nb in valid and nb not in blocked and nb not in parent:
+                parent[nb] = cur
+                q.append(nb)
+    return None
+
+
 def build_strict_grid_snake_path(
     grid_cells: list[dict[str, Any]],
+    cols: int,
+    snake_len: int = 6,
 ) -> tuple[list[tuple[int, int]], dict[tuple[int, int], int]]:
     """
-    Computes a contiguous orthogonal Manhattan path STRICTLY inside valid
-    53x7 contribution cells (0 <= col < cols, 0 <= row < 7).
-    Mathematically guaranteed never to step outside the grid boxes.
+    Computes a contiguous orthogonal track strictly inside the full `cols x 7`
+    grid with ZERO self-collisions and ZERO 180-degree U-turns.
+    Returns `(track, eaten_step)` where `track[:snake_len]` is the initial
+    stretched body (tail -> head) and `eaten_step[pos]` is the move index `t >= 0`
+    when the snake head enters `pos`.
     """
-    valid: set[tuple[int, int]] = {(c["col"], c["row"]) for c in grid_cells}
+    valid: set[tuple[int, int]] = {(c, r) for c in range(cols) for r in range(7)}
     active: set[tuple[int, int]] = {(c["col"], c["row"]) for c in grid_cells if c["count"] > 0}
-    if not valid:
-        return [(0, 0)], {}
 
-    start = min(valid, key=lambda p: (p[0], p[1]))
-    cur = start
-    path: list[tuple[int, int]] = [cur]
+    # Start stretched cleanly along top-left row 0: tail (0,0) -> head (5,0)
+    track: list[tuple[int, int]] = [(i, 0) for i in range(snake_len)]
     eaten_step: dict[tuple[int, int], int] = {}
     remaining = set(active)
 
-    if cur in remaining:
-        eaten_step[cur] = 0
-        remaining.remove(cur)
+    # Any active cell already covered by the initial head/body is cleared at step 0
+    for pt in track:
+        if pt in remaining:
+            eaten_step[pt] = 0
+            remaining.remove(pt)
 
-    # Greedy nearest-active-target with gentle left-to-right sweep bias,
-    # walking strictly one orthogonal step at a time inside `valid`.
-    while remaining:
-        target = min(
+    safety_iters = 0
+    while remaining and safety_iters < 800:
+        safety_iters += 1
+        body = track[-snake_len:]
+        head = body[-1]
+
+        # Rank candidate targets by distance + gentle left-to-right sweep
+        ordered_targets = sorted(
             remaining,
-            key=lambda p: (abs(p[0] - cur[0]) + abs(p[1] - cur[1])) + 0.18 * max(0, p[0] - cur[0]),
+            key=lambda p: (abs(p[0] - head[0]) + abs(p[1] - head[1])) + 0.16 * max(0, p[0] - head[0]),
         )
-        # Walk step-by-step towards `target` strictly inside `valid`
-        guard = 0
-        while cur != target and guard < 120:
-            guard += 1
-            cx, cy = cur
-            tx, ty = target
-            candidates: list[tuple[int, int]] = []
-            if cx < tx and (cx + 1, cy) in valid:
-                candidates.append((cx + 1, cy))
-            elif cx > tx and (cx - 1, cy) in valid:
-                candidates.append((cx - 1, cy))
-            if cy < ty and (cx, cy + 1) in valid:
-                candidates.append((cx, cy + 1))
-            elif cy > ty and (cx, cy - 1) in valid:
-                candidates.append((cx, cy - 1))
 
-            if not candidates:
-                # Fallback: any valid orthogonal neighbor reducing Manhattan distance
-                nbrs = [
-                    (cx + dx, cy + dy)
-                    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
-                    if (cx + dx, cy + dy) in valid
-                ]
-                nbrs.sort(key=lambda p: abs(p[0] - tx) + abs(p[1] - ty))
-                nxt = nbrs[0]
-            elif len(candidates) == 2:
-                # Prefer continuing current direction or stepping directly onto another active cell
-                if candidates[0] in remaining:
-                    nxt = candidates[0]
-                elif candidates[1] in remaining:
-                    nxt = candidates[1]
-                elif len(path) >= 2:
-                    prev_dx = cur[0] - path[-2][0]
-                    prev_dy = cur[1] - path[-2][1]
-                    if (cur[0] + prev_dx, cur[1] + prev_dy) in candidates:
-                        nxt = (cur[0] + prev_dx, cur[1] + prev_dy)
-                    else:
-                        nxt = candidates[0]
-                else:
-                    nxt = candidates[0]
-            else:
-                nxt = candidates[0]
+        chosen_subpath: list[tuple[int, int]] | None = None
+        for target in ordered_targets[:14]:
+            sub = _bfs_avoiding_body(head, target, body, valid)
+            if not sub:
+                continue
+            sim_body = (body + sub)[-snake_len:]
+            # Verify the snake still has ample escape space after reaching `target`
+            if _flood_free_count(sim_body[-1], set(sim_body), valid, cap=12) >= 6:
+                chosen_subpath = sub
+                break
 
-            cur = nxt
-            step_idx = len(path)
-            path.append(cur)
-            if cur in remaining:
-                eaten_step[cur] = step_idx
-                remaining.remove(cur)
+        if chosen_subpath:
+            for nxt in chosen_subpath:
+                track.append(nxt)
+                move_idx = len(track) - snake_len
+                if nxt in remaining:
+                    eaten_step[nxt] = move_idx
+                    remaining.remove(nxt)
+        else:
+            # Escape move: step into the valid unblocked neighbor with maximum open space
+            blocked = set(body)
+            nbrs = [
+                (head[0] + dx, head[1] + dy)
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                if (head[0] + dx, head[1] + dy) in valid and (head[0] + dx, head[1] + dy) not in blocked
+            ]
+            if not nbrs:
+                break
+            nearest = ordered_targets[0]
+            nxt = max(
+                nbrs,
+                key=lambda p: (
+                    _flood_free_count(p, set((body + [p])[-snake_len:]), valid, cap=16),
+                    -(abs(p[0] - nearest[0]) + abs(p[1] - nearest[1])),
+                ),
+            )
+            track.append(nxt)
+            move_idx = len(track) - snake_len
+            if nxt in remaining:
+                eaten_step[nxt] = move_idx
+                remaining.remove(nxt)
 
-    # Hard safety assertion: EVERY coordinate is strictly inside the rendered grid cells
-    assert all(pt in valid for pt in path), "Strict-grid invariant violated!"
-    return path, eaten_step
+    # Hard mathematical invariants:
+    # 1. Every coordinate strictly inside cols x 7 grid
+    assert all(pt in valid for pt in track), "Strict-grid invariant violated!"
+    # 2. Every consecutive step is a single orthogonal cell move
+    for i in range(1, len(track)):
+        assert abs(track[i][0] - track[i - 1][0]) + abs(track[i][1] - track[i - 1][1]) == 1, (
+            f"Non-orthogonal jump at step {i}: {track[i-1]} -> {track[i]}"
+        )
+    # 3. Every `snake_len`-cell sliding window has all distinct cells (ZERO self-collision & ZERO U-turns)
+    for i in range(len(track) - snake_len + 1):
+        window = track[i : i + snake_len]
+        assert len(set(window)) == snake_len, f"Self-collision or U-turn at step {i}: {window}"
+
+    return track, eaten_step
 
 
 def compress_waypoints(coords: list[tuple[float, float]]) -> list[tuple[int, float, float]]:
@@ -1011,13 +1086,15 @@ def render_strict_snake(metrics: dict[str, Any], mode: str) -> str:
     grid_y = top_h + 22.0  # 58.0
 
     grid_cells = metrics["grid_cells"]
+    cell_map: dict[tuple[int, int], int] = {(c["col"], c["row"]): c["count"] for c in grid_cells}
     max_cnt = max(metrics["max_day"], 1)
-    path, eaten_step = build_strict_grid_snake_path(grid_cells)
+    snake_len = 6
+    track, eaten_step = build_strict_grid_snake_path(grid_cells, cols=cols, snake_len=snake_len)
 
-    # Add tail-clear buffer steps at end so body settles cleanly inside bounds
-    tail_len = 5
-    total_steps = max(len(path) + tail_len + 6, 20)
-    anim_dur = 22.0  # seconds per full loop
+    # Number of discrete head moves (t = 0 .. num_moves - 1)
+    num_moves = max(len(track) - snake_len + 1, 2)
+    total_steps = max(num_moves + 4, 20)
+    anim_dur = 24.0  # seconds per full loop
 
     def cell_xy(c: int, r: int) -> tuple[float, float]:
         return (grid_x + c * step, grid_y + r * step)
@@ -1035,36 +1112,39 @@ def render_strict_snake(metrics: dict[str, Any], mode: str) -> str:
             return lvls[2]
         return lvls[3]
 
-    # Build grid cell rects & per-cell eat animations
+    # Build full rectangular cols x 7 grid cells & per-cell eat animations
     cell_rects: list[str] = []
     cell_styles: list[str] = []
-    for idx, cell in enumerate(grid_cells):
-        cx, cy = cell_xy(cell["col"], cell["row"])
-        cnt = cell["count"]
-        base_col = level_color(cnt)
-        pos = (cell["col"], cell["row"])
-        if pos in eaten_step:
-            st = eaten_step[pos]
-            p_before = max(0.0, (st - 0.4) / total_steps * 93.0)
-            p_hit = (st / total_steps) * 93.0
-            p_gone = min(94.5, ((st + 1.2) / total_steps) * 93.0)
-            cls = f"c{idx}"
-            cell_styles.append(
-                f"@keyframes k{idx}{{0%,{p_before:.2f}%{{fill:{base_col}}}"
-                f"{p_hit:.2f}%{{fill:{t['snake_flash']}}}"
-                f"{p_gone:.2f}%,96.5%{{fill:{t['snake_empty']}}}"
-                f"100%{{fill:{base_col}}}}}"
-                f".{cls}{{animation:k{idx} {anim_dur}s linear infinite}}"
-            )
-            cell_rects.append(
-                f'<rect class="{cls}" x="{cx:.1f}" y="{cy:.1f}" width="{cell_size:.1f}" height="{cell_size:.1f}" rx="1.8" fill="{base_col}"/>'
-            )
-        else:
-            cell_rects.append(
-                f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{cell_size:.1f}" height="{cell_size:.1f}" rx="1.8" fill="{base_col}"/>'
-            )
+    idx = 0
+    for c_i in range(cols):
+        for r_i in range(7):
+            idx += 1
+            cx, cy = cell_xy(c_i, r_i)
+            cnt = cell_map.get((c_i, r_i), 0)
+            base_col = level_color(cnt)
+            pos = (c_i, r_i)
+            if pos in eaten_step:
+                st = eaten_step[pos]
+                p_before = max(0.0, (st - 0.35) / total_steps * 93.0)
+                p_hit = (st / total_steps) * 93.0
+                p_gone = min(94.5, ((st + 1.1) / total_steps) * 93.0)
+                cls = f"c{idx}"
+                cell_styles.append(
+                    f"@keyframes k{idx}{{0%,{p_before:.2f}%{{fill:{base_col}}}"
+                    f"{p_hit:.2f}%{{fill:{t['snake_flash']}}}"
+                    f"{p_gone:.2f}%,96.5%{{fill:{t['snake_empty']}}}"
+                    f"100%{{fill:{base_col}}}}}"
+                    f".{cls}{{animation:k{idx} {anim_dur}s linear infinite}}"
+                )
+                cell_rects.append(
+                    f'<rect class="{cls}" x="{cx:.1f}" y="{cy:.1f}" width="{cell_size:.1f}" height="{cell_size:.1f}" rx="1.8" fill="{base_col}"/>'
+                )
+            else:
+                cell_rects.append(
+                    f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{cell_size:.1f}" height="{cell_size:.1f}" rx="1.8" fill="{base_col}"/>'
+                )
 
-    # Build snake segments (head + 5 tapering segments), strictly on cell coordinates
+    # Build 6 distinct snake segments (head=0 .. tail=5), strictly non-overlapping at every frame
     seg_styles: list[str] = []
     seg_elems: list[str] = []
     seg_sizes = [11.8, 10.6, 9.6, 8.6, 7.6, 6.6]
@@ -1072,9 +1152,9 @@ def render_strict_snake(metrics: dict[str, Any], mode: str) -> str:
     for seg_i, seg_sz in enumerate(seg_sizes):
         seg_coords: list[tuple[float, float]] = []
         inset = (cell_size - seg_sz) / 2
-        for step_i in range(len(path) + tail_len):
-            p_idx = max(0, min(len(path) - 1, step_i - seg_i))
-            px, py = cell_xy(*path[p_idx])
+        offset = (snake_len - 1) - seg_i  # head=5, neck=4, ..., tail=0
+        for move_i in range(num_moves):
+            px, py = cell_xy(*track[move_i + offset])
             seg_coords.append((px + inset, py + inset))
 
         waypoints = compress_waypoints(seg_coords)
