@@ -339,13 +339,187 @@ def render_section_header(index: str, title: str, right_note: str, mode: str) ->
 """
 
 
+def _build_masthead_parallax_layers(
+    metrics: dict[str, Any],
+    t: dict[str, Any],
+    mode: str,
+    horizon_y: float = 216.0,
+) -> tuple[str, str, str, str]:
+    """
+    Build 4 seamless horizontal parallax layers (TILE_W = 576px, duplicated at x=0 and x=576)
+    driven directly by the user's real 16-week contribution counts.
+    """
+    tile_w = 576.0
+    weekly = metrics.get("weekly_16") or [0] * 16
+    if len(weekly) < 16:
+        weekly = ([0] * (16 - len(weekly))) + list(weekly)
+    else:
+        weekly = list(weekly[-16:])
+    peak = max(max(weekly), 1)
+    peak_idx = weekly.index(max(weekly))
+    sqrt_peak = math.sqrt(peak)
+
+    if mode == "light":
+        far_grid = "#DDD7C9"
+        sky_front = "#E2DCD0"
+        sky_side = "#D3CCC0"
+        sky_top = "#ECE7DC"
+        sky_stroke = "#C5BEB0"
+        near_wire = "#9A9488"
+        tick_col = "#7A766D"
+    else:
+        far_grid = "#22252F"
+        sky_front = "#1F232E"
+        sky_side = "#181B24"
+        sky_top = "#2E3343"
+        sky_stroke = "#3A4054"
+        near_wire = "#585E73"
+        tick_col = "#797E90"
+
+    crimson_bg = t["accents"]["crimson"]["bg"]
+    cobalt_bg = t["accents"]["cobalt"]["bg"]
+    ochre_bg = t["accents"]["ochre"]["bg"]
+    jade_bg = t["accents"]["jade"]["bg"]
+
+    # Layer 1 (56s, far drafting grid every 48px -> 12 cols = 576px)
+    l1_parts: list[str] = []
+    for rep in (0.0, tile_w):
+        for i in range(12):
+            gx = rep + i * 48.0
+            l1_parts.append(
+                f'<line x1="{gx:.1f}" y1="34" x2="{gx:.1f}" y2="{horizon_y:.1f}" stroke="{far_grid}" stroke-width="1"/>'
+            )
+    layer1 = "".join(l1_parts)
+
+    # Layer 2 (32s, commit-driven 16-week isometric skyline -> 16 * 36px = 576px)
+    l2_parts: list[str] = []
+    col_step = 36.0
+    fw = 22.0  # front face width
+    sw = 8.0   # oblique depth side width
+    dy = 4.5   # isometric bevel drop
+    for rep in (0.0, tile_w):
+        for i, val in enumerate(weekly):
+            bx = rep + i * col_step + 3.0
+            if val <= 0:
+                bh = 9.0
+            else:
+                bh = 13.0 + (math.sqrt(val) / sqrt_peak) * 62.0
+            top_y = horizon_y - bh
+            is_peak = (i == peak_idx and val > 0)
+            cap_fill = crimson_bg if is_peak else sky_top
+            front_fill = sky_front
+            side_fill = sky_side
+
+            # Front face
+            l2_parts.append(
+                f'<rect x="{bx:.1f}" y="{top_y:.1f}" width="{fw:.1f}" height="{bh:.1f}" fill="{front_fill}" stroke="{sky_stroke}" stroke-width="0.8"/>'
+            )
+            # Isometric right depth face
+            p_side = (
+                f"{bx + fw:.1f},{top_y:.1f} "
+                f"{bx + fw + sw:.1f},{top_y - dy:.1f} "
+                f"{bx + fw + sw:.1f},{horizon_y - dy:.1f} "
+                f"{bx + fw:.1f},{horizon_y:.1f}"
+            )
+            l2_parts.append(
+                f'<polygon points="{p_side}" fill="{side_fill}" stroke="{sky_stroke}" stroke-width="0.8"/>'
+            )
+            # Isometric top roof cap
+            p_top = (
+                f"{bx:.1f},{top_y:.1f} "
+                f"{bx + sw:.1f},{top_y - dy:.1f} "
+                f"{bx + fw + sw:.1f},{top_y - dy:.1f} "
+                f"{bx + fw:.1f},{top_y:.1f}"
+            )
+            l2_parts.append(
+                f'<polygon points="{p_top}" fill="{cap_fill}" stroke="{sky_stroke}" stroke-width="0.8"/>'
+            )
+            if is_peak:
+                # Subtle architectural spire on peak contribution week
+                mx = bx + fw / 2 + sw / 2
+                l2_parts.append(
+                    f'<line x1="{mx:.1f}" y1="{top_y - dy:.1f}" x2="{mx:.1f}" y2="{top_y - dy - 16:.1f}" stroke="{crimson_bg}" stroke-width="1.2"/>'
+                )
+                l2_parts.append(
+                    f'<circle cx="{mx:.1f}" cy="{top_y - dy - 17:.1f}" r="2.2" fill="{crimson_bg}"/>'
+                )
+    layer2 = "".join(l2_parts)
+
+    # Layer 3 (19s, mid-near floating spatial wireframes & low architectural accents)
+    l3_specs = [
+        (56.0, 188.0, 14.0, cobalt_bg, "cube"),
+        (178.0, 198.0, 18.0, ochre_bg, "monolith"),
+        (294.0, 178.0, 12.0, jade_bg, "cube"),
+        (410.0, 194.0, 22.0, crimson_bg, "monolith"),
+        (518.0, 184.0, 13.0, cobalt_bg, "cube"),
+    ]
+    l3_parts: list[str] = []
+    for rep in (0.0, tile_w):
+        for sx, sy, sz, acc_col, kind in l3_specs:
+            x = rep + sx
+            if kind == "cube":
+                # Small minimalist wireframe isometric cube floating above horizon
+                r = sz
+                dx = r * 0.86
+                dyc = r * 0.48
+                pts = (
+                    f"{x:.1f},{sy - r:.1f} {x + dx:.1f},{sy - dyc:.1f} {x + dx:.1f},{sy + dyc:.1f} "
+                    f"{x:.1f},{sy + r:.1f} {x - dx:.1f},{sy + dyc:.1f} {x - dx:.1f},{sy - dyc:.1f}"
+                )
+                l3_parts.append(
+                    f'<g opacity="0.65">'
+                    f'<polygon points="{pts}" fill="none" stroke="{near_wire}" stroke-width="1"/>'
+                    f'<polyline points="{x - dx:.1f},{sy - dyc:.1f} {x:.1f},{sy:.1f} {x + dx:.1f},{sy - dyc:.1f}" fill="none" stroke="{near_wire}" stroke-width="0.9"/>'
+                    f'<line x1="{x:.1f}" y1="{sy:.1f}" x2="{x:.1f}" y2="{sy + r:.1f}" stroke="{near_wire}" stroke-width="0.9"/>'
+                    f'<circle cx="{x:.1f}" cy="{sy:.1f}" r="2" fill="{acc_col}"/>'
+                    f"</g>"
+                )
+            else:
+                # Crisp low architectural accent plinth anchored to horizon
+                mh = sz
+                l3_parts.append(
+                    f'<g opacity="0.72">'
+                    f'<rect x="{x:.1f}" y="{horizon_y - mh:.1f}" width="12" height="{mh:.1f}" fill="none" stroke="{near_wire}" stroke-width="1"/>'
+                    f'<rect x="{x:.1f}" y="{horizon_y - mh:.1f}" width="12" height="3.5" fill="{acc_col}"/>'
+                    f"</g>"
+                )
+    layer3 = "".join(l3_parts)
+
+    # Layer 4 (11s, fast foreground Swiss survey ticks & crosshairs along horizon rail)
+    l4_parts: list[str] = []
+    for rep in (0.0, tile_w):
+        for i in range(12):
+            tx = rep + i * 48.0
+            major = (i % 3 == 0)
+            th = 6.5 if major else 3.5
+            l4_parts.append(
+                f'<line x1="{tx:.1f}" y1="{horizon_y:.1f}" x2="{tx:.1f}" y2="{horizon_y - th:.1f}" stroke="{tick_col}" stroke-width="{1.1 if major else 0.8}" opacity="0.75"/>'
+            )
+            if major:
+                # Tiny Swiss crosshair hovering cleanly along foreground band
+                cy = horizon_y - 14.0
+                l4_parts.append(
+                    f'<g stroke="{tick_col}" stroke-width="0.9" opacity="0.55">'
+                    f'<line x1="{tx + 20:.1f}" y1="{cy:.1f}" x2="{tx + 26:.1f}" y2="{cy:.1f}"/>'
+                    f'<line x1="{tx + 23:.1f}" y1="{cy - 3:.1f}" x2="{tx + 23:.1f}" y2="{cy + 3:.1f}"/>'
+                    f"</g>"
+                )
+    layer4 = "".join(l4_parts)
+    return layer1, layer2, layer3, layer4
+
+
 def render_masthead(config: dict[str, Any], metrics: dict[str, Any], mode: str) -> str:
     t = THEMES[mode]
     crimson = t["accents"]["crimson"]
     w, h = 880, 304
     top_h = 34
     split_x = 572
+    horizon_y = 216.0
     row_h = (h - top_h) / 3  # 90.0
+
+    layer1, layer2, layer3, layer4 = _build_masthead_parallax_layers(
+        metrics, t, mode, horizon_y=horizon_y
+    )
 
     # Right 3 stacked discipline cells
     right_rows: list[str] = []
@@ -372,14 +546,17 @@ def render_masthead(config: dict[str, Any], metrics: dict[str, Any], mode: str) 
         )
 
     stmt_svg = "".join(
-        f'<text x="34" y="{246 + i * 20}" font-family="{FONT_SANS}" font-size="13.5" fill="{t["ink_sub"]}">{esc(line)}</text>'
+        f'<text x="32" y="{248 + i * 20}" font-family="{FONT_SANS}" font-size="13.5" fill="{t["ink_sub"]}">{esc(line)}</text>'
         for i, line in enumerate(config["statement_lines"])
     )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(config['display_name'])} Swiss Editorial Masthead">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(config['display_name'])} Swiss Editorial Parallax Masthead">
   <defs>
     <clipPath id="mh-clip">
       <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="2"/>
+    </clipPath>
+    <clipPath id="mh-sky-clip">
+      <rect x="1" y="{top_h}" width="{split_x - 1}" height="{horizon_y - top_h:.1f}"/>
     </clipPath>
     <style>
       @keyframes slowSpin {{
@@ -390,10 +567,18 @@ def render_masthead(config: dict[str, Any], metrics: dict[str, Any], mode: str) 
         from {{ transform: rotate(360deg); }}
         to {{ transform: rotate(0deg); }}
       }}
-      .orbit-cw {{ animation: slowSpin 34s linear infinite; transform-origin: 472px 124px; }}
-      .orbit-ccw {{ animation: revSpin 22s linear infinite; transform-origin: 472px 124px; }}
+      @keyframes pan576 {{
+        from {{ transform: translateX(0px); }}
+        to {{ transform: translateX(-576px); }}
+      }}
+      .orbit-cw {{ animation: slowSpin 34s linear infinite; transform-origin: 472px 110px; }}
+      .orbit-ccw {{ animation: revSpin 22s linear infinite; transform-origin: 472px 110px; }}
+      .px-l1 {{ animation: pan576 56s linear infinite; }}
+      .px-l2 {{ animation: pan576 32s linear infinite; }}
+      .px-l3 {{ animation: pan576 19s linear infinite; }}
+      .px-l4 {{ animation: pan576 11s linear infinite; }}
       @media (prefers-reduced-motion: reduce) {{
-        .orbit-cw, .orbit-ccw {{ animation: none; }}
+        .orbit-cw, .orbit-ccw, .px-l1, .px-l2, .px-l3, .px-l4 {{ animation: none; }}
       }}
     </style>
   </defs>
@@ -405,21 +590,37 @@ def render_masthead(config: dict[str, Any], metrics: dict[str, Any], mode: str) 
     <rect x="0" y="0" width="{w}" height="{top_h}" fill="{t['paper_alt']}"/>
     <line x1="0" y1="{top_h}" x2="{w}" y2="{top_h}" stroke="{t['rule']}" stroke-width="1"/>
 
-    <!-- Swiss Kinetic Graphic (Top-Right of Left Anchor) -->
-    <g>
-      <circle cx="472" cy="124" r="54" fill="{crimson['bg']}"/>
-      <g class="orbit-cw">
-        <circle cx="472" cy="124" r="70" fill="none" stroke="{t['rule']}" stroke-width="1" stroke-dasharray="4 6"/>
-        <circle cx="472" cy="54" r="4" fill="{t['ink']}"/>
+    <!-- Autonomous 4-Layer Commit-Driven Isometric Parallax Sky -->
+    <g clip-path="url(#mh-sky-clip)">
+      <!-- Layer 1: Far Architectural Grid (56s) -->
+      <g class="px-l1">{layer1}</g>
+
+      <!-- Anchored Celestial Swiss Vermilion Disc & Orbiting Rings -->
+      <g>
+        <circle cx="472" cy="110" r="46" fill="{crimson['bg']}"/>
+        <g class="orbit-cw">
+          <circle cx="472" cy="110" r="61" fill="none" stroke="{t['rule']}" stroke-width="1" stroke-dasharray="4 6" opacity="0.65"/>
+          <circle cx="472" cy="49" r="3.5" fill="{t['ink']}"/>
+        </g>
+        <g class="orbit-ccw">
+          <circle cx="472" cy="110" r="28" fill="none" stroke="{crimson['fg']}" stroke-width="1.2" stroke-dasharray="15 9"/>
+          <rect x="469.5" y="107.5" width="5" height="5" fill="{crimson['fg']}"/>
+        </g>
       </g>
-      <g class="orbit-ccw">
-        <circle cx="472" cy="124" r="34" fill="none" stroke="{crimson['fg']}" stroke-width="1.2" stroke-dasharray="18 10"/>
-        <rect x="469" y="121" width="6" height="6" fill="{crimson['fg']}"/>
-      </g>
-      <!-- Subtle Registration Crosshair -->
-      <line x1="388" y1="124" x2="398" y2="124" stroke="{t['ink_muted']}" stroke-width="1"/>
-      <line x1="393" y1="119" x2="393" y2="129" stroke="{t['ink_muted']}" stroke-width="1"/>
+
+      <!-- Layer 2: Real 16-Week Commit-Driven Isometric Skyline (32s) -->
+      <g class="px-l2">{layer2}</g>
+
+      <!-- Layer 3: Mid-Near Spatial Wireframes & Plinths (19s) -->
+      <g class="px-l3">{layer3}</g>
+
+      <!-- Layer 4: Fast Foreground Horizon Survey Rail (11s) -->
+      <g class="px-l4">{layer4}</g>
     </g>
+
+    <!-- Crisp Clean Statement Footer Zone Below Horizon -->
+    <rect x="0" y="{horizon_y:.1f}" width="{split_x}" height="{h - horizon_y:.1f}" fill="{t['paper']}"/>
+    <line x1="0" y1="{horizon_y:.1f}" x2="{split_x}" y2="{horizon_y:.1f}" stroke="{t['rule']}" stroke-width="1"/>
 
     <!-- Right Discipline Stack -->
     {''.join(right_rows)}
@@ -430,12 +631,11 @@ def render_masthead(config: dict[str, Any], metrics: dict[str, Any], mode: str) 
   <text x="20" y="21.5" font-family="{FONT_MONO}" font-size="11" font-weight="600" fill="{t['ink']}">{esc(config['username'])} / {esc(config['edition_label'])}</text>
   <text x="{w - 20}" y="21.5" text-anchor="end" font-family="{FONT_MONO}" font-size="11" fill="{t['ink_sub']}">{metrics['total_contributions']:,} yearly contributions</text>
 
-  <!-- Main Swiss Display Name -->
-  <text x="32" y="124" font-family="{FONT_SANS}" font-size="54" font-weight="800" letter-spacing="-1.8" fill="{t['ink']}">{esc(config['headline_lines'][0])}</text>
-  <text x="32" y="180" font-family="{FONT_SANS}" font-size="54" font-weight="800" letter-spacing="-1.8" fill="{t['ink']}">{esc(config['headline_lines'][1])}</text>
+  <!-- Main Swiss Display Name (Crisp Front Layer) -->
+  <text x="32" y="98" font-family="{FONT_SANS}" font-size="52" font-weight="800" letter-spacing="-1.8" fill="{t['ink']}">{esc(config['headline_lines'][0])}</text>
+  <text x="32" y="150" font-family="{FONT_SANS}" font-size="52" font-weight="800" letter-spacing="-1.8" fill="{t['ink']}">{esc(config['headline_lines'][1])}</text>
 
-  <!-- Editorial Rule & Statement -->
-  <line x1="34" y1="214" x2="538" y2="214" stroke="{t['rule_soft']}" stroke-width="1"/>
+  <!-- Editorial Statement -->
   {stmt_svg}
 
   <!-- Crisp Outer Frame -->
