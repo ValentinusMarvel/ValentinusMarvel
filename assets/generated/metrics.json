@@ -1,7 +1,7 @@
 {
   "updated_date": "2026-12-12",
-  "total_contributions": 749,
-  "total_commits": 632,
+  "total_contributions": 751,
+  "total_commits": 634,
   "total_prs": 104,
   "repo_count": 10,
   "total_stars": 2,
@@ -24,48 +24,48 @@
     174,
     0,
     4,
-    10
+    12
   ],
   "top_languages": [
     {
       "name": "C#",
       "bytes": 617292,
-      "pct": 20.399192217209105
+      "pct": 20.17859250123319
     },
     {
       "name": "TypeScript",
       "bytes": 615107,
-      "pct": 20.326986138085122
+      "pct": 20.107167268741605
     },
     {
       "name": "Python",
-      "bytes": 548012,
-      "pct": 18.10974729194157
+      "bytes": 581094,
+      "pct": 18.995319931104888
     },
     {
       "name": "PHP",
       "bytes": 541515,
-      "pct": 17.895045737676803
+      "pct": 17.701526211752768
     },
     {
       "name": "JavaScript",
       "bytes": 269434,
-      "pct": 8.903786143108153
+      "pct": 8.807499355211574
     },
     {
       "name": "CSS",
       "bytes": 191065,
-      "pct": 6.313983756441129
+      "pct": 6.245703453548919
     },
     {
       "name": "Java",
       "bytes": 146762,
-      "pct": 4.849935278898872
+      "pct": 4.797487400883189
     },
     {
       "name": "ShaderLab",
       "bytes": 96874,
-      "pct": 3.2013234366392482
+      "pct": 3.1667038775238687
     }
   ],
   "repo_stars": {

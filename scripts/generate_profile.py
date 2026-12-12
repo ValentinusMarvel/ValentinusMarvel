@@ -736,48 +736,97 @@ def project_wide_pane(
     fg_on_primary: str,
 ) -> str:
     if art == "waveform":
-        bars = [22, 42, 30, 62, 38, 76, 48, 28, 56, 36]
-        bx0 = pane_x + 14
-        bar_els = "".join(
-            f'<rect x="{bx0 + i * 14.5:.1f}" y="{158 - bh}" width="9" height="{bh}" '
-            f'fill="{primary if i in (3, 5, 8) else secondary}" opacity="{0.96 if i in (3, 5, 8) else 0.30}"/>'
-            for i, bh in enumerate(bars)
+        # Mathematically locked keystroke waveform: smooth cubic spline + exact baseline stems
+        raw_pts = [
+            (0, 146), (16, 130), (32, 136), (48, 102), (64, 122),
+            (80, 86), (96, 114), (112, 132), (128, 104), (144, 136),
+        ]
+        x0 = pane_x + 16
+        pts = [(x0 + dx, y) for dx, y in raw_pts]
+        peaks = {3, 5, 8}
+
+        curve_d = f"M {pts[0][0]:.1f} {pts[0][1]:.1f}"
+        for i in range(len(pts) - 1):
+            x1, y1 = pts[i]
+            x2, y2 = pts[i + 1]
+            mx = (x1 + x2) / 2
+            curve_d += f" C {mx:.1f} {y1:.1f}, {mx:.1f} {y2:.1f}, {x2:.1f} {y2:.1f}"
+        area_d = f"{curve_d} L {pts[-1][0]:.1f} 162 L {pts[0][0]:.1f} 162 Z"
+
+        stems_svg = "".join(
+            f'<line x1="{x:.1f}" y1="162" x2="{x:.1f}" y2="{y:.1f}" '
+            f'stroke="{primary if i in peaks else secondary}" '
+            f'stroke-opacity="{0.65 if i in peaks else 0.22}" '
+            f'stroke-width="{1.7 if i in peaks else 1.1}"/>'
+            for i, (x, y) in enumerate(pts)
+        )
+        nodes_svg = "".join(
+            (
+                f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.6" fill="{primary}" fill-opacity="0.22"/>'
+                f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.5" fill="{primary}"/>'
+            )
+            if i in peaks
+            else f'<circle cx="{x:.1f}" cy="{y:.1f}" r="1.6" fill="{secondary}" fill-opacity="0.48"/>'
+            for i, (x, y) in enumerate(pts)
         )
         return (
             f'<g>'
+            f'<defs><linearGradient id="pw-fill-{int(pane_x)}" x1="0" y1="0" x2="0" y2="1">'
+            f'<stop offset="0%" stop-color="{primary}" stop-opacity="0.28"/>'
+            f'<stop offset="100%" stop-color="{primary}" stop-opacity="0"/>'
+            f'</linearGradient></defs>'
             f'<rect x="{pane_x}" y="1" width="{pane_w - 1}" height="{h - 2}" fill="{pane_bg}"/>'
             f'<line x1="{pane_x}" y1="1" x2="{pane_x}" y2="{h - 1}" stroke="{rule_inner}" stroke-width="1"/>'
             f'<text x="{pane_x + 14}" y="26" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{muted}">SIGNAL / DP</text>'
             f'<text x="{pane_x + pane_w - 14}" y="26" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{muted}">LSTM</text>'
-            f'<line x1="{pane_x + 14}" y1="88" x2="{pane_x + pane_w - 14}" y2="88" stroke="{secondary}" stroke-opacity="0.14" stroke-dasharray="3 4"/>'
-            f'<line x1="{pane_x + 14}" y1="124" x2="{pane_x + pane_w - 14}" y2="124" stroke="{secondary}" stroke-opacity="0.14" stroke-dasharray="3 4"/>'
-            f'<line x1="{pane_x + 14}" y1="159" x2="{pane_x + pane_w - 14}" y2="159" stroke="{secondary}" stroke-opacity="0.35"/>'
-            f'{bar_els}'
-            f'<path d="M {bx0:.1f} 138 Q {bx0 + 42:.1f} 92, {bx0 + 76:.1f} 78 T {bx0 + 142:.1f} 130" fill="none" stroke="{primary}" stroke-width="1.5" stroke-dasharray="4 3"/>'
+            f'<line x1="{pane_x + 14}" y1="88" x2="{pane_x + pane_w - 14}" y2="88" stroke="{secondary}" stroke-opacity="0.1" stroke-dasharray="2 4"/>'
+            f'<line x1="{pane_x + 14}" y1="125" x2="{pane_x + pane_w - 14}" y2="125" stroke="{secondary}" stroke-opacity="0.1" stroke-dasharray="2 4"/>'
+            f'<line x1="{pane_x + 14}" y1="162" x2="{pane_x + pane_w - 14}" y2="162" stroke="{secondary}" stroke-opacity="0.32" stroke-width="1"/>'
+            f'<path d="{area_d}" fill="url(#pw-fill-{int(pane_x)})"/>'
+            f'{stems_svg}'
+            f'<path d="{curve_d}" fill="none" stroke="{primary}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'{nodes_svg}'
             f'<text x="{pane_x + 14}" y="{h - 18}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{muted}">FL + DP</text>'
             f'<text x="{pane_x + pane_w - 14}" y="{h - 18}" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{muted}">MIA EVAL</text>'
             f"</g>"
         )
-    # mesh: structured microservices bus diagram
+
+    # mesh: 4 clean non-overlapping rounded orthogonal routes meeting at central hub (cx, cy)
     cx = pane_x + pane_w / 2
-    lx = pane_x + 14
-    rx = pane_x + pane_w - 72
+    cy = 104.0
+    lx = pane_x + 12
+    rx = pane_x + pane_w - 70
+    bw = 58.0
+    left_edge = lx + bw
+    right_edge = rx
     return (
         f'<g>'
         f'<rect x="{pane_x}" y="1" width="{pane_w - 1}" height="{h - 2}" fill="{pane_bg}"/>'
         f'<line x1="{pane_x}" y1="1" x2="{pane_x}" y2="{h - 1}" stroke="{rule_inner}" stroke-width="1"/>'
         f'<text x="{pane_x + 14}" y="26" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{muted}">TOPOLOGY</text>'
         f'<text x="{pane_x + pane_w - 14}" y="26" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{muted}">DOCKER</text>'
-        f'<path d="M {lx + 58:.1f} 73 H {cx:.1f} V 133 H {lx + 58:.1f} M {cx:.1f} 133 H {rx:.1f}" fill="none" stroke="{secondary}" stroke-opacity="0.42" stroke-width="1.3"/>'
-        f'<line x1="{lx + 58:.1f}" y1="73" x2="{rx:.1f}" y2="73" stroke="{primary}" stroke-width="1.5" stroke-dasharray="3 3"/>'
-        f'<rect x="{lx:.1f}" y="60" width="58" height="26" fill="{primary}"/>'
-        f'<text x="{lx + 29:.1f}" y="76.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="9" font-weight="700" fill="{fg_on_primary}">WS GATE</text>'
-        f'<rect x="{rx:.1f}" y="60" width="58" height="26" fill="{secondary}" fill-opacity="0.1" stroke="{secondary}" stroke-width="1.1"/>'
-        f'<text x="{rx + 29:.1f}" y="76.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="9" font-weight="700" fill="{secondary}">ARENA JS</text>'
-        f'<rect x="{lx:.1f}" y="120" width="58" height="26" fill="{secondary}" fill-opacity="0.1" stroke="{secondary}" stroke-width="1.1"/>'
-        f'<text x="{lx + 29:.1f}" y="136.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="9" font-weight="700" fill="{secondary}">JAVA SVC</text>'
-        f'<rect x="{rx:.1f}" y="120" width="58" height="26" fill="none" stroke="{primary}" stroke-width="1.4"/>'
-        f'<text x="{rx + 29:.1f}" y="136.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="9" font-weight="700" fill="{primary}">STATE</text>'
+        # Top-left & top-right jade routes into hub
+        f'<path d="M {left_edge:.1f} 75 H {cx - 5:.1f} Q {cx:.1f} 75 {cx:.1f} 80 V {cy - 5:.1f}" fill="none" stroke="{primary}" stroke-width="1.5" stroke-linecap="round"/>'
+        f'<path d="M {right_edge:.1f} 75 H {cx + 5:.1f} Q {cx:.1f} 75 {cx:.1f} 80 V {cy - 5:.1f}" fill="none" stroke="{primary}" stroke-width="1.5" stroke-linecap="round"/>'
+        # Bottom-left & bottom-right ink routes into hub
+        f'<path d="M {left_edge:.1f} 133 H {cx - 5:.1f} Q {cx:.1f} 133 {cx:.1f} 128 V {cy + 5:.1f}" fill="none" stroke="{secondary}" stroke-opacity="0.45" stroke-width="1.35" stroke-linecap="round"/>'
+        f'<path d="M {right_edge:.1f} 133 H {cx + 5:.1f} Q {cx:.1f} 133 {cx:.1f} 128 V {cy + 5:.1f}" fill="none" stroke="{secondary}" stroke-opacity="0.45" stroke-width="1.35" stroke-linecap="round"/>'
+        # Central hub junction + edge port dots
+        f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="4.8" fill="{primary}"/>'
+        f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.9" fill="{pane_bg}"/>'
+        f'<circle cx="{left_edge:.1f}" cy="75" r="2.1" fill="{primary}"/>'
+        f'<circle cx="{right_edge:.1f}" cy="75" r="2.1" fill="{primary}"/>'
+        f'<circle cx="{left_edge:.1f}" cy="133" r="1.9" fill="{secondary}" fill-opacity="0.55"/>'
+        f'<circle cx="{right_edge:.1f}" cy="133" r="1.9" fill="{secondary}" fill-opacity="0.55"/>'
+        # 4 crisp service boxes
+        f'<rect x="{lx:.1f}" y="62" width="{bw:.1f}" height="26" rx="1.5" fill="{primary}"/>'
+        f'<text x="{lx + bw / 2:.1f}" y="78.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.8" font-weight="700" fill="{fg_on_primary}">WS GATE</text>'
+        f'<rect x="{rx:.1f}" y="62" width="{bw:.1f}" height="26" rx="1.5" fill="{secondary}" fill-opacity="0.08" stroke="{secondary}" stroke-opacity="0.7" stroke-width="1.1"/>'
+        f'<text x="{rx + bw / 2:.1f}" y="78.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.8" font-weight="700" fill="{secondary}">ARENA JS</text>'
+        f'<rect x="{lx:.1f}" y="120" width="{bw:.1f}" height="26" rx="1.5" fill="{secondary}" fill-opacity="0.08" stroke="{secondary}" stroke-opacity="0.7" stroke-width="1.1"/>'
+        f'<text x="{lx + bw / 2:.1f}" y="136.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.8" font-weight="700" fill="{secondary}">JAVA SVC</text>'
+        f'<rect x="{rx:.1f}" y="120" width="{bw:.1f}" height="26" rx="1.5" fill="none" stroke="{primary}" stroke-width="1.35"/>'
+        f'<text x="{rx + bw / 2:.1f}" y="136.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.8" font-weight="700" fill="{primary}">STATE</text>'
         f'<text x="{pane_x + 14}" y="{h - 18}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{muted}">POLYGLOT</text>'
         f'<text x="{pane_x + pane_w - 14}" y="{h - 18}" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{muted}">REALTIME</text>'
         f"</g>"
@@ -786,22 +835,27 @@ def project_wide_pane(
 
 def project_compact_corner(art: str, w: float, color: str) -> str:
     if art == "prism":
+        # Fully inset, unclipped 3-tone architectural isometric prism
         return (
-            f'<g transform="translate({w - 102:.1f}, -4)" stroke="{color}" fill="none">'
-            f'<polygon points="62,6 106,30 106,80 62,104 18,80 18,30" fill="{color}" fill-opacity="0.09" stroke-opacity="0.45" stroke-width="1.3"/>'
-            f'<polyline points="18,30 62,55 106,30" stroke-opacity="0.42" stroke-width="1.2"/>'
-            f'<line x1="62" y1="55" x2="62" y2="104" stroke-opacity="0.42" stroke-width="1.2"/>'
-            f'<polygon points="62,22 88,37 62,52 36,37" fill="{color}" fill-opacity="0.18" stroke-opacity="0.65" stroke-dasharray="3 2"/>'
+            f'<g transform="translate({w - 86:.1f}, 14)">'
+            f'<polygon points="34,4 64,20 34,36 4,20" fill="{color}" fill-opacity="0.20"/>'
+            f'<polygon points="4,20 34,36 34,68 4,52" fill="{color}" fill-opacity="0.10"/>'
+            f'<polygon points="34,36 64,20 64,52 34,68" fill="{color}" fill-opacity="0.04"/>'
+            f'<polygon points="34,4 64,20 64,52 34,68 4,52 4,20" fill="none" stroke="{color}" stroke-opacity="0.72" stroke-width="1.25" stroke-linejoin="round"/>'
+            f'<polyline points="4,20 34,36 64,20" fill="none" stroke="{color}" stroke-opacity="0.65" stroke-width="1.15" stroke-linejoin="round"/>'
+            f'<line x1="34" y1="36" x2="34" y2="68" stroke="{color}" stroke-opacity="0.65" stroke-width="1.15"/>'
+            f'<polygon points="34,13 50,21.5 34,30 18,21.5" fill="{color}" fill-opacity="0.22" stroke="{color}" stroke-opacity="0.88" stroke-width="0.95" stroke-dasharray="2.5 2" stroke-linejoin="round"/>'
+            f'<circle cx="34" cy="36" r="2" fill="{color}" fill-opacity="0.9"/>'
             f"</g>"
         )
     tiles = ""
-    for r in range(5):
-        for c in range(5):
-            if c + (4 - r) < 3:
+    for r in range(4):
+        for c in range(4):
+            if c + (3 - r) < 2:
                 continue
-            op = 0.45 if (r + c) % 3 == 0 else (0.72 if (r == 1 and c == 3) else 0.14)
-            tiles += f'<rect x="{c * 17}" y="{r * 17}" width="14" height="14" fill="{color}" fill-opacity="{op}"/>'
-    return f'<g transform="translate({w - 86:.1f}, 4)">{tiles}</g>'
+            op = 0.72 if (r == 1 and c == 2) else (0.38 if (r + c) % 2 == 0 else 0.16)
+            tiles += f'<rect x="{c * 16}" y="{r * 16}" width="13" height="13" rx="1.5" fill="{color}" fill-opacity="{op}"/>'
+    return f'<g transform="translate({w - 82:.1f}, 14)">{tiles}</g>'
 
 
 def render_project_card(proj: dict[str, Any], metrics: dict[str, Any], mode: str) -> str:
