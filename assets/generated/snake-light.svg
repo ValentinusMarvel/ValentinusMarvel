@@ -47,8 +47,8 @@
   </g>
 
   <!-- Console Top Strip Labels -->
-  <text x="20" y="22.5" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="700" fill="#141413">Strict-grid contribution snake (53x7)</text>
-  <text x="860" y="22.5" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#4A4944">67 active days / 748 commits / Peak 48 per day</text>
+  <text x="20" y="22.5" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="700" fill="#141413">Contribution snake</text>
+  <text x="860" y="22.5" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#4A4944">67 active days / 748 commits</text>
 
   <rect x="0.75" y="0.75" width="878.5" height="222.5" rx="2" fill="none" stroke="#141413" stroke-width="1.5"/>
 </svg>

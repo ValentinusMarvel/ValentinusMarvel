@@ -4,6 +4,6 @@
   <line x1="41" y1="1" x2="41" y2="53" stroke="#141413" stroke-width="1"/>
   <g transform="translate(11,13)" stroke="#F4F1EA" stroke-width="1.6" fill="none" stroke-linecap="square"><polygon points="9,1.5 16.5,5.5 16.5,12.5 9,16.5 1.5,12.5 1.5,5.5"/><polyline points="1.5,5.5 9,9.5 16.5,5.5"/><line x1="9" y1="9.5" x2="9" y2="16.5"/></g>
   <text x="52" y="23" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#FAF8F4">Portfolio</text>
-  <text x="52" y="39.5" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.6" fill="#FCDAD6">3D Interactive Site</text>
+  <text x="52" y="39.5" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.6" fill="#FCDAD6">Live Website</text>
   <text x="201" y="30.5" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FAF8F4">&#8599;</text>
 </svg>

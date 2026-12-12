@@ -723,58 +723,85 @@ def render_connect_button(link: dict[str, Any], mode: str) -> str:
 """
 
 
-def project_artwork(art: str, x: float, y: float, primary: str, secondary: str) -> str:
+def project_wide_pane(
+    art: str,
+    pane_x: float,
+    pane_w: float,
+    h: float,
+    primary: str,
+    secondary: str,
+    pane_bg: str,
+    rule_inner: str,
+    muted: str,
+    fg_on_primary: str,
+) -> str:
     if art == "waveform":
-        # Minimalist Swiss keystroke signal & concentric privacy rings
-        bars = [16, 30, 22, 46, 28, 54, 34, 20, 42, 26]
+        bars = [22, 42, 30, 62, 38, 76, 48, 28, 56, 36]
+        bx0 = pane_x + 14
         bar_els = "".join(
-            f'<rect x="{i * 11}" y="{60 - bh}" width="6" height="{bh}" fill="{primary if i in (3, 5, 8) else secondary}" opacity="{0.95 if i in (3, 5, 8) else 0.45}"/>'
+            f'<rect x="{bx0 + i * 14.5:.1f}" y="{158 - bh}" width="9" height="{bh}" '
+            f'fill="{primary if i in (3, 5, 8) else secondary}" opacity="{0.96 if i in (3, 5, 8) else 0.30}"/>'
             for i, bh in enumerate(bars)
         )
         return (
-            f'<g transform="translate({x},{y})">'
-            f'<rect x="-8" y="-10" width="124" height="86" fill="none" stroke="{secondary}" stroke-width="1" opacity="0.35"/>'
-            f'<line x1="-8" y1="62" x2="116" y2="62" stroke="{secondary}" stroke-width="1" opacity="0.5"/>'
+            f'<g>'
+            f'<rect x="{pane_x}" y="1" width="{pane_w - 1}" height="{h - 2}" fill="{pane_bg}"/>'
+            f'<line x1="{pane_x}" y1="1" x2="{pane_x}" y2="{h - 1}" stroke="{rule_inner}" stroke-width="1"/>'
+            f'<text x="{pane_x + 14}" y="26" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{muted}">SIGNAL / DP</text>'
+            f'<text x="{pane_x + pane_w - 14}" y="26" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{muted}">LSTM</text>'
+            f'<line x1="{pane_x + 14}" y1="88" x2="{pane_x + pane_w - 14}" y2="88" stroke="{secondary}" stroke-opacity="0.14" stroke-dasharray="3 4"/>'
+            f'<line x1="{pane_x + 14}" y1="124" x2="{pane_x + pane_w - 14}" y2="124" stroke="{secondary}" stroke-opacity="0.14" stroke-dasharray="3 4"/>'
+            f'<line x1="{pane_x + 14}" y1="159" x2="{pane_x + pane_w - 14}" y2="159" stroke="{secondary}" stroke-opacity="0.35"/>'
             f'{bar_els}'
-            f'<circle cx="96" cy="8" r="10" fill="none" stroke="{primary}" stroke-width="1.5"/>'
-            f'<circle cx="96" cy="8" r="3.5" fill="{primary}"/>'
+            f'<path d="M {bx0:.1f} 138 Q {bx0 + 42:.1f} 92, {bx0 + 76:.1f} 78 T {bx0 + 142:.1f} 130" fill="none" stroke="{primary}" stroke-width="1.5" stroke-dasharray="4 3"/>'
+            f'<text x="{pane_x + 14}" y="{h - 18}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{muted}">FL + DP</text>'
+            f'<text x="{pane_x + pane_w - 14}" y="{h - 18}" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{muted}">MIA EVAL</text>'
             f"</g>"
         )
-    if art == "prism":
-        # Minimalist spatial 3D wireframe cube / dissection cross-section
-        return (
-            f'<g transform="translate({x},{y})" stroke="{primary}" stroke-width="1.3" fill="none">'
-            f'<polygon points="36,4 66,20 66,52 36,68 6,52 6,20" opacity="0.9"/>'
-            f'<polyline points="6,20 36,36 66,20" opacity="0.85"/>'
-            f'<line x1="36" y1="36" x2="36" y2="68" opacity="0.85"/>'
-            f'<polygon points="36,16 54,26 36,36 18,26" fill="{secondary}" fill-opacity="0.22" stroke="{primary}" stroke-dasharray="3 2"/>'
-            f"</g>"
-        )
-    if art == "pond":
-        # Minimalist geometric ripple / 2D pixel tile grid
-        tiles = ""
-        for r in range(4):
-            for c in range(4):
-                filled = (r + c) % 3 == 0 or (r == 1 and c == 2)
-                tiles += (
-                    f'<rect x="{c * 14}" y="{r * 14}" width="11" height="11" '
-                    f'fill="{primary}" fill-opacity="{0.82 if filled else 0.16}"/>'
-                )
-        return f'<g transform="translate({x},{y})">{tiles}</g>'
-    # mesh: microservices node topology
+    # mesh: structured microservices bus diagram
+    cx = pane_x + pane_w / 2
+    lx = pane_x + 14
+    rx = pane_x + pane_w - 72
     return (
-        f'<g transform="translate({x},{y})">'
-        f'<line x1="18" y1="18" x2="72" y2="12" stroke="{secondary}" stroke-width="1.2" opacity="0.55"/>'
-        f'<line x1="18" y1="18" x2="48" y2="54" stroke="{secondary}" stroke-width="1.2" opacity="0.55"/>'
-        f'<line x1="72" y1="12" x2="102" y2="44" stroke="{secondary}" stroke-width="1.2" opacity="0.55"/>'
-        f'<line x1="48" y1="54" x2="102" y2="44" stroke="{secondary}" stroke-width="1.2" opacity="0.55"/>'
-        f'<line x1="72" y1="12" x2="48" y2="54" stroke="{primary}" stroke-width="1.6" stroke-dasharray="3 3"/>'
-        f'<rect x="10" y="10" width="16" height="16" fill="{primary}"/>'
-        f'<rect x="64" y="4" width="16" height="16" fill="{secondary}"/>'
-        f'<rect x="40" y="46" width="16" height="16" fill="{primary}"/>'
-        f'<rect x="94" y="36" width="16" height="16" fill="none" stroke="{secondary}" stroke-width="1.8"/>'
+        f'<g>'
+        f'<rect x="{pane_x}" y="1" width="{pane_w - 1}" height="{h - 2}" fill="{pane_bg}"/>'
+        f'<line x1="{pane_x}" y1="1" x2="{pane_x}" y2="{h - 1}" stroke="{rule_inner}" stroke-width="1"/>'
+        f'<text x="{pane_x + 14}" y="26" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{muted}">TOPOLOGY</text>'
+        f'<text x="{pane_x + pane_w - 14}" y="26" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{muted}">DOCKER</text>'
+        f'<path d="M {lx + 58:.1f} 73 H {cx:.1f} V 133 H {lx + 58:.1f} M {cx:.1f} 133 H {rx:.1f}" fill="none" stroke="{secondary}" stroke-opacity="0.42" stroke-width="1.3"/>'
+        f'<line x1="{lx + 58:.1f}" y1="73" x2="{rx:.1f}" y2="73" stroke="{primary}" stroke-width="1.5" stroke-dasharray="3 3"/>'
+        f'<rect x="{lx:.1f}" y="60" width="58" height="26" fill="{primary}"/>'
+        f'<text x="{lx + 29:.1f}" y="76.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="9" font-weight="700" fill="{fg_on_primary}">WS GATE</text>'
+        f'<rect x="{rx:.1f}" y="60" width="58" height="26" fill="{secondary}" fill-opacity="0.1" stroke="{secondary}" stroke-width="1.1"/>'
+        f'<text x="{rx + 29:.1f}" y="76.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="9" font-weight="700" fill="{secondary}">ARENA JS</text>'
+        f'<rect x="{lx:.1f}" y="120" width="58" height="26" fill="{secondary}" fill-opacity="0.1" stroke="{secondary}" stroke-width="1.1"/>'
+        f'<text x="{lx + 29:.1f}" y="136.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="9" font-weight="700" fill="{secondary}">JAVA SVC</text>'
+        f'<rect x="{rx:.1f}" y="120" width="58" height="26" fill="none" stroke="{primary}" stroke-width="1.4"/>'
+        f'<text x="{rx + 29:.1f}" y="136.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="9" font-weight="700" fill="{primary}">STATE</text>'
+        f'<text x="{pane_x + 14}" y="{h - 18}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{muted}">POLYGLOT</text>'
+        f'<text x="{pane_x + pane_w - 14}" y="{h - 18}" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{muted}">REALTIME</text>'
         f"</g>"
     )
+
+
+def project_compact_corner(art: str, w: float, color: str) -> str:
+    if art == "prism":
+        return (
+            f'<g transform="translate({w - 102:.1f}, -4)" stroke="{color}" fill="none">'
+            f'<polygon points="62,6 106,30 106,80 62,104 18,80 18,30" fill="{color}" fill-opacity="0.09" stroke-opacity="0.45" stroke-width="1.3"/>'
+            f'<polyline points="18,30 62,55 106,30" stroke-opacity="0.42" stroke-width="1.2"/>'
+            f'<line x1="62" y1="55" x2="62" y2="104" stroke-opacity="0.42" stroke-width="1.2"/>'
+            f'<polygon points="62,22 88,37 62,52 36,37" fill="{color}" fill-opacity="0.18" stroke-opacity="0.65" stroke-dasharray="3 2"/>'
+            f"</g>"
+        )
+    tiles = ""
+    for r in range(5):
+        for c in range(5):
+            if c + (4 - r) < 3:
+                continue
+            op = 0.45 if (r + c) % 3 == 0 else (0.72 if (r == 1 and c == 3) else 0.14)
+            tiles += f'<rect x="{c * 17}" y="{r * 17}" width="14" height="14" fill="{color}" fill-opacity="{op}"/>'
+    return f'<g transform="translate({w - 86:.1f}, 4)">{tiles}</g>'
 
 
 def render_project_card(proj: dict[str, Any], metrics: dict[str, Any], mode: str) -> str:
@@ -791,10 +818,12 @@ def render_project_card(proj: dict[str, Any], metrics: dict[str, Any], mode: str
         sub = t["invert_sub"]
         muted = t["invert_muted"]
         rule_inner = t["invert_rule"]
+        pane_bg = "#1D1C19" if mode == "light" else "#E9E5DC"
         tag_bg = "none"
         tag_border = t["invert_rule"]
         tag_fg = t["invert_sub"]
         art_primary = t["accents"][proj["accent"]]["bg"]
+        art_fg_on_primary = t["accents"][proj["accent"]]["fg"]
         art_secondary = t["invert_fg"]
         cta_color = t["accents"][proj["accent"]]["ink"]
     elif theme_key in ("cobalt", "ochre", "crimson", "jade"):
@@ -804,10 +833,12 @@ def render_project_card(proj: dict[str, Any], metrics: dict[str, Any], mode: str
         sub = acc["sub"]
         muted = acc["sub"]
         rule_inner = acc["fg"]
+        pane_bg = acc["bg"]
         tag_bg = "none"
         tag_border = acc["fg"]
         tag_fg = acc["fg"]
         art_primary = acc["fg"]
+        art_fg_on_primary = acc["bg"]
         art_secondary = acc["fg"]
         cta_color = acc["fg"]
     else:
@@ -816,82 +847,91 @@ def render_project_card(proj: dict[str, Any], metrics: dict[str, Any], mode: str
         sub = t["ink_sub"]
         muted = t["ink_muted"]
         rule_inner = t["rule_soft"]
+        pane_bg = t["paper_alt"]
         tag_bg = t["paper_alt"]
         tag_border = t["rule_soft"]
         tag_fg = t["ink"]
         art_primary = t["accents"][proj["accent"]]["bg"]
+        art_fg_on_primary = t["accents"][proj["accent"]]["fg"]
         art_secondary = t["ink"]
         cta_color = t["accents"][proj["accent"]]["ink"]
 
     rule_opacity = "0.28" if theme_key in ("cobalt", "ochre", "crimson", "jade") else "1"
+    content_right = 356 if is_wide else w
 
-    # Build artwork
     if is_wide:
-        art_svg = project_artwork(proj["art"], w - 144, 64, art_primary, art_secondary)
+        visual_svg = project_wide_pane(
+            proj["art"],
+            pane_x=360,
+            pane_w=w - 360,
+            h=h,
+            primary=art_primary,
+            secondary=art_secondary,
+            pane_bg=pane_bg,
+            rule_inner=rule_inner,
+            muted=muted,
+            fg_on_primary=art_fg_on_primary,
+        )
+        title_block = f'<text x="22" y="56" font-family="{FONT_SANS}" font-size="18.5" font-weight="800" letter-spacing="-0.4" fill="{fg}">{esc(proj["title"])}</text>'
+        desc_y0 = 84
     else:
-        art_svg = project_artwork(proj["art"], w - 82, 18, art_primary, art_secondary)
+        visual_svg = project_compact_corner(proj["art"], w=w, color=art_primary)
+        title_block = (
+            f'<text x="22" y="56" font-family="{FONT_SANS}" font-size="21" font-weight="800" letter-spacing="-0.5" fill="{fg}">{esc(proj["title"])}</text>'
+            f'<text x="22" y="75" font-family="{FONT_SANS}" font-size="12.5" font-weight="600" fill="{sub}">{esc(proj.get("subtitle", ""))}</text>'
+        )
+        desc_y0 = 100
 
-    # Description lines
-    desc_y0 = 104 if is_wide else 108
     lines_svg = "".join(
-        f'<text x="24" y="{desc_y0 + i * 18.5}" font-family="{FONT_SANS}" font-size="12.5" fill="{sub}">{esc(line)}</text>'
+        f'<text x="22" y="{desc_y0 + i * 18.5}" font-family="{FONT_SANS}" font-size="12.2" fill="{sub}">{esc(line)}</text>'
         for i, line in enumerate(proj["lines"])
     )
 
-    # Subtitle for compact tiles
-    title_block = (
-        f'<text x="24" y="74" font-family="{FONT_SANS}" font-size="21" font-weight="800" letter-spacing="-0.5" fill="{fg}">{esc(proj["title"])}</text>'
-        if is_wide
-        else (
-            f'<text x="24" y="64" font-family="{FONT_SANS}" font-size="22" font-weight="800" letter-spacing="-0.5" fill="{fg}">{esc(proj["title"])}</text>'
-            f'<text x="24" y="84" font-family="{FONT_SANS}" font-size="13" font-weight="600" fill="{sub}">{esc(proj.get("subtitle", ""))}</text>'
-        )
-    )
-
-    # Bottom tags
     tag_svgs: list[str] = []
-    tx = 24.0
+    tx = 22.0
     ty = 180.0
-    cta_reserve = 118.0 if is_wide else 84.0
-    max_tx = w - cta_reserve
+    cta_reserve = 78.0 if is_wide else 74.0
+    max_tx = content_right - cta_reserve
     for tag in proj["tags"]:
-        tw = approx_w(tag, 9.8, mono=True) + 12
+        tw = approx_w(tag, 9.6, mono=True) + 12
         if tx + tw > max_tx:
             break
         tag_svgs.append(
             f'<g transform="translate({tx:.1f},{ty:.1f})">'
             f'<rect width="{tw:.1f}" height="22" rx="1" fill="{tag_bg}" stroke="{tag_border}" stroke-opacity="{rule_opacity}" stroke-width="1"/>'
-            f'<text x="{tw / 2:.1f}" y="14.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.8" font-weight="600" fill="{tag_fg}">{esc(tag)}</text>'
+            f'<text x="{tw / 2:.1f}" y="14.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.6" font-weight="600" fill="{tag_fg}">{esc(tag)}</text>'
             f"</g>"
         )
-        tx += tw + 6
+        tx += tw + 5
 
     if proj["url"].startswith("https://github.com"):
-        cta_label = f"Star {stars} / Repo" if stars > 0 else "View repo"
+        cta_label = f"Star {stars}" if stars > 0 else "Repo"
     elif proj["url"]:
         cta_label = "itch.io"
     else:
         cta_label = "Archive"
 
-    top_meta = f"{proj['repo']}  /  {proj['status']}" if is_wide else proj["status"]
+    top_meta = f"{proj['repo']} / {proj['status']}" if is_wide else proj["status"]
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(proj['title'])}">
-  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="2" fill="{bg}" stroke="{t['rule']}" stroke-width="1.5"/>
+  <defs>
+    <clipPath id="pc-{esc(proj['id'])}">
+      <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="2"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#pc-{esc(proj['id'])})">
+    <rect width="{w}" height="{h}" fill="{bg}"/>
+    {visual_svg}
 
-  <!-- Top Metadata Line -->
-  <text x="24" y="30" font-family="{FONT_MONO}" font-size="10.8" font-weight="600" fill="{muted}">{esc(top_meta)}</text>
+    <text x="22" y="28" font-family="{FONT_MONO}" font-size="10.2" font-weight="600" fill="{muted}">{esc(top_meta)}</text>
+    {title_block}
+    {lines_svg}
 
-  <!-- Custom Minimalist Vector Artwork -->
-  {art_svg}
-
-  <!-- Title & Body -->
-  {title_block}
-  {lines_svg}
-
-  <!-- Footer Hairline + Tags + CTA -->
-  <line x1="24" y1="168" x2="{w - 24}" y2="168" stroke="{rule_inner}" stroke-opacity="{rule_opacity}" stroke-width="1"/>
-  {''.join(tag_svgs)}
-  <text x="{w - 24}" y="195" text-anchor="end" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{cta_color}">{esc(cta_label)}</text>
+    <line x1="22" y1="168" x2="{content_right - 16}" y2="168" stroke="{rule_inner}" stroke-opacity="{rule_opacity}" stroke-width="1"/>
+    {''.join(tag_svgs)}
+    <text x="{content_right - 16}" y="195" text-anchor="end" font-family="{FONT_MONO}" font-size="10.8" font-weight="700" fill="{cta_color}">{esc(cta_label)}</text>
+  </g>
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="2" fill="none" stroke="{t['rule']}" stroke-width="1.5"/>
 </svg>
 """
 
@@ -962,7 +1002,7 @@ def render_tech_stack(config: dict[str, Any], mode: str) -> str:
     {''.join(rows_svg)}
 
     <line x1="{split_x}" y1="0" x2="{split_x}" y2="{h}" stroke="{t['rule']}" stroke-width="1.2"/>
-    <text x="{split_x + 20}" y="24" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{t['ink_muted']}">Core craft highlights</text>
+    <text x="{split_x + 20}" y="24" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{t['ink_muted']}">Core tools</text>
     {''.join(stickers_svg)}
     <text x="{w - 18}" y="{h - 14}" text-anchor="end" font-family="{FONT_MONO}" font-size="10" fill="{t['ink_muted']}">4 disciplines, 25 tools</text>
   </g>
@@ -1107,10 +1147,10 @@ def render_analytics(metrics: dict[str, Any], mode: str) -> str:
   </g>
 
   <!-- Header Labels -->
-  <text x="20" y="22.5" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{t['ink']}">Telemetry ledger</text>
-  <text x="{split_x - 18}" y="22.5" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" fill="{t['ink_sub']}">Synced {esc(metrics['updated_date'])}</text>
-  <text x="{split_x + 20}" y="22.5" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{t['ink']}">Language footprint</text>
-  <text x="{w - 18}" y="22.5" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" fill="{t['ink_sub']}">Top {len(langs)} langs</text>
+  <text x="20" y="22.5" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{t['ink']}">Activity</text>
+  <text x="{split_x - 18}" y="22.5" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" fill="{t['ink_sub']}">Updated {esc(metrics['updated_date'])}</text>
+  <text x="{split_x + 20}" y="22.5" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{t['ink']}">Languages</text>
+  <text x="{w - 18}" y="22.5" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" fill="{t['ink_sub']}">Top {len(langs)}</text>
 
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="2" fill="none" stroke="{t['rule']}" stroke-width="1.5"/>
 </svg>
@@ -1475,8 +1515,8 @@ def render_strict_snake(metrics: dict[str, Any], mode: str) -> str:
   </g>
 
   <!-- Console Top Strip Labels -->
-  <text x="20" y="22.5" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{t['ink']}">Strict-grid contribution snake (53x7)</text>
-  <text x="{w - 20}" y="22.5" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" fill="{t['ink_sub']}">{metrics['active_days']} active days / {metrics['total_contributions']:,} commits / Peak {metrics['max_day']} per day</text>
+  <text x="20" y="22.5" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{t['ink']}">Contribution snake</text>
+  <text x="{w - 20}" y="22.5" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" fill="{t['ink_sub']}">{metrics['active_days']} active days / {metrics['total_contributions']:,} commits</text>
 
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="2" fill="none" stroke="{t['rule']}" stroke-width="1.5"/>
 </svg>
@@ -1495,10 +1535,10 @@ def main() -> int:
     (OUT_DIR / "metrics.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
     section_headers = [
-        ("sec-work", "01", "Selected Work", "Asymmetric archive / public & private"),
-        ("sec-stack", "02", "Tech Stack Specimen", "Languages, engines & craft tools"),
-        ("sec-analytics", "03", "Live GitHub Telemetry", "Auto-refreshed daily via Actions"),
-        ("sec-snake", "04", "Contribution Arena", "Strictly bounded inside 53x7 grid"),
+        ("sec-work", "01", "Selected Work", "Public & private projects"),
+        ("sec-stack", "02", "Tech Stack", "Languages, frameworks & engines"),
+        ("sec-analytics", "03", "GitHub Activity", "Updated daily"),
+        ("sec-snake", "04", "Contribution Snake", "Built from real commit history"),
     ]
 
     for mode in ("dark", "light"):

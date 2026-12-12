@@ -34,10 +34,10 @@
   </g>
 
   <!-- Header Labels -->
-  <text x="20" y="22.5" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="700" fill="#F2EFE9">Telemetry ledger</text>
-  <text x="498" y="22.5" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#B3AFA6">Synced 2026-12-12</text>
-  <text x="536" y="22.5" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="700" fill="#F2EFE9">Language footprint</text>
-  <text x="862" y="22.5" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#B3AFA6">Top 8 langs</text>
+  <text x="20" y="22.5" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="700" fill="#F2EFE9">Activity</text>
+  <text x="498" y="22.5" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#B3AFA6">Updated 2026-12-12</text>
+  <text x="536" y="22.5" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="700" fill="#F2EFE9">Languages</text>
+  <text x="862" y="22.5" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#B3AFA6">Top 8</text>
 
   <rect x="0.75" y="0.75" width="878.5" height="334.5" rx="2" fill="none" stroke="#3A3D47" stroke-width="1.5"/>
 </svg>
