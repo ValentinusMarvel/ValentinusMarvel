@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-Bento Studio Colorful — Dynamic GitHub Profile SVG Generator.
+ValentinusMarvel GitHub Profile — Swiss Editorial + Crimson Pop-Ink SVG Engine.
 Zero external dependencies (Python 3 standard library only).
-Fetches live GitHub GraphQL telemetry and renders adaptive Dark + Light SVGs.
+Generates adaptive Dark + Light SVGs including a custom strictly-in-bounds
+53x7 Contribution Snake animation from live GitHub GraphQL telemetry.
 """
 
 from __future__ import annotations
@@ -23,69 +24,96 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT / "data" / "profile_config.json"
 OUT_DIR = ROOT / "assets" / "generated"
 
-FONT_SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif"
+FONT_SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
 FONT_MONO = "'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace"
 
 THEMES: dict[str, dict[str, Any]] = {
-    "dark": {
-        "bg": "#0F141F",
-        "card": "#151C2B",
-        "card_alt": "#1A2234",
-        "border": "#263147",
-        "border_soft": "#1F293D",
-        "text": "#F8FAFC",
-        "text_sub": "#94A3B8",
-        "text_muted": "#64748B",
-        "dot": "#2A3650",
-        "bar_track": "#1E293B",
-        "accents": {
-            "cyan": {"fg": "#22D3EE", "bg": "#0E2936", "border": "#164E63"},
-            "violet": {"fg": "#A78BFA", "bg": "#211A3D", "border": "#4C1D95"},
-            "emerald": {"fg": "#34D399", "bg": "#0D2B24", "border": "#065F46"},
-            "amber": {"fg": "#FBBF24", "bg": "#2E220D", "border": "#78350F"},
-            "coral": {"fg": "#FB7185", "bg": "#311420", "border": "#881337"},
-        },
-        "aurora": ("#06B6D4", "#8B5CF6", "#10B981", "#F43F5E"),
-        "aurora_opacity": (0.28, 0.26, 0.22, 0.16),
-    },
     "light": {
-        "bg": "#FFFFFF",
-        "card": "#FFFFFF",
-        "card_alt": "#F8FAFC",
-        "border": "#E2E8F0",
-        "border_soft": "#EDF2F7",
-        "text": "#0F172A",
-        "text_sub": "#475569",
-        "text_muted": "#64748B",
-        "dot": "#CBD5E1",
-        "bar_track": "#E2E8F0",
+        "paper": "#F4F1EA",
+        "paper_alt": "#EAE5DA",
+        "ink": "#141413",
+        "ink_sub": "#4A4944",
+        "ink_muted": "#7A766D",
+        "rule": "#141413",
+        "rule_soft": "#CFC9BC",
+        "invert_bg": "#141413",
+        "invert_fg": "#F4F1EA",
+        "invert_sub": "#B8B3A8",
+        "invert_muted": "#8A857B",
+        "invert_rule": "#2E2D2A",
         "accents": {
-            "cyan": {"fg": "#0891B2", "bg": "#ECFEFF", "border": "#A5F3FC"},
-            "violet": {"fg": "#7C3AED", "bg": "#F5F3FF", "border": "#DDD6FE"},
-            "emerald": {"fg": "#059669", "bg": "#ECFDF5", "border": "#A7F3D0"},
-            "amber": {"fg": "#D97706", "bg": "#FFFBEB", "border": "#FDE68A"},
-            "coral": {"fg": "#E11D48", "bg": "#FFF1F2", "border": "#FECDD3"},
+            "crimson": {"bg": "#D93829", "fg": "#FAF8F4", "sub": "#FCDAD6", "ink": "#D93829"},
+            "cobalt": {"bg": "#2352C4", "fg": "#FAF8F4", "sub": "#D6E3FF", "ink": "#2352C4"},
+            "ochre": {"bg": "#E29E1B", "fg": "#141413", "sub": "#473106", "ink": "#B57907"},
+            "jade": {"bg": "#0F766E", "fg": "#FAF8F4", "sub": "#CCFBF1", "ink": "#0F766E"},
         },
-        "aurora": ("#22D3EE", "#A78BFA", "#34D399", "#FB7185"),
-        "aurora_opacity": (0.22, 0.20, 0.18, 0.14),
+        "bar_normal": "#252422",
+        "bar_zero": "#DCD6C9",
+        "bar_peak": "#D93829",
+        "snake_empty": "#E3DDD1",
+        "snake_levels": ("#E8B954", "#4A7AE6", "#169087", "#D93829"),
+        "snake_head": "#141413",
+        "snake_body": ("#262522", "#3A3934", "#52504A", "#6D6A62", "#88847B"),
+        "snake_eye": "#F4F1EA",
+        "snake_flash": "#FFFFFF",
+        "lang_palette": {
+            "C#": "#0F766E",
+            "Python": "#D93829",
+            "TypeScript": "#2352C4",
+            "PHP": "#6D4C9E",
+            "JavaScript": "#D9910F",
+            "CSS": "#3A7CA5",
+            "Java": "#C45B28",
+            "ShaderLab": "#9E3B6E",
+            "HLSL": "#B84A39",
+            "Rust": "#8C4A27",
+            "Go": "#0E7490",
+            "Kotlin": "#7C3AED",
+        },
     },
-}
-
-LANG_COLORS: dict[str, str] = {
-    "Python": "#38BDF8",
-    "C#": "#34D399",
-    "TypeScript": "#818CF8",
-    "JavaScript": "#FBBF24",
-    "PHP": "#A78BFA",
-    "Java": "#FB923C",
-    "Go": "#22D3EE",
-    "ShaderLab": "#F472B6",
-    "HLSL": "#FB7185",
-    "Rust": "#F97316",
-    "Kotlin": "#C084FC",
-    "CSS": "#60A5FA",
-    "HTML": "#F87171",
-    "Blade": "#E879F9",
+    "dark": {
+        "paper": "#15161A",
+        "paper_alt": "#1D1F25",
+        "ink": "#F2EFE9",
+        "ink_sub": "#B3AFA6",
+        "ink_muted": "#7C7971",
+        "rule": "#3A3D47",
+        "rule_soft": "#282A33",
+        "invert_bg": "#F2EFE9",
+        "invert_fg": "#141413",
+        "invert_sub": "#4A4944",
+        "invert_muted": "#75726A",
+        "invert_rule": "#D4CFC4",
+        "accents": {
+            "crimson": {"bg": "#E84535", "fg": "#FFFFFF", "sub": "#FFDAD6", "ink": "#F15B4C"},
+            "cobalt": {"bg": "#3668E8", "fg": "#FFFFFF", "sub": "#DBE7FF", "ink": "#5E8BFF"},
+            "ochre": {"bg": "#E8AA24", "fg": "#141413", "sub": "#453105", "ink": "#F0B83A"},
+            "jade": {"bg": "#159A8E", "fg": "#0C1514", "sub": "#0E3632", "ink": "#2CC5B6"},
+        },
+        "bar_normal": "#9A968D",
+        "bar_zero": "#252731",
+        "bar_peak": "#F15B4C",
+        "snake_empty": "#22252E",
+        "snake_levels": ("#E8AA24", "#4D7EF2", "#1BB3A5", "#F15B4C"),
+        "snake_head": "#F2EFE9",
+        "snake_body": ("#DBD7CE", "#BEB9AF", "#9F9A90", "#817C73", "#656159"),
+        "snake_eye": "#141413",
+        "snake_flash": "#F2EFE9",
+        "lang_palette": {
+            "C#": "#2CC5B6",
+            "Python": "#F15B4C",
+            "TypeScript": "#5E8BFF",
+            "PHP": "#A78BFA",
+            "JavaScript": "#F0B83A",
+            "CSS": "#60A5FA",
+            "Java": "#FB8C50",
+            "ShaderLab": "#E879A9",
+            "HLSL": "#F87171",
+            "Rust": "#EA7D4B",
+            "Go": "#22D3EE",
+            "Kotlin": "#C084FC",
+        },
+    },
 }
 
 GRAPHQL_QUERY = """
@@ -106,6 +134,7 @@ query($login: String!) {
           contributionDays {
             date
             contributionCount
+            weekday
           }
         }
       }
@@ -137,9 +166,8 @@ def esc(text: Any) -> str:
     return html.escape(str(text), quote=True)
 
 
-def approx_text_width(text: str, font_size: float, mono: bool = False) -> float:
-    factor = 0.62 if mono else 0.56
-    return len(text) * font_size * factor
+def approx_w(text: str, size: float, mono: bool = False) -> float:
+    return len(text) * size * (0.61 if mono else 0.55)
 
 
 def get_github_token() -> str | None:
@@ -173,7 +201,7 @@ def fetch_github_stats(username: str, token: str | None) -> dict[str, Any]:
         headers={
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",
-            "User-Agent": "bento-studio-profile-generator",
+            "User-Agent": "swiss-popink-profile-generator",
         },
         method="POST",
     )
@@ -186,19 +214,22 @@ def fetch_github_stats(username: str, token: str | None) -> dict[str, Any]:
 
     if "errors" in body:
         raise RuntimeError(f"GitHub GraphQL errors: {body['errors']}")
-
     return body["data"]["user"]
 
 
-def compute_streaks(weeks: list[dict[str, Any]]) -> tuple[int, int, list[int]]:
+def compute_calendar_metrics(weeks: list[dict[str, Any]]) -> tuple[int, int, list[int], list[dict[str, Any]]]:
     days: list[tuple[str, int]] = []
     weekly_totals: list[int] = []
-    for week in weeks:
+    grid_cells: list[dict[str, Any]] = []
+
+    for wi, week in enumerate(weeks):
         w_sum = 0
         for day in week.get("contributionDays", []):
             cnt = int(day.get("contributionCount", 0))
+            wd = int(day.get("weekday", 0))
             days.append((day["date"], cnt))
             w_sum += cnt
+            grid_cells.append({"col": wi, "row": wd, "count": cnt, "date": day["date"]})
         weekly_totals.append(w_sum)
 
     longest = 0
@@ -210,7 +241,6 @@ def compute_streaks(weeks: list[dict[str, Any]]) -> tuple[int, int, list[int]]:
         else:
             running = 0
 
-    # Current streak: count backwards from today (allowing today to be 0 if yesterday > 0)
     current = 0
     if days:
         idx = len(days) - 1
@@ -220,14 +250,14 @@ def compute_streaks(weeks: list[dict[str, Any]]) -> tuple[int, int, list[int]]:
             current += 1
             idx -= 1
 
-    return current, longest, weekly_totals[-16:]
+    return current, longest, weekly_totals[-16:], grid_cells
 
 
 def process_metrics(user: dict[str, Any], config: dict[str, Any]) -> dict[str, Any]:
     contrib = user["contributionsCollection"]
     cal = contrib["contributionCalendar"]
     weeks = cal.get("weeks", [])
-    current_streak, longest_streak, last_16_weeks = compute_streaks(weeks)
+    current_streak, longest_streak, last_16_weeks, grid_cells = compute_calendar_metrics(weeks)
 
     repos = user["repositories"]["nodes"]
     has_private_repos = any(r.get("isPrivate") for r in repos)
@@ -243,7 +273,6 @@ def process_metrics(user: dict[str, Any], config: dict[str, Any]) -> dict[str, A
         for edge in repo.get("languages", {}).get("edges", []):
             lname = edge["node"]["name"]
             size = int(edge["size"])
-            # Normalize notebook JSON metadata bloat into Python code weight
             if lname == "Jupyter Notebook":
                 lang_bytes["Python"] = lang_bytes.get("Python", 0) + int(size * 0.22)
             elif lname == "Blade":
@@ -253,23 +282,16 @@ def process_metrics(user: dict[str, Any], config: dict[str, Any]) -> dict[str, A
             else:
                 lang_bytes[lname] = lang_bytes.get(lname, 0) + size
 
-    # If running with default GITHUB_TOKEN (no private repo scope), merge verified private snapshot
     if not has_private_repos:
         for lname, size in config.get("private_language_snapshot", {}).items():
             lang_bytes[lname] = lang_bytes.get(lname, 0) + int(size)
 
-    # Sort and take top 8 languages
     sorted_langs = sorted(lang_bytes.items(), key=lambda kv: kv[1], reverse=True)
-    top_langs_raw = sorted_langs[:8]
-    total_bytes = sum(v for _, v in top_langs_raw) or 1
+    top_raw = sorted_langs[:8]
+    total_bytes = sum(v for _, v in top_raw) or 1
     top_languages = [
-        {
-            "name": name,
-            "bytes": size,
-            "pct": (size / total_bytes) * 100.0,
-            "color": LANG_COLORS.get(name, "#94A3B8"),
-        }
-        for name, size in top_langs_raw
+        {"name": name, "bytes": size, "pct": (size / total_bytes) * 100.0}
+        for name, size in top_raw
     ]
 
     total_commits = int(contrib.get("totalCommitContributions", 0)) + int(
@@ -277,8 +299,10 @@ def process_metrics(user: dict[str, Any], config: dict[str, Any]) -> dict[str, A
     )
     repo_count = max(int(user["repositories"]["totalCount"]), len(repos))
     if not has_private_repos:
-        # Include the 3 known private original repositories when running under public-only token
         repo_count = max(repo_count, len(repos) + 3)
+
+    active_days = sum(1 for c in grid_cells if c["count"] > 0)
+    max_day = max((c["count"] for c in grid_cells), default=0)
 
     return {
         "updated_date": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),
@@ -294,190 +318,152 @@ def process_metrics(user: dict[str, Any], config: dict[str, Any]) -> dict[str, A
         "top_languages": top_languages,
         "repo_stars": repo_stars,
         "has_private_scope": has_private_repos,
+        "grid_weeks": len(weeks),
+        "active_days": active_days,
+        "max_day": max_day,
+        "grid_cells": grid_cells,
     }
 
 
-def discipline_icon_svg(accent: str, x: float, y: float, color: str) -> str:
-    if accent == "cyan":
-        # Neural network / AI nodes icon
-        return (
-            f'<g transform="translate({x},{y})" stroke="{color}" stroke-width="1.6" fill="none" stroke-linecap="round">'
-            f'<circle cx="4" cy="4" r="2.2"/><circle cx="14" cy="3" r="2.2"/>'
-            f'<circle cx="14" cy="13" r="2.2"/><circle cx="4" cy="14" r="2.2"/>'
-            f'<line x1="6.1" y1="4.4" x2="11.9" y2="3.4"/>'
-            f'<line x1="5.8" y1="5.5" x2="12.2" y2="11.6"/>'
-            f'<line x1="6.1" y1="13.5" x2="11.9" y2="13.1"/>'
-            f'<line x1="5.8" y1="12.5" x2="12.2" y2="4.6"/>'
-            f"</g>"
-        )
-    if accent == "violet":
-        # 3D Cube / WebXR icon
-        return (
-            f'<g transform="translate({x},{y})" stroke="{color}" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round">'
-            f'<polygon points="9,1 16.5,5.2 16.5,12.8 9,17 1.5,12.8 1.5,5.2"/>'
-            f'<polyline points="1.5,5.2 9,9.3 16.5,5.2"/>'
-            f'<line x1="9" y1="9.3" x2="9" y2="17"/>'
-            f"</g>"
-        )
-    # Gamepad / Indie Game Dev icon (emerald)
-    return (
-        f'<g transform="translate({x},{y})" stroke="{color}" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">'
-        f'<rect x="1.5" y="4" width="15" height="10" rx="4.5"/>'
-        f'<line x1="5.5" y1="7.2" x2="5.5" y2="10.8"/>'
-        f'<line x1="3.7" y1="9" x2="7.3" y2="9"/>'
-        f'<circle cx="12.2" cy="8" r="0.9" fill="{color}" stroke="none"/>'
-        f'<circle cx="14" cy="10" r="0.9" fill="{color}" stroke="none"/>'
-        f"</g>"
-    )
-
-
-def render_hero(config: dict[str, Any], metrics: dict[str, Any], mode: str) -> str:
+def render_section_header(index: str, title: str, right_note: str, mode: str) -> str:
     t = THEMES[mode]
-    a1, a2, a3, a4 = t["aurora"]
-    o1, o2, o3, o4 = t["aurora_opacity"]
-    cyan = t["accents"]["cyan"]
-    violet = t["accents"]["violet"]
-    emerald = t["accents"]["emerald"]
-
-    status_text = config["status_badge"]
-    status_w = approx_text_width(status_text, 10.5, mono=True) + 34
-
-    handle_text = f"@{config['username']}  ·  {metrics['total_contributions']:,} contribs / yr"
-    handle_w = approx_text_width(handle_text, 11, mono=True) + 26
-
-    # Bottom 3 discipline pills inside Hero
-    pills = [
-        ("Deep Learning & Privacy ML", "cyan"),
-        ("Full-Stack, Microservices & WebXR", "violet"),
-        ("Unity 2D/3D & Custom Shaders", "emerald"),
-    ]
-    pill_svgs: list[str] = []
-    px = 36.0
-    py = 196.0
-    for label, acc_key in pills:
-        acc = t["accents"][acc_key]
-        pw = approx_text_width(label, 12.0) + 36
-        pill_svgs.append(
-            f'<g transform="translate({px:.1f},{py:.1f})">'
-            f'<rect width="{pw:.1f}" height="30" rx="15" fill="{acc["bg"]}" stroke="{acc["border"]}" stroke-width="1"/>'
-            f'<circle cx="14" cy="15" r="3.5" fill="{acc["fg"]}"/>'
-            f'<text x="25" y="19.2" font-family="{FONT_SANS}" font-size="12" font-weight="600" fill="{acc["fg"]}">{esc(label)}</text>'
-            f"</g>"
-        )
-        px += pw + 10
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="252" viewBox="0 0 880 252" role="img" aria-label="{esc(config['display_name'])} — {esc(config['tagline'])}">
-  <defs>
-    <clipPath id="hero-clip">
-      <rect x="0.5" y="0.5" width="879" height="251" rx="20"/>
-    </clipPath>
-    <pattern id="dot-grid" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="{t['dot']}" opacity="0.55"/>
-    </pattern>
-    <radialGradient id="orb1" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="{a1}" stop-opacity="{o1}"/>
-      <stop offset="100%" stop-color="{a1}" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="orb2" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="{a2}" stop-opacity="{o2}"/>
-      <stop offset="100%" stop-color="{a2}" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="orb3" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="{a3}" stop-opacity="{o3}"/>
-      <stop offset="100%" stop-color="{a3}" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="orb4" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="{a4}" stop-opacity="{o4}"/>
-      <stop offset="100%" stop-color="{a4}" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="accent-line" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{cyan['fg']}"/>
-      <stop offset="50%" stop-color="{violet['fg']}"/>
-      <stop offset="100%" stop-color="{emerald['fg']}"/>
-    </linearGradient>
-    <style>
-      @keyframes driftA {{
-        0%, 100% {{ transform: translate(0px, 0px) scale(1); }}
-        50% {{ transform: translate(28px, -16px) scale(1.08); }}
-      }}
-      @keyframes driftB {{
-        0%, 100% {{ transform: translate(0px, 0px) scale(1); }}
-        50% {{ transform: translate(-24px, 18px) scale(1.06); }}
-      }}
-      @keyframes driftC {{
-        0%, 100% {{ transform: translate(0px, 0px) scale(1); }}
-        50% {{ transform: translate(18px, 14px) scale(1.1); }}
-      }}
-      @keyframes pulseDot {{
-        0%, 100% {{ opacity: 1; }}
-        50% {{ opacity: 0.35; }}
-      }}
-      .orb-a {{ animation: driftA 11s ease-in-out infinite; transform-origin: 180px 60px; }}
-      .orb-b {{ animation: driftB 13s ease-in-out infinite; transform-origin: 690px 80px; }}
-      .orb-c {{ animation: driftC 15s ease-in-out infinite; transform-origin: 500px 220px; }}
-      .pulse {{ animation: pulseDot 2.4s ease-in-out infinite; }}
-    </style>
-  </defs>
-
-  <g clip-path="url(#hero-clip)">
-    <rect width="880" height="252" fill="{t['bg']}"/>
-    <rect width="880" height="252" fill="url(#dot-grid)"/>
-    <circle class="orb-a" cx="160" cy="45" r="240" fill="url(#orb1)"/>
-    <circle class="orb-b" cx="715" cy="58" r="260" fill="url(#orb2)"/>
-    <circle class="orb-c" cx="480" cy="235" r="220" fill="url(#orb3)"/>
-    <circle cx="820" cy="220" r="160" fill="url(#orb4)"/>
-    <rect x="0" y="0" width="880" height="4" fill="url(#accent-line)"/>
-  </g>
-
-  <rect x="0.5" y="0.5" width="879" height="251" rx="20" fill="none" stroke="{t['border']}" stroke-width="1"/>
-
-  <!-- Top Status Row -->
-  <g transform="translate(36, 28)">
-    <rect width="{status_w:.1f}" height="26" rx="13" fill="{emerald['bg']}" stroke="{emerald['border']}" stroke-width="1"/>
-    <circle class="pulse" cx="14" cy="13" r="4" fill="{emerald['fg']}"/>
-    <text x="25" y="16.8" font-family="{FONT_MONO}" font-size="10.5" font-weight="600" letter-spacing="0.4" fill="{emerald['fg']}">{esc(status_text)}</text>
-  </g>
-
-  <g transform="translate({844 - handle_w:.1f}, 28)">
-    <rect width="{handle_w:.1f}" height="26" rx="13" fill="{t['card_alt']}" stroke="{t['border']}" stroke-width="1"/>
-    <text x="{handle_w / 2:.1f}" y="16.8" text-anchor="middle" font-family="{FONT_MONO}" font-size="11" font-weight="500" fill="{t['text_sub']}">{esc(handle_text)}</text>
-  </g>
-
-  <!-- Main Display Name -->
-  <text x="36" y="114" font-family="{FONT_SANS}" font-size="40" font-weight="800" letter-spacing="-0.8" fill="{t['text']}">{esc(config['display_name'])}</text>
-  <rect x="36" y="128" width="136" height="4" rx="2" fill="url(#accent-line)"/>
-
-  <!-- Crisp Subtitle -->
-  <text x="36" y="164" font-family="{FONT_SANS}" font-size="15.5" font-weight="500" fill="{t['text_sub']}">{esc(config['tagline'])}</text>
-
-  <!-- Discipline Chips -->
-  {''.join(pill_svgs)}
+    crimson = t["accents"]["crimson"]["ink"]
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="44" viewBox="0 0 880 44" role="img" aria-label="{esc(title)}">
+  <rect x="0" y="21" width="8" height="8" fill="{crimson}"/>
+  <text x="16" y="29" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" fill="{t['ink_muted']}">{esc(index)}</text>
+  <text x="42" y="29.5" font-family="{FONT_SANS}" font-size="14.5" font-weight="700" letter-spacing="-0.2" fill="{t['ink']}">{esc(title)}</text>
+  <text x="880" y="29" text-anchor="end" font-family="{FONT_MONO}" font-size="11" fill="{t['ink_muted']}">{esc(right_note)}</text>
+  <line x1="0" y1="40" x2="880" y2="40" stroke="{t['rule']}" stroke-width="1.5"/>
 </svg>
 """
 
 
-def link_icon_svg(link_id: str, color: str) -> str:
+def render_masthead(config: dict[str, Any], metrics: dict[str, Any], mode: str) -> str:
+    t = THEMES[mode]
+    crimson = t["accents"]["crimson"]
+    w, h = 880, 304
+    top_h = 34
+    split_x = 572
+    row_h = (h - top_h) / 3  # 90.0
+
+    # Right 3 stacked discipline cells
+    right_rows: list[str] = []
+    for i, disc in enumerate(config["disciplines"]):
+        ry = top_h + i * row_h
+        is_inv = disc["style"] == "invert"
+        acc = t["accents"][disc["accent"]]
+        bg = t["invert_bg"] if is_inv else t["paper"]
+        fg = t["invert_fg"] if is_inv else t["ink"]
+        sub = t["invert_sub"] if is_inv else t["ink_sub"]
+        idx_color = acc["ink"] if not is_inv else crimson["ink"]
+        bar_color = acc["bg"]
+        border_top = f'<line x1="{split_x}" y1="{ry:.1f}" x2="{w}" y2="{ry:.1f}" stroke="{t["rule_soft"]}" stroke-width="1"/>' if i > 0 else ""
+
+        right_rows.append(
+            f'<g>'
+            f'<rect x="{split_x}" y="{ry:.1f}" width="{w - split_x}" height="{row_h:.1f}" fill="{bg}"/>'
+            f'<rect x="{split_x}" y="{ry:.1f}" width="5" height="{row_h:.1f}" fill="{bar_color}"/>'
+            f'{border_top}'
+            f'<text x="{split_x + 22}" y="{ry + 28:.1f}" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{idx_color}">{esc(disc["index"])}</text>'
+            f'<text x="{split_x + 22}" y="{ry + 50:.1f}" font-family="{FONT_SANS}" font-size="15.5" font-weight="700" letter-spacing="-0.2" fill="{fg}">{esc(disc["title"])}</text>'
+            f'<text x="{split_x + 22}" y="{ry + 71:.1f}" font-family="{FONT_SANS}" font-size="11.8" fill="{sub}">{esc(disc["summary"])}</text>'
+            f'</g>'
+        )
+
+    stmt_svg = "".join(
+        f'<text x="34" y="{246 + i * 20}" font-family="{FONT_SANS}" font-size="13.5" fill="{t["ink_sub"]}">{esc(line)}</text>'
+        for i, line in enumerate(config["statement_lines"])
+    )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(config['display_name'])} Swiss Editorial Masthead">
+  <defs>
+    <clipPath id="mh-clip">
+      <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="2"/>
+    </clipPath>
+    <style>
+      @keyframes slowSpin {{
+        from {{ transform: rotate(0deg); }}
+        to {{ transform: rotate(360deg); }}
+      }}
+      @keyframes revSpin {{
+        from {{ transform: rotate(360deg); }}
+        to {{ transform: rotate(0deg); }}
+      }}
+      .orbit-cw {{ animation: slowSpin 34s linear infinite; transform-origin: 472px 124px; }}
+      .orbit-ccw {{ animation: revSpin 22s linear infinite; transform-origin: 472px 124px; }}
+      @media (prefers-reduced-motion: reduce) {{
+        .orbit-cw, .orbit-ccw {{ animation: none; }}
+      }}
+    </style>
+  </defs>
+
+  <g clip-path="url(#mh-clip)">
+    <!-- Primary Paper Canvas -->
+    <rect width="{w}" height="{h}" fill="{t['paper']}"/>
+    <!-- Top Architectural Strip -->
+    <rect x="0" y="0" width="{w}" height="{top_h}" fill="{t['paper_alt']}"/>
+    <line x1="0" y1="{top_h}" x2="{w}" y2="{top_h}" stroke="{t['rule']}" stroke-width="1"/>
+
+    <!-- Swiss Kinetic Graphic (Top-Right of Left Anchor) -->
+    <g>
+      <circle cx="472" cy="124" r="54" fill="{crimson['bg']}"/>
+      <g class="orbit-cw">
+        <circle cx="472" cy="124" r="70" fill="none" stroke="{t['rule']}" stroke-width="1" stroke-dasharray="4 6"/>
+        <circle cx="472" cy="54" r="4" fill="{t['ink']}"/>
+      </g>
+      <g class="orbit-ccw">
+        <circle cx="472" cy="124" r="34" fill="none" stroke="{crimson['fg']}" stroke-width="1.2" stroke-dasharray="18 10"/>
+        <rect x="469" y="121" width="6" height="6" fill="{crimson['fg']}"/>
+      </g>
+      <!-- Subtle Registration Crosshair -->
+      <line x1="388" y1="124" x2="398" y2="124" stroke="{t['ink_muted']}" stroke-width="1"/>
+      <line x1="393" y1="119" x2="393" y2="129" stroke="{t['ink_muted']}" stroke-width="1"/>
+    </g>
+
+    <!-- Right Discipline Stack -->
+    {''.join(right_rows)}
+    <line x1="{split_x}" y1="{top_h}" x2="{split_x}" y2="{h}" stroke="{t['rule']}" stroke-width="1.2"/>
+  </g>
+
+  <!-- Top Bar Typography -->
+  <text x="20" y="21.5" font-family="{FONT_MONO}" font-size="11" font-weight="600" fill="{t['ink']}">{esc(config['username'])} / {esc(config['edition_label'])}</text>
+  <text x="{w - 20}" y="21.5" text-anchor="end" font-family="{FONT_MONO}" font-size="11" fill="{t['ink_sub']}">{metrics['total_contributions']:,} yearly contributions</text>
+
+  <!-- Main Swiss Display Name -->
+  <text x="32" y="124" font-family="{FONT_SANS}" font-size="54" font-weight="800" letter-spacing="-1.8" fill="{t['ink']}">{esc(config['headline_lines'][0])}</text>
+  <text x="32" y="180" font-family="{FONT_SANS}" font-size="54" font-weight="800" letter-spacing="-1.8" fill="{t['ink']}">{esc(config['headline_lines'][1])}</text>
+
+  <!-- Editorial Rule & Statement -->
+  <line x1="34" y1="214" x2="538" y2="214" stroke="{t['rule_soft']}" stroke-width="1"/>
+  {stmt_svg}
+
+  <!-- Crisp Outer Frame -->
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="2" fill="none" stroke="{t['rule']}" stroke-width="1.5"/>
+</svg>
+"""
+
+
+def link_glyph(link_id: str, color: str) -> str:
     if link_id == "email":
         return (
-            f'<g transform="translate(15, 16)" stroke="{color}" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round">'
-            f'<rect x="1" y="3" width="18" height="13" rx="2.5"/>'
-            f'<polyline points="2,4.5 10,10.5 18,4.5"/>'
+            f'<g transform="translate(13,13)" stroke="{color}" stroke-width="1.6" fill="none" stroke-linecap="square">'
+            f'<rect x="1" y="3" width="16" height="12"/>'
+            f'<polyline points="1.5,4 9,10 16.5,4"/>'
             f"</g>"
         )
     if link_id == "itch":
         return (
-            f'<g transform="translate(15, 16)" stroke="{color}" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round">'
-            f'<rect x="1.5" y="4.5" width="17" height="11" rx="4.5"/>'
-            f'<line x1="6" y1="8" x2="6" y2="12"/><line x1="4" y1="10" x2="8" y2="10"/>'
-            f'<circle cx="13" cy="9" r="1" fill="{color}" stroke="none"/>'
-            f'<circle cx="15" cy="11" r="1" fill="{color}" stroke="none"/>'
+            f'<g transform="translate(13,13)" stroke="{color}" stroke-width="1.6" fill="none" stroke-linecap="square">'
+            f'<rect x="1" y="4" width="16" height="10" rx="2"/>'
+            f'<line x1="5.5" y1="7" x2="5.5" y2="11"/><line x1="3.5" y1="9" x2="7.5" y2="9"/>'
+            f'<circle cx="12.5" cy="8.2" r="1" fill="{color}" stroke="none"/>'
+            f'<circle cx="14.5" cy="10.2" r="1" fill="{color}" stroke="none"/>'
             f"</g>"
         )
-    # Kaggle K / trophy chart icon
     return (
-        f'<g transform="translate(15, 16)" stroke="{color}" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">'
-        f'<line x1="4.5" y1="3" x2="4.5" y2="16.5"/>'
-        f'<polyline points="14,3.5 5.5,10 14.5,16.5"/>'
+        f'<g transform="translate(13,13)" stroke="{color}" stroke-width="1.8" fill="none" stroke-linecap="square">'
+        f'<line x1="4" y1="2.5" x2="4" y2="15.5"/>'
+        f'<polyline points="13.5,3 5.5,9 14,15.5"/>'
         f"</g>"
     )
 
@@ -485,307 +471,713 @@ def link_icon_svg(link_id: str, color: str) -> str:
 def render_connect_button(link: dict[str, Any], mode: str) -> str:
     t = THEMES[mode]
     acc = t["accents"][link["accent"]]
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="284" height="52" viewBox="0 0 284 52" role="img" aria-label="{esc(link['label'])}: {esc(link['sub'])}">
-  <rect x="0.5" y="0.5" width="283" height="51" rx="14" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
-  <rect x="8" y="8" width="36" height="36" rx="10" fill="{acc['bg']}" stroke="{acc['border']}" stroke-width="1"/>
-  {link_icon_svg(link['id'], acc['fg'])}
-  <text x="56" y="23" font-family="{FONT_SANS}" font-size="13" font-weight="700" fill="{t['text']}">{esc(link['label'])}</text>
-  <text x="56" y="39" font-family="{FONT_MONO}" font-size="10.5" fill="{t['text_sub']}">{esc(link['sub'])}</text>
-  <text x="266" y="30" text-anchor="end" font-family="{FONT_SANS}" font-size="14" font-weight="700" fill="{acc['fg']}">&#8599;</text>
+    surf = link.get("surface", "paper")
+    if surf == "invert":
+        bg = t["invert_bg"]
+        fg = t["invert_fg"]
+        sub = t["invert_sub"]
+        border = t["rule"]
+    elif surf == "paper_alt":
+        bg = t["paper_alt"]
+        fg = t["ink"]
+        sub = t["ink_sub"]
+        border = t["rule"]
+    else:
+        bg = t["paper"]
+        fg = t["ink"]
+        sub = t["ink_sub"]
+        border = t["rule"]
+
+    w, h = 286, 54
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(link['label'])}">
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="2" fill="{bg}" stroke="{border}" stroke-width="1.5"/>
+  <rect x="1" y="1" width="44" height="{h - 2}" fill="{acc['bg']}"/>
+  <line x1="45" y1="1" x2="45" y2="{h - 1}" stroke="{border}" stroke-width="1"/>
+  {link_glyph(link['id'], acc['fg'])}
+  <text x="58" y="23" font-family="{FONT_SANS}" font-size="13" font-weight="700" fill="{fg}">{esc(link['label'])}</text>
+  <text x="58" y="40" font-family="{FONT_MONO}" font-size="10.2" fill="{sub}">{esc(link['sub'])}</text>
+  <text x="{w - 14}" y="31" text-anchor="end" font-family="{FONT_SANS}" font-size="14" font-weight="700" fill="{fg}">&#8599;</text>
 </svg>
 """
 
 
-def render_focus_pillars(config: dict[str, Any], mode: str) -> str:
-    t = THEMES[mode]
-    card_w = 284
-    gap = 14
-    card_h = 176
-    cards: list[str] = []
-
-    for idx, d in enumerate(config["disciplines"]):
-        x = idx * (card_w + gap)
-        acc = t["accents"][d["accent"]]
-        lines_svg = "".join(
-            f'<text x="20" y="{106 + i * 19}" font-family="{FONT_SANS}" font-size="12.5" fill="{t["text_sub"]}">{esc(line)}</text>'
-            for i, line in enumerate(d["lines"])
+def project_artwork(art: str, x: float, y: float, primary: str, secondary: str) -> str:
+    if art == "waveform":
+        # Minimalist Swiss keystroke signal & concentric privacy rings
+        bars = [16, 30, 22, 46, 28, 54, 34, 20, 42, 26]
+        bar_els = "".join(
+            f'<rect x="{i * 11}" y="{60 - bh}" width="6" height="{bh}" fill="{primary if i in (3, 5, 8) else secondary}" opacity="{0.95 if i in (3, 5, 8) else 0.45}"/>'
+            for i, bh in enumerate(bars)
         )
-        cards.append(
-            f'<g transform="translate({x}, 0)">'
-            f'<clipPath id="fc-{idx}"><rect x="0.5" y="0.5" width="{card_w - 1}" height="{card_h - 1}" rx="16"/></clipPath>'
-            f'<g clip-path="url(#fc-{idx})">'
-            f'<rect width="{card_w}" height="{card_h}" fill="{t["card"]}"/>'
-            f'<rect x="0" y="0" width="{card_w}" height="3.5" fill="{acc["fg"]}"/>'
-            f"</g>"
-            f'<rect x="0.5" y="0.5" width="{card_w - 1}" height="{card_h - 1}" rx="16" fill="none" stroke="{t["border"]}" stroke-width="1"/>'
-            f'<rect x="20" y="22" width="34" height="34" rx="10" fill="{acc["bg"]}" stroke="{acc["border"]}" stroke-width="1"/>'
-            f"{discipline_icon_svg(d['accent'], 28, 30, acc['fg'])}"
-            f'<text x="66" y="35" font-family="{FONT_MONO}" font-size="10" font-weight="600" letter-spacing="0.5" fill="{acc["fg"]}">0{idx + 1} · PILLAR</text>'
-            f'<text x="66" y="52" font-family="{FONT_SANS}" font-size="14" font-weight="700" fill="{t["text"]}">{esc(d["title"])}</text>'
-            f'<line x1="20" y1="74" x2="{card_w - 20}" y2="74" stroke="{t["border_soft"]}" stroke-width="1"/>'
-            f"{lines_svg}"
+        return (
+            f'<g transform="translate({x},{y})">'
+            f'<rect x="-8" y="-10" width="124" height="86" fill="none" stroke="{secondary}" stroke-width="1" opacity="0.35"/>'
+            f'<line x1="-8" y1="62" x2="116" y2="62" stroke="{secondary}" stroke-width="1" opacity="0.5"/>'
+            f'{bar_els}'
+            f'<circle cx="96" cy="8" r="10" fill="none" stroke="{primary}" stroke-width="1.5"/>'
+            f'<circle cx="96" cy="8" r="3.5" fill="{primary}"/>'
             f"</g>"
         )
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="{card_h}" viewBox="0 0 880 {card_h}" role="img" aria-label="Core Engineering Pillars">
-  {''.join(cards)}
-</svg>
-"""
+    if art == "prism":
+        # Minimalist spatial 3D wireframe cube / dissection cross-section
+        return (
+            f'<g transform="translate({x},{y})" stroke="{primary}" stroke-width="1.3" fill="none">'
+            f'<polygon points="36,4 66,20 66,52 36,68 6,52 6,20" opacity="0.9"/>'
+            f'<polyline points="6,20 36,36 66,20" opacity="0.85"/>'
+            f'<line x1="36" y1="36" x2="36" y2="68" opacity="0.85"/>'
+            f'<polygon points="36,16 54,26 36,36 18,26" fill="{secondary}" fill-opacity="0.22" stroke="{primary}" stroke-dasharray="3 2"/>'
+            f"</g>"
+        )
+    if art == "pond":
+        # Minimalist geometric ripple / 2D pixel tile grid
+        tiles = ""
+        for r in range(4):
+            for c in range(4):
+                filled = (r + c) % 3 == 0 or (r == 1 and c == 2)
+                tiles += (
+                    f'<rect x="{c * 14}" y="{r * 14}" width="11" height="11" '
+                    f'fill="{primary}" fill-opacity="{0.82 if filled else 0.16}"/>'
+                )
+        return f'<g transform="translate({x},{y})">{tiles}</g>'
+    # mesh: microservices node topology
+    return (
+        f'<g transform="translate({x},{y})">'
+        f'<line x1="18" y1="18" x2="72" y2="12" stroke="{secondary}" stroke-width="1.2" opacity="0.55"/>'
+        f'<line x1="18" y1="18" x2="48" y2="54" stroke="{secondary}" stroke-width="1.2" opacity="0.55"/>'
+        f'<line x1="72" y1="12" x2="102" y2="44" stroke="{secondary}" stroke-width="1.2" opacity="0.55"/>'
+        f'<line x1="48" y1="54" x2="102" y2="44" stroke="{secondary}" stroke-width="1.2" opacity="0.55"/>'
+        f'<line x1="72" y1="12" x2="48" y2="54" stroke="{primary}" stroke-width="1.6" stroke-dasharray="3 3"/>'
+        f'<rect x="10" y="10" width="16" height="16" fill="{primary}"/>'
+        f'<rect x="64" y="4" width="16" height="16" fill="{secondary}"/>'
+        f'<rect x="40" y="46" width="16" height="16" fill="{primary}"/>'
+        f'<rect x="94" y="36" width="16" height="16" fill="none" stroke="{secondary}" stroke-width="1.8"/>'
+        f"</g>"
+    )
 
 
 def render_project_card(proj: dict[str, Any], metrics: dict[str, Any], mode: str) -> str:
     t = THEMES[mode]
-    acc = t["accents"][proj["accent"]]
-    w, h = 432, 212
+    is_wide = proj["layout"] == "wide"
+    w = 536 if is_wide else 328
+    h = 224
     stars = metrics["repo_stars"].get(proj["repo"], 0)
+    theme_key = proj["theme"]
 
-    badge_w = approx_text_width(proj["badge"], 9.5, mono=True) + 20
+    if theme_key == "invert":
+        bg = t["invert_bg"]
+        fg = t["invert_fg"]
+        sub = t["invert_sub"]
+        muted = t["invert_muted"]
+        rule_inner = t["invert_rule"]
+        tag_bg = "none"
+        tag_border = t["invert_rule"]
+        tag_fg = t["invert_sub"]
+        art_primary = t["accents"][proj["accent"]]["bg"]
+        art_secondary = t["invert_fg"]
+        cta_color = t["accents"][proj["accent"]]["ink"]
+    elif theme_key in ("cobalt", "ochre", "crimson", "jade"):
+        acc = t["accents"][theme_key]
+        bg = acc["bg"]
+        fg = acc["fg"]
+        sub = acc["sub"]
+        muted = acc["sub"]
+        rule_inner = acc["fg"]
+        tag_bg = "none"
+        tag_border = acc["fg"]
+        tag_fg = acc["fg"]
+        art_primary = acc["fg"]
+        art_secondary = acc["fg"]
+        cta_color = acc["fg"]
+    else:
+        bg = t["paper"]
+        fg = t["ink"]
+        sub = t["ink_sub"]
+        muted = t["ink_muted"]
+        rule_inner = t["rule_soft"]
+        tag_bg = t["paper_alt"]
+        tag_border = t["rule_soft"]
+        tag_fg = t["ink"]
+        art_primary = t["accents"][proj["accent"]]["bg"]
+        art_secondary = t["ink"]
+        cta_color = t["accents"][proj["accent"]]["ink"]
+
+    rule_opacity = "0.28" if theme_key in ("cobalt", "ochre", "crimson", "jade") else "1"
+
+    # Build artwork
+    if is_wide:
+        art_svg = project_artwork(proj["art"], w - 144, 64, art_primary, art_secondary)
+    else:
+        art_svg = project_artwork(proj["art"], w - 82, 18, art_primary, art_secondary)
+
+    # Description lines
+    desc_y0 = 104 if is_wide else 108
     lines_svg = "".join(
-        f'<text x="22" y="{104 + i * 18.5}" font-family="{FONT_SANS}" font-size="12.5" fill="{t["text_sub"]}">{esc(line)}</text>'
+        f'<text x="24" y="{desc_y0 + i * 18.5}" font-family="{FONT_SANS}" font-size="12.5" fill="{sub}">{esc(line)}</text>'
         for i, line in enumerate(proj["lines"])
     )
 
-    # Dynamic pill layout along bottom row
+    # Subtitle for compact tiles
+    title_block = (
+        f'<text x="24" y="74" font-family="{FONT_SANS}" font-size="21" font-weight="800" letter-spacing="-0.5" fill="{fg}">{esc(proj["title"])}</text>'
+        if is_wide
+        else (
+            f'<text x="24" y="64" font-family="{FONT_SANS}" font-size="22" font-weight="800" letter-spacing="-0.5" fill="{fg}">{esc(proj["title"])}</text>'
+            f'<text x="24" y="84" font-family="{FONT_SANS}" font-size="13" font-weight="600" fill="{sub}">{esc(proj.get("subtitle", ""))}</text>'
+        )
+    )
+
+    # Bottom tags
     tag_svgs: list[str] = []
-    tx = 22.0
-    ty = 166.0
-    max_tag_x = 315.0 if stars > 0 else 342.0
+    tx = 24.0
+    ty = 180.0
+    cta_reserve = 118.0 if is_wide else 84.0
+    max_tx = w - cta_reserve
     for tag in proj["tags"]:
-        tw = approx_text_width(tag, 10.5, mono=True) + 18
-        if tx + tw > max_tag_x:
+        tw = approx_w(tag, 9.8, mono=True) + 12
+        if tx + tw > max_tx:
             break
         tag_svgs.append(
             f'<g transform="translate({tx:.1f},{ty:.1f})">'
-            f'<rect width="{tw:.1f}" height="24" rx="12" fill="{t["card_alt"]}" stroke="{t["border"]}" stroke-width="1"/>'
-            f'<text x="{tw / 2:.1f}" y="15.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="10.5" font-weight="500" fill="{t["text_sub"]}">{esc(tag)}</text>'
+            f'<rect width="{tw:.1f}" height="22" rx="1" fill="{tag_bg}" stroke="{tag_border}" stroke-opacity="{rule_opacity}" stroke-width="1"/>'
+            f'<text x="{tw / 2:.1f}" y="14.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.8" font-weight="600" fill="{tag_fg}">{esc(tag)}</text>'
             f"</g>"
         )
-        tx += tw + 7
+        tx += tw + 6
 
-    cta_text = "Repo ↗" if proj["url"].startswith("https://github.com") else ("itch.io ↗" if proj["url"] else "Showcase")
-    if stars > 0:
-        cta_text = f"★ {stars} · {cta_text}"
+    if proj["url"].startswith("https://github.com"):
+        cta_label = f"Star {stars} / Repo" if stars > 0 else "View repo"
+    elif proj["url"]:
+        cta_label = "itch.io"
+    else:
+        cta_label = "Archive"
+
+    top_meta = f"{proj['repo']}  /  {proj['status']}" if is_wide else proj["status"]
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(proj['title'])}">
-  <defs>
-    <clipPath id="pc-{esc(proj['id'])}">
-      <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="16"/>
-    </clipPath>
-  </defs>
-  <g clip-path="url(#pc-{esc(proj['id'])})">
-    <rect width="{w}" height="{h}" fill="{t['card']}"/>
-    <rect x="0" y="0" width="{w}" height="4" fill="{acc['fg']}"/>
-  </g>
-  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="16" fill="none" stroke="{t['border']}" stroke-width="1"/>
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="2" fill="{bg}" stroke="{t['rule']}" stroke-width="1.5"/>
 
-  <!-- Repo + Status Badge -->
-  <circle cx="28" cy="30" r="4" fill="{acc['fg']}"/>
-  <text x="39" y="34" font-family="{FONT_MONO}" font-size="11" font-weight="600" fill="{t['text_muted']}">{esc(proj['repo'])}</text>
-  <g transform="translate({w - 22 - badge_w:.1f}, 19)">
-    <rect width="{badge_w:.1f}" height="22" rx="11" fill="{acc['bg']}" stroke="{acc['border']}" stroke-width="1"/>
-    <text x="{badge_w / 2:.1f}" y="14.3" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{acc['fg']}">{esc(proj['badge'])}</text>
-  </g>
+  <!-- Top Metadata Line -->
+  <text x="24" y="30" font-family="{FONT_MONO}" font-size="10.8" font-weight="600" fill="{muted}">{esc(top_meta)}</text>
 
-  <!-- Title & Description -->
-  <text x="22" y="72" font-family="{FONT_SANS}" font-size="17" font-weight="700" fill="{t['text']}">{esc(proj['title'])}</text>
+  <!-- Custom Minimalist Vector Artwork -->
+  {art_svg}
+
+  <!-- Title & Body -->
+  {title_block}
   {lines_svg}
 
-  <!-- Divider & Footer -->
-  <line x1="22" y1="154" x2="{w - 22}" y2="154" stroke="{t['border_soft']}" stroke-width="1"/>
+  <!-- Footer Hairline + Tags + CTA -->
+  <line x1="24" y1="168" x2="{w - 24}" y2="168" stroke="{rule_inner}" stroke-opacity="{rule_opacity}" stroke-width="1"/>
   {''.join(tag_svgs)}
-  <text x="{w - 22}" y="182" text-anchor="end" font-family="{FONT_MONO}" font-size="11" font-weight="600" fill="{acc['fg']}">{esc(cta_text)}</text>
+  <text x="{w - 24}" y="195" text-anchor="end" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{cta_color}">{esc(cta_label)}</text>
 </svg>
 """
 
 
 def render_tech_stack(config: dict[str, Any], mode: str) -> str:
     t = THEMES[mode]
-    sub_w, sub_h = 432, 122
-    gap = 16
-    total_h = sub_h * 2 + gap
-    boxes: list[str] = []
+    w, h = 880, 240
+    split_x = 524
+    row_h = h / 4  # 60.0
 
-    for idx, group in enumerate(config["tech_stack"]):
-        col = idx % 2
-        row = idx // 2
-        gx = col * (sub_w + gap)
-        gy = row * (sub_h + gap)
-        acc = t["accents"][group["accent"]]
-
-        chips: list[str] = []
-        cx = 22.0
-        cy = 50.0
-        max_x = sub_w - 20.0
-        for item in group["items"]:
-            cw = approx_text_width(item, 11.2, mono=False) + 22
-            if cx + cw > max_x:
-                cx = 22.0
-                cy += 31.0
-            chips.append(
-                f'<g transform="translate({cx:.1f},{cy:.1f})">'
-                f'<rect width="{cw:.1f}" height="24" rx="8" fill="{acc["bg"]}" stroke="{acc["border"]}" stroke-width="1"/>'
-                f'<text x="{cw / 2:.1f}" y="15.8" text-anchor="middle" font-family="{FONT_SANS}" font-size="11.2" font-weight="600" fill="{acc["fg"]}">{esc(item)}</text>'
-                f"</g>"
-            )
-            cx += cw + 7.5
-
-        boxes.append(
-            f'<g transform="translate({gx},{gy})">'
-            f'<rect x="0.5" y="0.5" width="{sub_w - 1}" height="{sub_h - 1}" rx="16" fill="{t["card"]}" stroke="{t["border"]}" stroke-width="1"/>'
-            f'<rect x="14" y="18" width="4" height="18" rx="2" fill="{acc["fg"]}"/>'
-            f'<text x="27" y="32" font-family="{FONT_SANS}" font-size="14" font-weight="700" fill="{t["text"]}">{esc(group["category"])}</text>'
-            f'<text x="{sub_w - 20}" y="31" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" fill="{t["text_muted"]}">{len(group["items"])} tools</text>'
-            f"{''.join(chips)}"
+    rows_svg: list[str] = []
+    for idx, grp in enumerate(config["tech_stack"]):
+        ry = idx * row_h
+        acc = t["accents"][grp["accent"]]
+        line = f'<line x1="0" y1="{ry:.1f}" x2="{split_x}" y2="{ry:.1f}" stroke="{t["rule_soft"]}" stroke-width="1"/>' if idx > 0 else ""
+        items_str = ", ".join(grp["items"])
+        rows_svg.append(
+            f"<g>"
+            f"{line}"
+            f'<rect x="20" y="{ry + 16:.1f}" width="9" height="9" fill="{acc["bg"]}"/>'
+            f'<text x="38" y="{ry + 25:.1f}" font-family="{FONT_SANS}" font-size="13.5" font-weight="700" fill="{t["ink"]}">{esc(grp["category"])}</text>'
+            f'<text x="{split_x - 20}" y="{ry + 24:.1f}" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" fill="{t["ink_muted"]}">0{idx + 1}</text>'
+            f'<text x="38" y="{ry + 45:.1f}" font-family="{FONT_MONO}" font-size="10.6" fill="{t["ink_sub"]}">{esc(items_str)}</text>'
             f"</g>"
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="{total_h}" viewBox="0 0 880 {total_h}" role="img" aria-label="Technology Stack Matrix">
-  {''.join(boxes)}
+    # Right tactile rotated sticker collage (inspired by UIlora uilora-tags-bento + print offset)
+    stickers_svg: list[str] = []
+    for st in config["sticker_highlights"]:
+        accent_key = st["accent"]
+        if accent_key == "invert":
+            sbg, sfg = t["invert_bg"], t["invert_fg"]
+        elif accent_key == "paper":
+            sbg, sfg = t["paper"], t["ink"]
+        else:
+            sbg, sfg = t["accents"][accent_key]["bg"], t["accents"][accent_key]["fg"]
+
+        sw = approx_w(st["label"], 11.5, mono=False) + 22
+        sh = 28
+        sx = split_x + st["x"]
+        sy = st["y"]
+        rot = st["rotate"]
+        cx = sx + sw / 2
+        cy = sy + sh / 2
+        stickers_svg.append(
+            f'<g transform="rotate({rot} {cx:.1f} {cy:.1f})">'
+            f'<rect x="{sx + 2.5:.1f}" y="{sy + 2.5:.1f}" width="{sw:.1f}" height="{sh}" rx="2" fill="{t["rule"]}" opacity="0.28"/>'
+            f'<rect x="{sx:.1f}" y="{sy:.1f}" width="{sw:.1f}" height="{sh}" rx="2" fill="{sbg}" stroke="{t["rule"]}" stroke-width="1.2"/>'
+            f'<text x="{cx:.1f}" y="{sy + 18:.1f}" text-anchor="middle" font-family="{FONT_SANS}" font-size="11.5" font-weight="700" fill="{sfg}">{esc(st["label"])}</text>'
+            f"</g>"
+        )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Tech Stack Specimen and Core Tools">
+  <defs>
+    <clipPath id="stk-clip">
+      <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="2"/>
+    </clipPath>
+    <pattern id="stk-dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="{t['ink_muted']}" opacity="0.35"/>
+    </pattern>
+  </defs>
+
+  <g clip-path="url(#stk-clip)">
+    <rect x="0" y="0" width="{split_x}" height="{h}" fill="{t['paper']}"/>
+    <rect x="{split_x}" y="0" width="{w - split_x}" height="{h}" fill="{t['paper_alt']}"/>
+    <rect x="{split_x}" y="0" width="{w - split_x}" height="{h}" fill="url(#stk-dots)"/>
+
+    {''.join(rows_svg)}
+
+    <line x1="{split_x}" y1="0" x2="{split_x}" y2="{h}" stroke="{t['rule']}" stroke-width="1.2"/>
+    <text x="{split_x + 20}" y="24" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{t['ink_muted']}">Core craft highlights</text>
+    {''.join(stickers_svg)}
+    <text x="{w - 18}" y="{h - 14}" text-anchor="end" font-family="{FONT_MONO}" font-size="10" fill="{t['ink_muted']}">4 disciplines, 25 tools</text>
+  </g>
+
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="2" fill="none" stroke="{t['rule']}" stroke-width="1.5"/>
 </svg>
 """
 
 
 def render_analytics(metrics: dict[str, Any], mode: str) -> str:
     t = THEMES[mode]
-    h = 318
-    left_w = 468
-    gap = 16
-    right_w = 880 - left_w - gap  # 396
-    cyan = t["accents"]["cyan"]
-    violet = t["accents"]["violet"]
-    emerald = t["accents"]["emerald"]
-    amber = t["accents"]["amber"]
+    w, h = 880, 336
+    split_x = 516
+    top_h = 36
+    crimson = t["accents"]["crimson"]["ink"]
 
-    # KPI 2x2 grid inside Left Card
+    # 2x2 Swiss KPI Cross-Ledger (ZERO nested rounded boxes, clean breathing room!)
+    kpi_h = 148
+    kpi_mid_x = split_x / 2  # 258
+    kpi_mid_y = top_h + kpi_h / 2  # 110
     kpis = [
-        ("Yearly Contributions", f"{metrics['total_contributions']:,}", "last 12 months", "cyan"),
-        ("Streak (Curr / Best)", f"{metrics['current_streak']}d / {metrics['longest_streak']}d", "active cadence", "amber"),
-        ("Pull Requests", f"{metrics['total_prs']:,}", f"{metrics['total_commits']:,} total commits", "violet"),
-        ("Original Repos", f"{metrics['repo_count']}", f"{metrics['total_stars']} stars · {metrics['followers']} followers", "emerald"),
+        (22, top_h + 12, "Yearly contributions", f"{metrics['total_contributions']:,}", "last 12 months", crimson),
+        (kpi_mid_x + 22, top_h + 12, "Streak (current / best)", f"{metrics['current_streak']}d / {metrics['longest_streak']}d", "active cadence", t["ink"]),
+        (22, kpi_mid_y + 12, "Pull requests", f"{metrics['total_prs']:,}", f"{metrics['total_commits']:,} total commits", t["ink"]),
+        (kpi_mid_x + 22, kpi_mid_y + 12, "Original repositories", f"{metrics['repo_count']}", f"{metrics['total_stars']} stars, {metrics['followers']} followers", t["ink"]),
     ]
-    kpi_svgs: list[str] = []
-    kw, kh = 208, 66
-    for idx, (label, val, sub, acc_key) in enumerate(kpis):
-        col = idx % 2
-        row = idx // 2
-        kx = 20 + col * (kw + 12)
-        ky = 58 + row * (kh + 10)
-        acc = t["accents"][acc_key]
-        kpi_svgs.append(
-            f'<g transform="translate({kx},{ky})">'
-            f'<rect x="0.5" y="0.5" width="{kw - 1}" height="{kh - 1}" rx="12" fill="{t["card_alt"]}" stroke="{t["border"]}" stroke-width="1"/>'
-            f'<circle cx="14" cy="18" r="3.5" fill="{acc["fg"]}"/>'
-            f'<text x="24" y="21.5" font-family="{FONT_SANS}" font-size="10.8" font-weight="600" fill="{t["text_sub"]}">{esc(label)}</text>'
-            f'<text x="14" y="45" font-family="{FONT_MONO}" font-size="17" font-weight="700" fill="{t["text"]}">{esc(val)}</text>'
-            f'<text x="14" y="58" font-family="{FONT_SANS}" font-size="10" fill="{t["text_muted"]}">{esc(sub)}</text>'
-            f"</g>"
-        )
+    kpi_svgs = "".join(
+        f'<g>'
+        f'<text x="{kx:.1f}" y="{ky + 11:.1f}" font-family="{FONT_SANS}" font-size="11" font-weight="600" fill="{t["ink_sub"]}">{esc(lbl)}</text>'
+        f'<text x="{kx:.1f}" y="{ky + 37:.1f}" font-family="{FONT_MONO}" font-size="23" font-weight="700" letter-spacing="-0.6" fill="{color}">{esc(val)}</text>'
+        f'<text x="{kx:.1f}" y="{ky + 52:.1f}" font-family="{FONT_MONO}" font-size="10" fill="{t["ink_muted"]}">{esc(sub)}</text>'
+        f"</g>"
+        for kx, ky, lbl, val, sub, color in kpis
+    )
 
-    # 16-week activity spark-bars
+    # 16-week Crisp Solid Bars (NO per-bar gradient! Single solid Vermilion highlight on peak!)
     weekly = metrics["weekly_16"] or [0] * 16
     peak = max(max(weekly), 1)
-    bar_area_x = 22
-    bar_area_y = 226
-    bar_area_w = left_w - 44  # 424
-    bar_max_h = 62
+    peak_idx = weekly.index(max(weekly))
+    chart_top = top_h + kpi_h  # 164
+    bar_base_y = h - 22  # 292
+    bar_max_h = 74.0
+    bar_x0 = 22.0
+    bar_area_w = split_x - 44.0  # 472
     n_bars = len(weekly)
-    bar_gap = 6
+    bar_gap = 7.0
     bar_w = (bar_area_w - bar_gap * (n_bars - 1)) / max(n_bars, 1)
 
     bars_svg: list[str] = []
     sqrt_peak = math.sqrt(peak)
     for i, val in enumerate(weekly):
-        bx = bar_area_x + i * (bar_w + bar_gap)
-        bh = max(6.0, (math.sqrt(val) / sqrt_peak) * bar_max_h) if val > 0 else 4.0
-        by = bar_area_y + (bar_max_h - bh)
-        opacity = "0.28" if val == 0 else "0.95"
+        bx = bar_x0 + i * (bar_w + bar_gap)
+        if val == 0:
+            bh = 3.0
+            fill = t["bar_zero"]
+        else:
+            bh = max(7.0, (math.sqrt(val) / sqrt_peak) * bar_max_h)
+            fill = t["bar_peak"] if i == peak_idx else t["bar_normal"]
+        by = bar_base_y - bh
         bars_svg.append(
-            f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bar_w:.1f}" height="{bh:.1f}" rx="4" fill="url(#spark-grad)" opacity="{opacity}"/>'
+            f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bar_w:.1f}" height="{bh:.1f}" rx="1.5" fill="{fill}"/>'
         )
+        if i == peak_idx and val > 0:
+            bars_svg.append(
+                f'<text x="{bx + bar_w / 2:.1f}" y="{by - 6:.1f}" text-anchor="middle" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{t["bar_peak"]}">{val}</text>'
+            )
 
-    # Right Card — Language Footprint
+    # Right Spread: Language Footprint Ledger (clean proportional tape + 2-column ruled ledger)
     langs = metrics["top_languages"]
-    bar_x = 22.0
-    bar_y = 66.0
-    bar_total_w = right_w - 44.0  # 352
-    seg_svgs: list[str] = []
-    sx = bar_x
+    palette = t["lang_palette"]
+    right_w = w - split_x  # 364
+    tape_x = split_x + 22.0
+    tape_y = top_h + 22.0
+    tape_w = right_w - 44.0  # 320
+    seg_gap = 2.0
+    usable_w = tape_w - seg_gap * max(len(langs) - 1, 0)
+    sx = tape_x
+    tape_svgs: list[str] = []
     for item in langs:
-        sw = max(3.0, (item["pct"] / 100.0) * bar_total_w)
-        seg_svgs.append(
-            f'<rect x="{sx:.2f}" y="{bar_y:.1f}" width="{sw + 0.6:.2f}" height="12" fill="{item["color"]}"/>'
-        )
-        sx += sw
+        sw = max(4.0, (item["pct"] / 100.0) * usable_w)
+        col_hex = palette.get(item["name"], t["ink_muted"])
+        tape_svgs.append(f'<rect x="{sx:.1f}" y="{tape_y:.1f}" width="{sw:.1f}" height="12" fill="{col_hex}"/>')
+        sx += sw + seg_gap
 
-    # 2-column language legend (4 rows x 2 cols)
-    legend_svgs: list[str] = []
-    col_w = 168
+    ledger_svgs: list[str] = []
+    col_w = 150
     for idx, item in enumerate(langs[:8]):
         col = idx % 2
         row = idx // 2
-        lx = 22 + col * (col_w + 16)
-        ly = 104 + row * 42
-        pct_str = f"{item['pct']:.1f}%"
-        mini_bar_w = max(8.0, (item["pct"] / max(langs[0]["pct"], 1.0)) * (col_w - 4))
-        legend_svgs.append(
-            f'<g transform="translate({lx},{ly})">'
-            f'<circle cx="5" cy="8" r="4.5" fill="{item["color"]}"/>'
-            f'<text x="16" y="12" font-family="{FONT_SANS}" font-size="12.5" font-weight="600" fill="{t["text"]}">{esc(item["name"])}</text>'
-            f'<text x="{col_w - 2}" y="12" text-anchor="end" font-family="{FONT_MONO}" font-size="11.5" font-weight="600" fill="{t["text_sub"]}">{pct_str}</text>'
-            f'<rect x="0" y="21" width="{col_w - 2}" height="5" rx="2.5" fill="{t["bar_track"]}"/>'
-            f'<rect x="0" y="21" width="{mini_bar_w:.1f}" height="5" rx="2.5" fill="{item["color"]}" opacity="0.9"/>'
+        lx = split_x + 22 + col * (col_w + 20)
+        ly = top_h + 66 + row * 50
+        col_hex = palette.get(item["name"], t["ink_muted"])
+        rule_below = (
+            f'<line x1="{lx}" y1="{ly + 24}" x2="{lx + col_w}" y2="{ly + 24}" stroke="{t["rule_soft"]}" stroke-width="1"/>'
+            if row < 3
+            else ""
+        )
+        ledger_svgs.append(
+            f"<g>"
+            f'<rect x="{lx}" y="{ly + 1}" width="10" height="10" fill="{col_hex}"/>'
+            f'<text x="{lx + 18}" y="{ly + 10.5}" font-family="{FONT_SANS}" font-size="12.5" font-weight="700" fill="{t["ink"]}">{esc(item["name"])}</text>'
+            f'<text x="{lx + col_w}" y="{ly + 10.5}" text-anchor="end" font-family="{FONT_MONO}" font-size="11.5" font-weight="600" fill="{t["ink_sub"]}">{item["pct"]:.1f}%</text>'
+            f"{rule_below}"
             f"</g>"
         )
 
-    updated_label = f"Updated {metrics['updated_date']}"
-    updated_w = approx_text_width(updated_label, 10, mono=True) + 18
+    scope_note = "Public & private repos live" if metrics["has_private_scope"] else "Public live + snapshot"
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="{h}" viewBox="0 0 880 {h}" role="img" aria-label="Live GitHub Analytics and Language Footprint">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="GitHub Telemetry and Language Footprint">
   <defs>
-    <linearGradient id="spark-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{cyan['fg']}"/>
-      <stop offset="50%" stop-color="{violet['fg']}"/>
-      <stop offset="100%" stop-color="{emerald['fg']}"/>
-    </linearGradient>
-    <clipPath id="lang-bar-clip">
-      <rect x="{bar_x:.1f}" y="{bar_y:.1f}" width="{bar_total_w:.1f}" height="12" rx="6"/>
+    <clipPath id="an-clip">
+      <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="2"/>
     </clipPath>
   </defs>
 
-  <!-- Left Bento: GitHub Telemetry -->
-  <g>
-    <rect x="0.5" y="0.5" width="{left_w - 1}" height="{h - 1}" rx="18" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
-    <text x="20" y="34" font-family="{FONT_SANS}" font-size="15.5" font-weight="700" fill="{t['text']}">GitHub Telemetry</text>
-    <g transform="translate({left_w - 20 - updated_w:.1f}, 17)">
-      <rect width="{updated_w:.1f}" height="22" rx="11" fill="{cyan['bg']}" stroke="{cyan['border']}" stroke-width="1"/>
-      <text x="{updated_w / 2:.1f}" y="14.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="10" font-weight="600" fill="{cyan['fg']}">{esc(updated_label)}</text>
-    </g>
+  <g clip-path="url(#an-clip)">
+    <rect width="{w}" height="{h}" fill="{t['paper']}"/>
+    <rect x="0" y="0" width="{w}" height="{top_h}" fill="{t['paper_alt']}"/>
+    <line x1="0" y1="{top_h}" x2="{w}" y2="{top_h}" stroke="{t['rule']}" stroke-width="1"/>
+    <line x1="{split_x}" y1="0" x2="{split_x}" y2="{h}" stroke="{t['rule']}" stroke-width="1.2"/>
 
-    {''.join(kpi_svgs)}
+    <!-- KPI Hairline Cross Rules -->
+    <line x1="0" y1="{kpi_mid_y:.1f}" x2="{split_x}" y2="{kpi_mid_y:.1f}" stroke="{t['rule_soft']}" stroke-width="1"/>
+    <line x1="{kpi_mid_x:.1f}" y1="{top_h}" x2="{kpi_mid_x:.1f}" y2="{chart_top}" stroke="{t['rule_soft']}" stroke-width="1"/>
+    <line x1="0" y1="{chart_top}" x2="{split_x}" y2="{chart_top}" stroke="{t['rule_soft']}" stroke-width="1"/>
 
-    <text x="22" y="216" font-family="{FONT_SANS}" font-size="11.5" font-weight="600" fill="{t['text_sub']}">16-Week Contribution Pulse</text>
-    <text x="{left_w - 22}" y="216" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" fill="{t['text_muted']}">peak {peak} / wk</text>
-    <line x1="22" y1="292" x2="{left_w - 22}" y2="292" stroke="{t['border_soft']}" stroke-width="1"/>
+    {kpi_svgs}
+
+    <!-- 16-Week Solid Bar Chart -->
+    <text x="22" y="{chart_top + 22}" font-family="{FONT_SANS}" font-size="11.5" font-weight="700" fill="{t['ink']}">16-week contribution pulse</text>
+    <text x="{split_x - 22}" y="{chart_top + 22}" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" fill="{crimson}">Peak {peak} / wk</text>
+    <line x1="22" y1="{bar_base_y - 38}" x2="{split_x - 22}" y2="{bar_base_y - 38}" stroke="{t['rule_soft']}" stroke-width="1" stroke-dasharray="3 4"/>
+    <line x1="22" y1="{bar_base_y + 1}" x2="{split_x - 22}" y2="{bar_base_y + 1}" stroke="{t['rule']}" stroke-width="1"/>
     {''.join(bars_svg)}
+
+    <!-- Right Language Ledger -->
+    {''.join(tape_svgs)}
+    {''.join(ledger_svgs)}
+    <line x1="{split_x + 22}" y1="{h - 36}" x2="{w - 22}" y2="{h - 36}" stroke="{t['rule_soft']}" stroke-width="1"/>
+    <text x="{split_x + 22}" y="{h - 15}" font-family="{FONT_MONO}" font-size="10.2" fill="{t['ink_muted']}">{esc(scope_note)}</text>
+    <text x="{w - 22}" y="{h - 15}" text-anchor="end" font-family="{FONT_MONO}" font-size="10.2" fill="{t['ink_muted']}">Daily 00:00 UTC</text>
   </g>
 
-  <!-- Right Bento: Language Footprint -->
-  <g transform="translate({left_w + gap}, 0)">
-    <rect x="0.5" y="0.5" width="{right_w - 1}" height="{h - 1}" rx="18" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
-    <text x="22" y="34" font-family="{FONT_SANS}" font-size="15.5" font-weight="700" fill="{t['text']}">Language Footprint</text>
-    <text x="22" y="51" font-family="{FONT_SANS}" font-size="11.5" fill="{t['text_muted']}">Weighted across original repositories</text>
+  <!-- Header Labels -->
+  <text x="20" y="22.5" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{t['ink']}">Telemetry ledger</text>
+  <text x="{split_x - 18}" y="22.5" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" fill="{t['ink_sub']}">Synced {esc(metrics['updated_date'])}</text>
+  <text x="{split_x + 20}" y="22.5" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{t['ink']}">Language footprint</text>
+  <text x="{w - 18}" y="22.5" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" fill="{t['ink_sub']}">Top {len(langs)} langs</text>
 
-    <rect x="{bar_x:.1f}" y="{bar_y:.1f}" width="{bar_total_w:.1f}" height="12" rx="6" fill="{t['bar_track']}"/>
-    <g clip-path="url(#lang-bar-clip)">
-      {''.join(seg_svgs)}
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="2" fill="none" stroke="{t['rule']}" stroke-width="1.5"/>
+</svg>
+"""
+
+
+def build_strict_grid_snake_path(
+    grid_cells: list[dict[str, Any]],
+) -> tuple[list[tuple[int, int]], dict[tuple[int, int], int]]:
+    """
+    Computes a contiguous orthogonal Manhattan path STRICTLY inside valid
+    53x7 contribution cells (0 <= col < cols, 0 <= row < 7).
+    Mathematically guaranteed never to step outside the grid boxes.
+    """
+    valid: set[tuple[int, int]] = {(c["col"], c["row"]) for c in grid_cells}
+    active: set[tuple[int, int]] = {(c["col"], c["row"]) for c in grid_cells if c["count"] > 0}
+    if not valid:
+        return [(0, 0)], {}
+
+    start = min(valid, key=lambda p: (p[0], p[1]))
+    cur = start
+    path: list[tuple[int, int]] = [cur]
+    eaten_step: dict[tuple[int, int], int] = {}
+    remaining = set(active)
+
+    if cur in remaining:
+        eaten_step[cur] = 0
+        remaining.remove(cur)
+
+    # Greedy nearest-active-target with gentle left-to-right sweep bias,
+    # walking strictly one orthogonal step at a time inside `valid`.
+    while remaining:
+        target = min(
+            remaining,
+            key=lambda p: (abs(p[0] - cur[0]) + abs(p[1] - cur[1])) + 0.18 * max(0, p[0] - cur[0]),
+        )
+        # Walk step-by-step towards `target` strictly inside `valid`
+        guard = 0
+        while cur != target and guard < 120:
+            guard += 1
+            cx, cy = cur
+            tx, ty = target
+            candidates: list[tuple[int, int]] = []
+            if cx < tx and (cx + 1, cy) in valid:
+                candidates.append((cx + 1, cy))
+            elif cx > tx and (cx - 1, cy) in valid:
+                candidates.append((cx - 1, cy))
+            if cy < ty and (cx, cy + 1) in valid:
+                candidates.append((cx, cy + 1))
+            elif cy > ty and (cx, cy - 1) in valid:
+                candidates.append((cx, cy - 1))
+
+            if not candidates:
+                # Fallback: any valid orthogonal neighbor reducing Manhattan distance
+                nbrs = [
+                    (cx + dx, cy + dy)
+                    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                    if (cx + dx, cy + dy) in valid
+                ]
+                nbrs.sort(key=lambda p: abs(p[0] - tx) + abs(p[1] - ty))
+                nxt = nbrs[0]
+            elif len(candidates) == 2:
+                # Prefer continuing current direction or stepping directly onto another active cell
+                if candidates[0] in remaining:
+                    nxt = candidates[0]
+                elif candidates[1] in remaining:
+                    nxt = candidates[1]
+                elif len(path) >= 2:
+                    prev_dx = cur[0] - path[-2][0]
+                    prev_dy = cur[1] - path[-2][1]
+                    if (cur[0] + prev_dx, cur[1] + prev_dy) in candidates:
+                        nxt = (cur[0] + prev_dx, cur[1] + prev_dy)
+                    else:
+                        nxt = candidates[0]
+                else:
+                    nxt = candidates[0]
+            else:
+                nxt = candidates[0]
+
+            cur = nxt
+            step_idx = len(path)
+            path.append(cur)
+            if cur in remaining:
+                eaten_step[cur] = step_idx
+                remaining.remove(cur)
+
+    # Hard safety assertion: EVERY coordinate is strictly inside the rendered grid cells
+    assert all(pt in valid for pt in path), "Strict-grid invariant violated!"
+    return path, eaten_step
+
+
+def compress_waypoints(coords: list[tuple[float, float]]) -> list[tuple[int, float, float]]:
+    """Keep only start, end, and direction-change corners for ultra-smooth compact CSS keyframes."""
+    n = len(coords)
+    if n <= 2:
+        return [(i, coords[i][0], coords[i][1]) for i in range(n)]
+    pts: list[tuple[int, float, float]] = [(0, coords[0][0], coords[0][1])]
+    for i in range(1, n - 1):
+        dx1 = coords[i][0] - coords[i - 1][0]
+        dy1 = coords[i][1] - coords[i - 1][1]
+        dx2 = coords[i + 1][0] - coords[i][0]
+        dy2 = coords[i + 1][1] - coords[i][1]
+        if (abs(dx1 - dx2) > 1e-4) or (abs(dy1 - dy2) > 1e-4):
+            pts.append((i, coords[i][0], coords[i][1]))
+    pts.append((n - 1, coords[-1][0], coords[-1][1]))
+    return pts
+
+
+def render_strict_snake(metrics: dict[str, Any], mode: str) -> str:
+    t = THEMES[mode]
+    w, h = 880, 224
+    top_h = 36
+    cell_size = 11.8
+    cell_gap = 3.5
+    step = cell_size + cell_gap  # 15.3
+    cols = max(metrics["grid_weeks"], 53)
+    grid_w = cols * step - cell_gap  # 807.4
+    grid_h = 7 * step - cell_gap  # 103.6
+    grid_x = (w - grid_w) / 2  # ~36.3
+    grid_y = top_h + 22.0  # 58.0
+
+    grid_cells = metrics["grid_cells"]
+    max_cnt = max(metrics["max_day"], 1)
+    path, eaten_step = build_strict_grid_snake_path(grid_cells)
+
+    # Add tail-clear buffer steps at end so body settles cleanly inside bounds
+    tail_len = 5
+    total_steps = max(len(path) + tail_len + 6, 20)
+    anim_dur = 22.0  # seconds per full loop
+
+    def cell_xy(c: int, r: int) -> tuple[float, float]:
+        return (grid_x + c * step, grid_y + r * step)
+
+    def level_color(cnt: int) -> str:
+        if cnt <= 0:
+            return t["snake_empty"]
+        ratio = cnt / max_cnt
+        lvls = t["snake_levels"]
+        if ratio <= 0.15:
+            return lvls[0]
+        if ratio <= 0.40:
+            return lvls[1]
+        if ratio <= 0.72:
+            return lvls[2]
+        return lvls[3]
+
+    # Build grid cell rects & per-cell eat animations
+    cell_rects: list[str] = []
+    cell_styles: list[str] = []
+    for idx, cell in enumerate(grid_cells):
+        cx, cy = cell_xy(cell["col"], cell["row"])
+        cnt = cell["count"]
+        base_col = level_color(cnt)
+        pos = (cell["col"], cell["row"])
+        if pos in eaten_step:
+            st = eaten_step[pos]
+            p_before = max(0.0, (st - 0.4) / total_steps * 93.0)
+            p_hit = (st / total_steps) * 93.0
+            p_gone = min(94.5, ((st + 1.2) / total_steps) * 93.0)
+            cls = f"c{idx}"
+            cell_styles.append(
+                f"@keyframes k{idx}{{0%,{p_before:.2f}%{{fill:{base_col}}}"
+                f"{p_hit:.2f}%{{fill:{t['snake_flash']}}}"
+                f"{p_gone:.2f}%,96.5%{{fill:{t['snake_empty']}}}"
+                f"100%{{fill:{base_col}}}}}"
+                f".{cls}{{animation:k{idx} {anim_dur}s linear infinite}}"
+            )
+            cell_rects.append(
+                f'<rect class="{cls}" x="{cx:.1f}" y="{cy:.1f}" width="{cell_size:.1f}" height="{cell_size:.1f}" rx="1.8" fill="{base_col}"/>'
+            )
+        else:
+            cell_rects.append(
+                f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{cell_size:.1f}" height="{cell_size:.1f}" rx="1.8" fill="{base_col}"/>'
+            )
+
+    # Build snake segments (head + 5 tapering segments), strictly on cell coordinates
+    seg_styles: list[str] = []
+    seg_elems: list[str] = []
+    seg_sizes = [11.8, 10.6, 9.6, 8.6, 7.6, 6.6]
+
+    for seg_i, seg_sz in enumerate(seg_sizes):
+        seg_coords: list[tuple[float, float]] = []
+        inset = (cell_size - seg_sz) / 2
+        for step_i in range(len(path) + tail_len):
+            p_idx = max(0, min(len(path) - 1, step_i - seg_i))
+            px, py = cell_xy(*path[p_idx])
+            seg_coords.append((px + inset, py + inset))
+
+        waypoints = compress_waypoints(seg_coords)
+        kf_parts = [
+            f"{(si / total_steps) * 93.0:.2f}%{{transform:translate({x:.1f}px,{y:.1f}px)}}"
+            for si, x, y in waypoints
+        ]
+        # Hold final in-bounds position smoothly, then reset cleanly at 98.5%
+        last_x, last_y = seg_coords[-1]
+        first_x, first_y = seg_coords[0]
+        kf_parts.append(f"96.5%{{transform:translate({last_x:.1f}px,{last_y:.1f}px);opacity:1}}")
+        kf_parts.append(f"97.8%{{transform:translate({last_x:.1f}px,{last_y:.1f}px);opacity:0}}")
+        kf_parts.append(f"98.8%{{transform:translate({first_x:.1f}px,{first_y:.1f}px);opacity:0}}")
+        kf_parts.append(f"100%{{transform:translate({first_x:.1f}px,{first_y:.1f}px);opacity:1}}")
+        seg_styles.append(
+            f"@keyframes sn{seg_i}{{{''.join(kf_parts)}}}"
+            f".s{seg_i}{{animation:sn{seg_i} {anim_dur}s linear infinite}}"
+        )
+
+        # Render from tail to head so head sits on top
+        if seg_i == 0:
+            head_elem = (
+                f'<g class="s0">'
+                f'<rect width="{seg_sz:.1f}" height="{seg_sz:.1f}" rx="2.4" fill="{t["snake_head"]}"/>'
+                f'<rect x="2.6" y="3.1" width="2.2" height="2.2" fill="{t["snake_eye"]}"/>'
+                f'<rect x="7.0" y="3.1" width="2.2" height="2.2" fill="{t["snake_eye"]}"/>'
+                f"</g>"
+            )
+            seg_elems.append(head_elem)
+        else:
+            bcol = t["snake_body"][seg_i - 1]
+            seg_elems.append(
+                f'<rect class="s{seg_i}" width="{seg_sz:.1f}" height="{seg_sz:.1f}" rx="2" fill="{bcol}"/>'
+            )
+
+    # Tail rendered first, head rendered last (on top)
+    seg_elems.reverse()
+
+    # Legend swatches (bottom right, flush with arena right edge)
+    swatch_colors = [t["snake_empty"], *t["snake_levels"]]
+    legend_x = w - 160
+    legend_y = h - 24
+    swatches_svg = "".join(
+        f'<rect x="{legend_x + 30 + i * 14}" y="{legend_y}" width="10" height="10" rx="1.5" fill="{col}"/>'
+        for i, col in enumerate(swatch_colors)
+    )
+
+    progress_w = 664.0
+    crimson = t["accents"]["crimson"]["bg"]
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Strict-Grid Contribution Snake Animation">
+  <defs>
+    <clipPath id="snk-frame">
+      <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="2"/>
+    </clipPath>
+    <clipPath id="arena-clip">
+      <rect x="{grid_x - 2:.1f}" y="{grid_y - 2:.1f}" width="{grid_w + 4:.1f}" height="{grid_h + 4:.1f}" rx="2"/>
+    </clipPath>
+    <style>
+      @keyframes progBar {{
+        0% {{ transform: scaleX(0.01); }}
+        93% {{ transform: scaleX(1); }}
+        97% {{ transform: scaleX(1); opacity: 1; }}
+        98.5% {{ transform: scaleX(0.01); opacity: 0; }}
+        100% {{ transform: scaleX(0.01); opacity: 1; }}
+      }}
+      .pbar {{ transform-origin: 24px 0px; animation: progBar {anim_dur}s linear infinite; }}
+      {''.join(cell_styles)}
+      {''.join(seg_styles)}
+      @media (prefers-reduced-motion: reduce) {{
+        * {{ animation: none !important; }}
+      }}
+    </style>
+  </defs>
+
+  <g clip-path="url(#snk-frame)">
+    <rect width="{w}" height="{h}" fill="{t['paper']}"/>
+    <rect x="0" y="0" width="{w}" height="{top_h}" fill="{t['paper_alt']}"/>
+    <line x1="0" y1="{top_h}" x2="{w}" y2="{top_h}" stroke="{t['rule']}" stroke-width="1"/>
+
+    <!-- Framed Strict 53x7 Arena -->
+    <rect x="{grid_x - 10:.1f}" y="{grid_y - 10:.1f}" width="{grid_w + 20:.1f}" height="{grid_h + 20:.1f}" rx="2" fill="{t['paper_alt']}" stroke="{t['rule_soft']}" stroke-width="1"/>
+
+    <g clip-path="url(#arena-clip)">
+      {''.join(cell_rects)}
+      {''.join(seg_elems)}
     </g>
 
-    {''.join(legend_svgs)}
+    <!-- Bottom Progress Bar & Legend -->
+    <line x1="0" y1="{h - 38}" x2="{w}" y2="{h - 38}" stroke="{t['rule_soft']}" stroke-width="1"/>
+    <rect x="24" y="{h - 22}" width="{progress_w:.1f}" height="6" fill="{t['snake_empty']}"/>
+    <rect class="pbar" x="24" y="{h - 22}" width="{progress_w:.1f}" height="6" fill="{crimson}"/>
 
-    <line x1="22" y1="276" x2="{right_w - 22}" y2="276" stroke="{t['border_soft']}" stroke-width="1"/>
-    <text x="22" y="298" font-family="{FONT_MONO}" font-size="10.5" fill="{t['text_muted']}">Auto-synced daily via GitHub Actions</text>
-    <circle cx="{right_w - 26}" cy="294" r="4" fill="{emerald['fg']}"/>
+    <text x="{legend_x}" y="{legend_y + 9}" font-family="{FONT_MONO}" font-size="10" fill="{t['ink_muted']}">Less</text>
+    {swatches_svg}
+    <text x="{legend_x + 104}" y="{legend_y + 9}" font-family="{FONT_MONO}" font-size="10" fill="{t['ink_muted']}">More</text>
   </g>
+
+  <!-- Console Top Strip Labels -->
+  <text x="20" y="22.5" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{t['ink']}">Strict-grid contribution snake (53x7)</text>
+  <text x="{w - 20}" y="22.5" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" fill="{t['ink_sub']}">{metrics['active_days']} active days / {metrics['total_contributions']:,} commits / Peak {metrics['max_day']} per day</text>
+
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="2" fill="none" stroke="{t['rule']}" stroke-width="1.5"/>
 </svg>
 """
 
@@ -797,13 +1189,27 @@ def main() -> int:
     metrics = process_metrics(user_data, config)
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    (OUT_DIR / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
+    # Persist clean summary metrics (omit 371-element raw grid from metrics.json)
+    summary = {k: v for k, v in metrics.items() if k != "grid_cells"}
+    (OUT_DIR / "metrics.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+
+    section_headers = [
+        ("sec-work", "01", "Selected Work", "Asymmetric archive / public & private"),
+        ("sec-stack", "02", "Tech Stack Specimen", "Languages, engines & craft tools"),
+        ("sec-analytics", "03", "Live GitHub Telemetry", "Auto-refreshed daily via Actions"),
+        ("sec-snake", "04", "Contribution Arena", "Strictly bounded inside 53x7 grid"),
+    ]
 
     for mode in ("dark", "light"):
-        (OUT_DIR / f"hero-{mode}.svg").write_text(render_hero(config, metrics, mode), encoding="utf-8")
-        (OUT_DIR / f"focus-{mode}.svg").write_text(render_focus_pillars(config, mode), encoding="utf-8")
+        (OUT_DIR / f"masthead-{mode}.svg").write_text(render_masthead(config, metrics, mode), encoding="utf-8")
         (OUT_DIR / f"stack-{mode}.svg").write_text(render_tech_stack(config, mode), encoding="utf-8")
         (OUT_DIR / f"analytics-{mode}.svg").write_text(render_analytics(metrics, mode), encoding="utf-8")
+        (OUT_DIR / f"snake-{mode}.svg").write_text(render_strict_snake(metrics, mode), encoding="utf-8")
+
+        for sid, sidx, stitle, snote in section_headers:
+            (OUT_DIR / f"{sid}-{mode}.svg").write_text(
+                render_section_header(sidx, stitle, snote, mode), encoding="utf-8"
+            )
 
         for link in config["links"]:
             (OUT_DIR / f"btn-{link['id']}-{mode}.svg").write_text(
@@ -815,8 +1221,9 @@ def main() -> int:
             )
 
     print(
-        f"Generated Bento Studio SVGs for @{config['username']} "
-        f"(contribs={metrics['total_contributions']}, streak={metrics['current_streak']}/{metrics['longest_streak']}, "
+        f"Generated Swiss Editorial Pop-Ink SVGs for @{config['username']} "
+        f"(contribs={metrics['total_contributions']}, active_days={metrics['active_days']}, "
+        f"streak={metrics['current_streak']}/{metrics['longest_streak']}, "
         f"private_scope={metrics['has_private_scope']})."
     )
     return 0

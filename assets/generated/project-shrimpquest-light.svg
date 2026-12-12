@@ -1,29 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="432" height="212" viewBox="0 0 432 212" role="img" aria-label="ShrimpQuest — 2D Farming Sim">
-  <defs>
-    <clipPath id="pc-shrimpquest">
-      <rect x="0.5" y="0.5" width="431" height="211" rx="16"/>
-    </clipPath>
-  </defs>
-  <g clip-path="url(#pc-shrimpquest)">
-    <rect width="432" height="212" fill="#FFFFFF"/>
-    <rect x="0" y="0" width="432" height="4" fill="#059669"/>
-  </g>
-  <rect x="0.5" y="0.5" width="431" height="211" rx="16" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="224" viewBox="0 0 328 224" role="img" aria-label="ShrimpQuest">
+  <rect x="0.75" y="0.75" width="326.5" height="222.5" rx="2" fill="#E29E1B" stroke="#141413" stroke-width="1.5"/>
 
-  <!-- Repo + Status Badge -->
-  <circle cx="28" cy="30" r="4" fill="#059669"/>
-  <text x="39" y="34" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="600" fill="#64748B">ShrimpQuest</text>
-  <g transform="translate(284.0, 19)">
-    <rect width="126.0" height="22" rx="11" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
-    <text x="63.0" y="14.3" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" font-weight="700" fill="#059669">PRIVATE · GAME DEV</text>
-  </g>
+  <!-- Top Metadata Line -->
+  <text x="24" y="30" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.8" font-weight="600" fill="#473106">Indie game</text>
 
-  <!-- Title & Description -->
-  <text x="22" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#0F172A">ShrimpQuest — 2D Farming Sim</text>
-  <text x="22" y="104.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">2D mobile simulation game for shrimp</text><text x="22" y="122.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">farming &amp; resource management with</text><text x="22" y="141.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">custom ShaderLab and HLSL visuals.</text>
+  <!-- Custom Minimalist Vector Artwork -->
+  <g transform="translate(246,18)"><rect x="0" y="0" width="11" height="11" fill="#141413" fill-opacity="0.82"/><rect x="14" y="0" width="11" height="11" fill="#141413" fill-opacity="0.16"/><rect x="28" y="0" width="11" height="11" fill="#141413" fill-opacity="0.16"/><rect x="42" y="0" width="11" height="11" fill="#141413" fill-opacity="0.82"/><rect x="0" y="14" width="11" height="11" fill="#141413" fill-opacity="0.16"/><rect x="14" y="14" width="11" height="11" fill="#141413" fill-opacity="0.16"/><rect x="28" y="14" width="11" height="11" fill="#141413" fill-opacity="0.82"/><rect x="42" y="14" width="11" height="11" fill="#141413" fill-opacity="0.16"/><rect x="0" y="28" width="11" height="11" fill="#141413" fill-opacity="0.16"/><rect x="14" y="28" width="11" height="11" fill="#141413" fill-opacity="0.82"/><rect x="28" y="28" width="11" height="11" fill="#141413" fill-opacity="0.16"/><rect x="42" y="28" width="11" height="11" fill="#141413" fill-opacity="0.16"/><rect x="0" y="42" width="11" height="11" fill="#141413" fill-opacity="0.82"/><rect x="14" y="42" width="11" height="11" fill="#141413" fill-opacity="0.16"/><rect x="28" y="42" width="11" height="11" fill="#141413" fill-opacity="0.16"/><rect x="42" y="42" width="11" height="11" fill="#141413" fill-opacity="0.82"/></g>
 
-  <!-- Divider & Footer -->
-  <line x1="22" y1="154" x2="410" y2="154" stroke="#EDF2F7" stroke-width="1"/>
-  <g transform="translate(22.0,166.0)"><rect width="31.0" height="24" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/><text x="15.5" y="15.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="500" fill="#475569">C#</text></g><g transform="translate(60.0,166.0)"><rect width="50.5" height="24" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/><text x="25.3" y="15.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="500" fill="#475569">Unity</text></g><g transform="translate(117.6,166.0)"><rect width="44.0" height="24" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/><text x="22.0" y="15.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="500" fill="#475569">HLSL</text></g><g transform="translate(168.6,166.0)"><rect width="57.1" height="24" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/><text x="28.5" y="15.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="500" fill="#475569">2D Sim</text></g>
-  <text x="410" y="182" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="600" fill="#059669">itch.io ↗</text>
+  <!-- Title & Body -->
+  <text x="24" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.5" fill="#141413">ShrimpQuest</text><text x="24" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#473106">2D Farming Sim</text>
+  <text x="24" y="108.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#473106">Mobile 2D shrimp-farming and</text><text x="24" y="126.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#473106">resource sim crafted in Unity</text><text x="24" y="145.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#473106">with custom HLSL shaders.</text>
+
+  <!-- Footer Hairline + Tags + CTA -->
+  <line x1="24" y1="168" x2="304" y2="168" stroke="#141413" stroke-opacity="0.28" stroke-width="1"/>
+  <g transform="translate(24.0,180.0)"><rect width="24.0" height="22" rx="1" fill="none" stroke="#141413" stroke-opacity="0.28" stroke-width="1"/><text x="12.0" y="14.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.8" font-weight="600" fill="#141413">C#</text></g><g transform="translate(54.0,180.0)"><rect width="41.9" height="22" rx="1" fill="none" stroke="#141413" stroke-opacity="0.28" stroke-width="1"/><text x="20.9" y="14.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.8" font-weight="600" fill="#141413">Unity</text></g><g transform="translate(101.8,180.0)"><rect width="35.9" height="22" rx="1" fill="none" stroke="#141413" stroke-opacity="0.28" stroke-width="1"/><text x="18.0" y="14.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.8" font-weight="600" fill="#141413">HLSL</text></g><g transform="translate(143.8,180.0)"><rect width="47.9" height="22" rx="1" fill="none" stroke="#141413" stroke-opacity="0.28" stroke-width="1"/><text x="23.9" y="14.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.8" font-weight="600" fill="#141413">2D Sim</text></g>
+  <text x="304" y="195" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="700" fill="#141413">itch.io</text>
 </svg>

@@ -30,50 +30,42 @@
     {
       "name": "C#",
       "bytes": 617292,
-      "pct": 21.097731990051503,
-      "color": "#34D399"
+      "pct": 21.097731990051503
     },
     {
       "name": "Python",
       "bytes": 548012,
-      "pct": 18.729888453652574,
-      "color": "#38BDF8"
+      "pct": 18.729888453652574
     },
     {
       "name": "TypeScript",
       "bytes": 542030,
-      "pct": 18.525436374629212,
-      "color": "#818CF8"
+      "pct": 18.525436374629212
     },
     {
       "name": "PHP",
       "bytes": 541515,
-      "pct": 18.507834766354886,
-      "color": "#A78BFA"
+      "pct": 18.507834766354886
     },
     {
       "name": "JavaScript",
       "bytes": 269434,
-      "pct": 9.208682958806426,
-      "color": "#FBBF24"
+      "pct": 9.208682958806426
     },
     {
       "name": "CSS",
       "bytes": 163950,
-      "pct": 5.603463449662305,
-      "color": "#60A5FA"
+      "pct": 5.603463449662305
     },
     {
       "name": "Java",
       "bytes": 146762,
-      "pct": 5.016014045741624,
-      "color": "#FB923C"
+      "pct": 5.016014045741624
     },
     {
       "name": "ShaderLab",
       "bytes": 96874,
-      "pct": 3.310947961101471,
-      "color": "#F472B6"
+      "pct": 3.310947961101471
     }
   ],
   "repo_stars": {
@@ -87,5 +79,8 @@
     "itch-profile": 0,
     "ValentinusMarvel": 0
   },
-  "has_private_scope": true
+  "has_private_scope": true,
+  "grid_weeks": 53,
+  "active_days": 67,
+  "max_day": 48
 }

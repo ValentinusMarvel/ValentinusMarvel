@@ -1,29 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="432" height="212" viewBox="0 0 432 212" role="img" aria-label="Anatomy XR — 3D Dissection Lab">
-  <defs>
-    <clipPath id="pc-anatomy-xr">
-      <rect x="0.5" y="0.5" width="431" height="211" rx="16"/>
-    </clipPath>
-  </defs>
-  <g clip-path="url(#pc-anatomy-xr)">
-    <rect width="432" height="212" fill="#FFFFFF"/>
-    <rect x="0" y="0" width="432" height="4" fill="#7C3AED"/>
-  </g>
-  <rect x="0.5" y="0.5" width="431" height="211" rx="16" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="224" viewBox="0 0 328 224" role="img" aria-label="Anatomy XR">
+  <rect x="0.75" y="0.75" width="326.5" height="222.5" rx="2" fill="#2352C4" stroke="#141413" stroke-width="1.5"/>
 
-  <!-- Repo + Status Badge -->
-  <circle cx="28" cy="30" r="4" fill="#7C3AED"/>
-  <text x="39" y="34" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="600" fill="#64748B">anatomy-xr</text>
-  <g transform="translate(272.2, 19)">
-    <rect width="137.8" height="22" rx="11" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1"/>
-    <text x="68.9" y="14.3" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" font-weight="700" fill="#7C3AED">PRIVATE · CASE STUDY</text>
-  </g>
+  <!-- Top Metadata Line -->
+  <text x="24" y="30" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.8" font-weight="600" fill="#D6E3FF">Private case study</text>
 
-  <!-- Title & Description -->
-  <text x="22" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#0F172A">Anatomy XR — 3D Dissection Lab</text>
-  <text x="22" y="104.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">Interactive 3D &amp; WebXR human anatomy</text><text x="22" y="122.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">exhibition and virtual dissection lab built</text><text x="22" y="141.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">for browser-native spatial exploration.</text>
+  <!-- Custom Minimalist Vector Artwork -->
+  <g transform="translate(246,18)" stroke="#FAF8F4" stroke-width="1.3" fill="none"><polygon points="36,4 66,20 66,52 36,68 6,52 6,20" opacity="0.9"/><polyline points="6,20 36,36 66,20" opacity="0.85"/><line x1="36" y1="36" x2="36" y2="68" opacity="0.85"/><polygon points="36,16 54,26 36,36 18,26" fill="#FAF8F4" fill-opacity="0.22" stroke="#FAF8F4" stroke-dasharray="3 2"/></g>
 
-  <!-- Divider & Footer -->
-  <line x1="22" y1="154" x2="410" y2="154" stroke="#EDF2F7" stroke-width="1"/>
-  <g transform="translate(22.0,166.0)"><rect width="83.1" height="24" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/><text x="41.5" y="15.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="500" fill="#475569">TypeScript</text></g><g transform="translate(112.1,166.0)"><rect width="83.1" height="24" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/><text x="41.5" y="15.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="500" fill="#475569">WebXR / 3D</text></g><g transform="translate(202.2,166.0)"><rect width="44.0" height="24" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/><text x="22.0" y="15.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="500" fill="#475569">Rust</text></g><g transform="translate(253.2,166.0)"><rect width="57.1" height="24" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/><text x="28.5" y="15.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="500" fill="#475569">Docker</text></g>
-  <text x="410" y="182" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="600" fill="#7C3AED">Showcase</text>
+  <!-- Title & Body -->
+  <text x="24" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.5" fill="#FAF8F4">Anatomy XR</text><text x="24" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#D6E3FF">3D Dissection Lab</text>
+  <text x="24" y="108.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#D6E3FF">Interactive 3D &amp; WebXR human</text><text x="24" y="126.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#D6E3FF">anatomy exhibition built for</text><text x="24" y="145.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#D6E3FF">browser-native spatial study.</text>
+
+  <!-- Footer Hairline + Tags + CTA -->
+  <line x1="24" y1="168" x2="304" y2="168" stroke="#FAF8F4" stroke-opacity="0.28" stroke-width="1"/>
+  <g transform="translate(24.0,180.0)"><rect width="71.8" height="22" rx="1" fill="none" stroke="#FAF8F4" stroke-opacity="0.28" stroke-width="1"/><text x="35.9" y="14.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.8" font-weight="600" fill="#FAF8F4">TypeScript</text></g><g transform="translate(101.8,180.0)"><rect width="41.9" height="22" rx="1" fill="none" stroke="#FAF8F4" stroke-opacity="0.28" stroke-width="1"/><text x="20.9" y="14.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.8" font-weight="600" fill="#FAF8F4">WebXR</text></g><g transform="translate(149.7,180.0)"><rect width="35.9" height="22" rx="1" fill="none" stroke="#FAF8F4" stroke-opacity="0.28" stroke-width="1"/><text x="18.0" y="14.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.8" font-weight="600" fill="#FAF8F4">Rust</text></g><g transform="translate(191.6,180.0)"><rect width="47.9" height="22" rx="1" fill="none" stroke="#FAF8F4" stroke-opacity="0.28" stroke-width="1"/><text x="23.9" y="14.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.8" font-weight="600" fill="#FAF8F4">Docker</text></g>
+  <text x="304" y="195" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="700" fill="#FAF8F4">Archive</text>
 </svg>

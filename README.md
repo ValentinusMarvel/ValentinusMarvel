@@ -1,64 +1,55 @@
-<div align="center">
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/masthead-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/generated/masthead-light.svg" />
+    <img alt="Valentinus Marvel Swiss Editorial Masthead" src="./assets/generated/masthead-light.svg" width="100%" />
+  </picture>
+</p>
 
-<!-- HERO BANNER -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/hero-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/hero-light.svg" />
-  <img alt="Valentinus Marvel — Multidisciplinary Builder" src="./assets/generated/hero-dark.svg" width="100%" />
-</picture>
-
-<br />
-
-<!-- CONNECT BAR -->
 <p align="center">
   <a href="mailto:valentinus.marvel06@gmail.com">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/btn-email-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./assets/generated/btn-email-light.svg" />
-      <img alt="Email Valentinus Marvel" src="./assets/generated/btn-email-dark.svg" width="32%" />
+      <img alt="Email Valentinus Marvel" src="./assets/generated/btn-email-light.svg" width="32%" />
     </picture>
   </a>&nbsp;
   <a href="https://valentinusmarvel.itch.io">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/btn-itch-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./assets/generated/btn-itch-light.svg" />
-      <img alt="Valentinus Marvel on itch.io" src="./assets/generated/btn-itch-dark.svg" width="32%" />
+      <img alt="Valentinus Marvel on itch.io" src="./assets/generated/btn-itch-light.svg" width="32%" />
     </picture>
   </a>&nbsp;
   <a href="https://www.kaggle.com/valentinusmarvel06">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/btn-kaggle-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./assets/generated/btn-kaggle-light.svg" />
-      <img alt="Valentinus Marvel on Kaggle" src="./assets/generated/btn-kaggle-dark.svg" width="32%" />
+      <img alt="Valentinus Marvel on Kaggle" src="./assets/generated/btn-kaggle-light.svg" width="32%" />
     </picture>
   </a>
 </p>
 
-<!-- CORE FOCUS PILLARS -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/focus-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/focus-light.svg" />
-  <img alt="Core Engineering Pillars — AI/ML, Full-Stack & WebXR, Indie Game Dev" src="./assets/generated/focus-dark.svg" width="100%" />
-</picture>
-
-</div>
-
-<br />
-
-### Featured Work
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/sec-work-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/generated/sec-work-light.svg" />
+    <img alt="01 Selected Work" src="./assets/generated/sec-work-light.svg" width="100%" />
+  </picture>
+</p>
 
 <p align="center">
   <a href="https://github.com/ValentinusMarvel/Projek-Keamanan-Informasi">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-ai-biometrics-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./assets/generated/project-ai-biometrics-light.svg" />
-      <img alt="Keystroke Biometrics & Privacy ML" src="./assets/generated/project-ai-biometrics-dark.svg" width="49%" />
+      <img alt="Keystroke Biometrics & Privacy ML" src="./assets/generated/project-ai-biometrics-light.svg" width="60.5%" />
     </picture>
   </a>&nbsp;
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-anatomy-xr-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/generated/project-anatomy-xr-light.svg" />
-    <img alt="Anatomy XR — 3D Dissection Lab" src="./assets/generated/project-anatomy-xr-dark.svg" width="49%" />
+    <img alt="Anatomy XR 3D Dissection Lab" src="./assets/generated/project-anatomy-xr-light.svg" width="37%" />
   </picture>
 </p>
 
@@ -67,50 +58,62 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-shrimpquest-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./assets/generated/project-shrimpquest-light.svg" />
-      <img alt="ShrimpQuest — 2D Farming Sim" src="./assets/generated/project-shrimpquest-dark.svg" width="49%" />
+      <img alt="ShrimpQuest 2D Farming Sim" src="./assets/generated/project-shrimpquest-light.svg" width="37%" />
     </picture>
   </a>&nbsp;
   <a href="https://github.com/ValentinusMarvel/snake-arena-microservices">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-snake-arena-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./assets/generated/project-snake-arena-light.svg" />
-      <img alt="Snake Arena Microservices" src="./assets/generated/project-snake-arena-dark.svg" width="49%" />
+      <img alt="Snake Arena Microservices" src="./assets/generated/project-snake-arena-light.svg" width="60.5%" />
     </picture>
   </a>
 </p>
 
-<br />
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/sec-stack-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/generated/sec-stack-light.svg" />
+    <img alt="02 Tech Stack Specimen" src="./assets/generated/sec-stack-light.svg" width="100%" />
+  </picture>
+</p>
 
-### Tech Stack Matrix
-
-<div align="center">
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/stack-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/generated/stack-light.svg" />
-    <img alt="Categorized Tech Stack Matrix" src="./assets/generated/stack-dark.svg" width="100%" />
+    <img alt="Tech Stack Specimen and Core Tools" src="./assets/generated/stack-light.svg" width="100%" />
   </picture>
-</div>
+</p>
 
-<br />
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/sec-analytics-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/generated/sec-analytics-light.svg" />
+    <img alt="03 Live GitHub Telemetry" src="./assets/generated/sec-analytics-light.svg" width="100%" />
+  </picture>
+</p>
 
-### Live GitHub Analytics
-
-<div align="center">
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/analytics-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/generated/analytics-light.svg" />
-    <img alt="Live GitHub Telemetry & Language Footprint" src="./assets/generated/analytics-dark.svg" width="100%" />
+    <img alt="Live GitHub Telemetry and Language Footprint" src="./assets/generated/analytics-light.svg" width="100%" />
   </picture>
-</div>
+</p>
 
-<br />
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/sec-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/generated/sec-snake-light.svg" />
+    <img alt="04 Contribution Arena" src="./assets/generated/sec-snake-light.svg" width="100%" />
+  </picture>
+</p>
 
-### Contribution Activity
-
-<div align="center">
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/snake-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/generated/snake-light.svg" />
-    <img alt="GitHub Contribution Snake Animation" src="./assets/generated/snake-dark.svg" width="100%" />
+    <img alt="Strict-Grid Contribution Snake Animation" src="./assets/generated/snake-light.svg" width="100%" />
   </picture>
-</div>
+</p>

@@ -1,38 +1,36 @@
 {
   "username": "ValentinusMarvel",
   "display_name": "Valentinus Marvel",
-  "status_badge": "BUILDING AI, 3D WEB & INDIE GAMES",
-  "tagline": "Multidisciplinary Builder — AI & Privacy ML · Full-Stack & WebXR · Indie Game Dev",
+  "edition_label": "Profile Index / 2026",
+  "headline_lines": [
+    "Valentinus",
+    "Marvel"
+  ],
+  "statement_lines": [
+    "Multidisciplinary software builder working across privacy-preserving AI,",
+    "interactive 3D WebXR laboratories, and indie game development."
+  ],
   "disciplines": [
     {
-      "label": "AI / ML & Privacy",
-      "accent": "cyan",
-      "title": "AI, ML & Privacy Security",
-      "lines": [
-        "Deep learning biometrics (LSTM),",
-        "Federated Learning & Differential",
-        "Privacy evaluation pipelines."
-      ]
+      "index": "01",
+      "title": "AI, ML & Privacy",
+      "summary": "LSTM biometrics, Federated Learning & DP.",
+      "accent": "cobalt",
+      "style": "paper"
     },
     {
-      "label": "Full-Stack & WebXR",
-      "accent": "violet",
+      "index": "02",
       "title": "Full-Stack & 3D WebXR",
-      "lines": [
-        "Interactive 3D/WebXR spatial apps,",
-        "polyglot microservices (JS/Java/Go)",
-        "and containerized web platforms."
-      ]
+      "summary": "Spatial web apps, microservices & Docker.",
+      "accent": "ochre",
+      "style": "paper"
     },
     {
-      "label": "Indie Game Dev",
-      "accent": "emerald",
-      "title": "Game Dev & Shaders",
-      "lines": [
-        "2D mobile simulation systems in",
-        "Unity & C#, custom HLSL/ShaderLab",
-        "effects & indie releases on itch.io."
-      ]
+      "index": "03",
+      "title": "Indie Game Dev",
+      "summary": "Unity 2D/3D simulations & HLSL shaders.",
+      "accent": "crimson",
+      "style": "invert"
     }
   ],
   "links": [
@@ -41,21 +39,24 @@
       "label": "Email",
       "sub": "valentinus.marvel06@gmail.com",
       "url": "mailto:valentinus.marvel06@gmail.com",
-      "accent": "coral"
+      "accent": "crimson",
+      "surface": "paper"
     },
     {
       "id": "itch",
       "label": "itch.io",
       "sub": "valentinusmarvel.itch.io",
       "url": "https://valentinusmarvel.itch.io",
-      "accent": "emerald"
+      "accent": "jade",
+      "surface": "invert"
     },
     {
       "id": "kaggle",
       "label": "Kaggle",
       "sub": "valentinusmarvel06",
       "url": "https://www.kaggle.com/valentinusmarvel06",
-      "accent": "cyan"
+      "accent": "cobalt",
+      "surface": "paper_alt"
     }
   ],
   "featured_projects": [
@@ -63,41 +64,52 @@
       "id": "ai-biometrics",
       "repo": "Projek-Keamanan-Informasi",
       "title": "Keystroke Biometrics & Privacy ML",
-      "badge": "PUBLIC · AI & PRIVACY",
-      "accent": "cyan",
+      "status": "Public repository",
+      "layout": "wide",
+      "theme": "invert",
+      "accent": "crimson",
+      "art": "waveform",
       "url": "https://github.com/ValentinusMarvel/Projek-Keamanan-Informasi",
       "lines": [
         "Deep learning (LSTM) keystroke dynamics",
         "combining Federated Learning, Differential",
-        "Privacy & gradient-leakage / MIA defense."
+        "Privacy, and gradient-leakage / MIA defense."
       ],
       "tags": ["Python", "LSTM", "Fed. Learning", "DP"]
     },
     {
       "id": "anatomy-xr",
       "repo": "anatomy-xr",
-      "title": "Anatomy XR — 3D Dissection Lab",
-      "badge": "PRIVATE · CASE STUDY",
-      "accent": "violet",
+      "title": "Anatomy XR",
+      "subtitle": "3D Dissection Lab",
+      "status": "Private case study",
+      "layout": "compact",
+      "theme": "cobalt",
+      "accent": "cobalt",
+      "art": "prism",
       "url": "",
       "lines": [
-        "Interactive 3D & WebXR human anatomy",
-        "exhibition and virtual dissection lab built",
-        "for browser-native spatial exploration."
+        "Interactive 3D & WebXR human",
+        "anatomy exhibition built for",
+        "browser-native spatial study."
       ],
-      "tags": ["TypeScript", "WebXR / 3D", "Rust", "Docker"]
+      "tags": ["TypeScript", "WebXR", "Rust", "Docker"]
     },
     {
       "id": "shrimpquest",
       "repo": "ShrimpQuest",
-      "title": "ShrimpQuest — 2D Farming Sim",
-      "badge": "PRIVATE · GAME DEV",
-      "accent": "emerald",
+      "title": "ShrimpQuest",
+      "subtitle": "2D Farming Sim",
+      "status": "Indie game",
+      "layout": "compact",
+      "theme": "ochre",
+      "accent": "ochre",
+      "art": "pond",
       "url": "https://valentinusmarvel.itch.io",
       "lines": [
-        "2D mobile simulation game for shrimp",
-        "farming & resource management with",
-        "custom ShaderLab and HLSL visuals."
+        "Mobile 2D shrimp-farming and",
+        "resource sim crafted in Unity",
+        "with custom HLSL shaders."
       ],
       "tags": ["C#", "Unity", "HLSL", "2D Sim"]
     },
@@ -105,38 +117,51 @@
       "id": "snake-arena",
       "repo": "snake-arena-microservices",
       "title": "Snake Arena Microservices",
-      "badge": "PUBLIC · DISTRIBUTED",
-      "accent": "amber",
+      "status": "Public repository",
+      "layout": "wide",
+      "theme": "paper",
+      "accent": "jade",
+      "art": "mesh",
       "url": "https://github.com/ValentinusMarvel/snake-arena-microservices",
       "lines": [
         "Real-time multiplayer arena architected",
         "with polyglot JavaScript & Java services",
-        "orchestrated in Docker containers."
+        "orchestrated inside Docker containers."
       ],
       "tags": ["JavaScript", "Java", "Docker", "Realtime"]
     }
   ],
   "tech_stack": [
     {
-      "category": "AI, ML & Data",
-      "accent": "cyan",
-      "items": ["Python", "PyTorch", "Jupyter", "LSTM / Deep Learning", "Federated Learning", "Differential Privacy", "Kaggle"]
+      "category": "AI & Privacy ML",
+      "accent": "crimson",
+      "items": ["Python", "PyTorch", "Jupyter", "LSTM", "Federated Learning", "Differential Privacy", "Kaggle"]
     },
     {
-      "category": "Frontend, 3D & WebXR",
-      "accent": "violet",
-      "items": ["TypeScript", "JavaScript", "Three.js / WebXR", "HTML5 & CSS3", "Laravel Blade"]
+      "category": "Web & Spatial 3D",
+      "accent": "cobalt",
+      "items": ["TypeScript", "JavaScript", "Three.js", "WebXR", "HTML5 & CSS3", "Laravel Blade"]
     },
     {
-      "category": "Backend & Infrastructure",
-      "accent": "amber",
+      "category": "Backend & Infra",
+      "accent": "ochre",
       "items": ["Java", "Go", "PHP / Laravel", "Rust", "Kotlin", "PostgreSQL", "Docker"]
     },
     {
-      "category": "Game Dev & Graphics",
-      "accent": "emerald",
+      "category": "Game & Shaders",
+      "accent": "jade",
       "items": ["C#", "Unity", "HLSL", "ShaderLab", "2D/3D Simulation", "itch.io"]
     }
+  ],
+  "sticker_highlights": [
+    {"label": "PyTorch", "accent": "crimson", "rotate": -5, "x": 22, "y": 44},
+    {"label": "Unity C#", "accent": "jade", "rotate": 3, "x": 124, "y": 38},
+    {"label": "WebXR 3D", "accent": "cobalt", "rotate": -3, "x": 226, "y": 48},
+    {"label": "Privacy ML", "accent": "invert", "rotate": 4, "x": 38, "y": 98},
+    {"label": "HLSL Shaders", "accent": "ochre", "rotate": -4, "x": 152, "y": 96},
+    {"label": "TypeScript", "accent": "cobalt", "rotate": 2, "x": 20, "y": 152},
+    {"label": "Docker", "accent": "paper", "rotate": -5, "x": 136, "y": 150},
+    {"label": "Microservices", "accent": "crimson", "rotate": 3, "x": 224, "y": 148}
   ],
   "private_language_snapshot": {
     "TypeScript": 542030,
