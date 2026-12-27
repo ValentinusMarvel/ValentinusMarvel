@@ -185,14 +185,17 @@
     }
   ],
   "sticker_highlights": [
-    {"label": "PyTorch", "accent": "crimson", "rotate": -5, "x": 22, "y": 44},
-    {"label": "Unity C#", "accent": "jade", "rotate": 3, "x": 124, "y": 38},
-    {"label": "WebXR 3D", "accent": "cobalt", "rotate": -3, "x": 226, "y": 48},
-    {"label": "Privacy ML", "accent": "invert", "rotate": 4, "x": 38, "y": 98},
-    {"label": "HLSL Shaders", "accent": "ochre", "rotate": -4, "x": 152, "y": 96},
-    {"label": "TypeScript", "accent": "cobalt", "rotate": 2, "x": 20, "y": 152},
-    {"label": "Docker", "accent": "paper", "rotate": -5, "x": 136, "y": 150},
-    {"label": "Microservices", "accent": "crimson", "rotate": 3, "x": 224, "y": 148}
+    {"label": "PyTorch", "accent": "crimson", "rotate": -4, "x": 18, "y": 42},
+    {"label": "Rust", "accent": "ochre", "rotate": 4, "x": 100, "y": 38},
+    {"label": "Unity C#", "accent": "jade", "rotate": -2, "x": 162, "y": 44},
+    {"label": "WebXR 3D", "accent": "cobalt", "rotate": 3, "x": 250, "y": 38},
+    {"label": "C / C++", "accent": "invert", "rotate": 3, "x": 28, "y": 96},
+    {"label": "Privacy ML", "accent": "crimson", "rotate": -3, "x": 116, "y": 92},
+    {"label": "HLSL Shaders", "accent": "ochre", "rotate": 4, "x": 224, "y": 98},
+    {"label": "Go", "accent": "cobalt", "rotate": -5, "x": 20, "y": 152},
+    {"label": "TypeScript", "accent": "paper", "rotate": 2, "x": 70, "y": 148},
+    {"label": "Docker", "accent": "invert", "rotate": -4, "x": 172, "y": 154},
+    {"label": "Verilog", "accent": "jade", "rotate": 3, "x": 248, "y": 148}
   ],
   "private_language_snapshot": {
     "TypeScript": 542030,
