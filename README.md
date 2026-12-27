@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/masthead-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/generated/masthead-light.svg" />
-    <img alt="Valentinus Marvel Swiss Editorial Masthead" src="./assets/generated/masthead-light.svg" width="100%" />
+    <img alt="Valentinus Marvel" src="./assets/generated/masthead-light.svg" width="100%" />
   </picture>
 </p>
 
@@ -78,10 +78,20 @@
 </p>
 
 <p align="center">
+  <a href="https://tinkerverse-dev.github.io/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-tinkerverse-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/generated/project-tinkerverse-light.svg" />
+      <img alt="TinkerVerse Public Systems Organization" src="./assets/generated/project-tinkerverse-light.svg" width="100%" />
+    </picture>
+  </a>
+</p>
+
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/sec-stack-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/generated/sec-stack-light.svg" />
-    <img alt="02 Tech Stack Specimen" src="./assets/generated/sec-stack-light.svg" width="100%" />
+    <img alt="02 Tech Stack" src="./assets/generated/sec-stack-light.svg" width="100%" />
   </picture>
 </p>
 
@@ -89,7 +99,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/stack-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/generated/stack-light.svg" />
-    <img alt="Tech Stack Specimen and Core Tools" src="./assets/generated/stack-light.svg" width="100%" />
+    <img alt="Tech Stack and Core Tools" src="./assets/generated/stack-light.svg" width="100%" />
   </picture>
 </p>
 
@@ -97,7 +107,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/sec-analytics-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/generated/sec-analytics-light.svg" />
-    <img alt="03 Live GitHub Telemetry" src="./assets/generated/sec-analytics-light.svg" width="100%" />
+    <img alt="03 GitHub Activity" src="./assets/generated/sec-analytics-light.svg" width="100%" />
   </picture>
 </p>
 
@@ -105,7 +115,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/analytics-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/generated/analytics-light.svg" />
-    <img alt="Live GitHub Telemetry and Language Footprint" src="./assets/generated/analytics-light.svg" width="100%" />
+    <img alt="GitHub Activity and Language Footprint" src="./assets/generated/analytics-light.svg" width="100%" />
   </picture>
 </p>
 

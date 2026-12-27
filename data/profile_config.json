@@ -139,6 +139,29 @@
       "tags": ["JavaScript", "Java", "Docker", "Realtime"]
     }
   ],
+  "featured_org": {
+    "id": "tinkerverse",
+    "org": "tinkerverse-dev",
+    "title": "TinkerVerse",
+    "subtitle": "40 standalone systems / 9 languages / 0 alerts",
+    "status": "Public organization",
+    "accent": "cobalt",
+    "catalog_url": "https://tinkerverse-dev.github.io/",
+    "org_url": "https://github.com/tinkerverse-dev",
+    "lines": [
+      "Standalone OS kernels, containers, TCP/IP stacks, browsers, and",
+      "RISC-V cores verified with Linux CI, CodeQL, MIT, and SLSA."
+    ],
+    "tags": ["x86 OS", "Go Docker", "C11 TCP/IP", "Rust Browser", "RISC-V", "NumPy LLM"],
+    "domains": [
+      {"label": "OS & Hardware", "accent": "crimson"},
+      {"label": "Storage & Consensus", "accent": "cobalt"},
+      {"label": "Systems & Net", "accent": "ochre"},
+      {"label": "Compilers & Web", "accent": "jade"},
+      {"label": "Graphics & Games", "accent": "cobalt"},
+      {"label": "ML & Spatial", "accent": "crimson"}
+    ]
+  },
   "tech_stack": [
     {
       "category": "AI & Privacy ML",
@@ -153,7 +176,7 @@
     {
       "category": "Backend & Infra",
       "accent": "ochre",
-      "items": ["Java", "Go", "PHP / Laravel", "Rust", "Kotlin", "PostgreSQL", "Docker"]
+      "items": ["C / C++", "Go", "Rust", "Java", "Verilog", "PHP", "Kotlin", "PostgreSQL", "Docker"]
     },
     {
       "category": "Game & Shaders",

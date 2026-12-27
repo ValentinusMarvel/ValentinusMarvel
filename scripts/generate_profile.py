@@ -1030,6 +1030,80 @@ def render_project_card(proj: dict[str, Any], metrics: dict[str, Any], mode: str
 """
 
 
+def render_org_card(org: dict[str, Any], mode: str) -> str:
+    t = THEMES[mode]
+    w, h = 880, 216
+    split_x = 536
+    acc = t["accents"][org["accent"]]
+
+    lines_svg = "".join(
+        f'<text x="24" y="{101 + i * 18}" font-family="{FONT_SANS}" font-size="11.8" fill="{t["ink_sub"]}">{esc(line)}</text>'
+        for i, line in enumerate(org["lines"])
+    )
+
+    tag_svgs: list[str] = []
+    tx = 24.0
+    ty = 172.0
+    max_tx = 516.0 - 78.0
+    for tag in org["tags"]:
+        tw = approx_w(tag, 9.4, mono=True) + 12
+        if tx + tw > max_tx:
+            break
+        tag_svgs.append(
+            f'<g transform="translate({tx:.1f},{ty:.1f})">'
+            f'<rect width="{tw:.1f}" height="22" rx="1" fill="{t["paper_alt"]}" stroke="{t["rule_soft"]}" stroke-width="1"/>'
+            f'<text x="{tw / 2:.1f}" y="14.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.4" font-weight="600" fill="{t["ink_sub"]}">{esc(tag)}</text>'
+            f"</g>"
+        )
+        tx += tw + 5
+
+    domain_svgs: list[str] = []
+    for i, dom in enumerate(org["domains"]):
+        col = i % 2
+        row = i // 2
+        cx = 554 + col * 160
+        cy = 44 + row * 46
+        dom_acc = t["accents"][dom["accent"]]
+        domain_svgs.append(
+            f"<g>"
+            f'<rect x="{cx}" y="{cy}" width="148" height="36" rx="1" fill="{t["paper"]}" stroke="{t["rule_soft"]}" stroke-width="1"/>'
+            f'<rect x="{cx + 10}" y="{cy + 15}" width="6" height="6" fill="{dom_acc["bg"]}"/>'
+            f'<text x="{cx + 22}" y="{cy + 21.5}" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" fill="{t["ink"]}">{esc(dom["label"])}</text>'
+            f"</g>"
+        )
+
+    top_meta = f"{org['org']} / {org['status']}"
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(org['title'])}">
+  <defs>
+    <clipPath id="org-{esc(org['id'])}">
+      <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="2"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#org-{esc(org['id'])})">
+    <rect width="{w}" height="{h}" fill="{t['paper']}"/>
+    <rect x="{split_x}" y="0" width="{w - split_x}" height="{h}" fill="{t['paper_alt']}"/>
+    <line x1="{split_x}" y1="0" x2="{split_x}" y2="{h}" stroke="{t['rule_soft']}" stroke-width="1"/>
+
+    <text x="24" y="28" font-family="{FONT_MONO}" font-size="10.2" font-weight="600" fill="{t['ink_muted']}">{esc(top_meta)}</text>
+    <text x="24" y="56" font-family="{FONT_SANS}" font-size="21" font-weight="800" letter-spacing="-0.5" fill="{t['ink']}">{esc(org['title'])}</text>
+    <text x="24" y="75" font-family="{FONT_MONO}" font-size="10.6" font-weight="600" fill="{acc['ink']}">{esc(org['subtitle'])}</text>
+    {lines_svg}
+
+    <line x1="24" y1="158" x2="516" y2="158" stroke="{t['rule_soft']}" stroke-width="1"/>
+    {''.join(tag_svgs)}
+    <text x="516" y="187" text-anchor="end" font-family="{FONT_MONO}" font-size="10.8" font-weight="700" fill="{acc['ink']}">Catalog</text>
+
+    <text x="554" y="24" font-family="{FONT_MONO}" font-size="9.0" font-weight="700" fill="{t['ink_muted']}">SYSTEMS MATRIX</text>
+    <text x="862" y="24" text-anchor="end" font-family="{FONT_MONO}" font-size="9.0" font-weight="700" fill="{t['ink_muted']}">40 PROJECTS</text>
+    {''.join(domain_svgs)}
+    <text x="554" y="198" font-family="{FONT_MONO}" font-size="9.0" font-weight="700" fill="{t['ink_muted']}">9 LANGUAGES</text>
+    <text x="862" y="198" text-anchor="end" font-family="{FONT_MONO}" font-size="9.0" font-weight="700" fill="{t['ink_muted']}">CI + SLSA</text>
+  </g>
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="2" fill="none" stroke="{t['rule']}" stroke-width="1.5"/>
+</svg>
+"""
+
+
 def render_tech_stack(config: dict[str, Any], mode: str) -> str:
     t = THEMES[mode]
     w, h = 880, 240
@@ -1048,7 +1122,7 @@ def render_tech_stack(config: dict[str, Any], mode: str) -> str:
             f'<rect x="20" y="{ry + 16:.1f}" width="9" height="9" fill="{acc["bg"]}"/>'
             f'<text x="38" y="{ry + 25:.1f}" font-family="{FONT_SANS}" font-size="13.5" font-weight="700" fill="{t["ink"]}">{esc(grp["category"])}</text>'
             f'<text x="{split_x - 20}" y="{ry + 24:.1f}" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" fill="{t["ink_muted"]}">0{idx + 1}</text>'
-            f'<text x="38" y="{ry + 45:.1f}" font-family="{FONT_MONO}" font-size="10.6" fill="{t["ink_sub"]}">{esc(items_str)}</text>'
+            f'<text x="38" y="{ry + 45:.1f}" font-family="{FONT_MONO}" font-size="10.0" fill="{t["ink_sub"]}">{esc(items_str)}</text>'
             f"</g>"
         )
 
@@ -1078,7 +1152,8 @@ def render_tech_stack(config: dict[str, Any], mode: str) -> str:
             f"</g>"
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Tech Stack Specimen and Core Tools">
+    total_tools = sum(len(grp["items"]) for grp in config["tech_stack"])
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Tech Stack and Core Tools">
   <defs>
     <clipPath id="stk-clip">
       <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="2"/>
@@ -1098,7 +1173,7 @@ def render_tech_stack(config: dict[str, Any], mode: str) -> str:
     <line x1="{split_x}" y1="0" x2="{split_x}" y2="{h}" stroke="{t['rule']}" stroke-width="1.2"/>
     <text x="{split_x + 20}" y="24" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{t['ink_muted']}">Core tools</text>
     {''.join(stickers_svg)}
-    <text x="{w - 18}" y="{h - 14}" text-anchor="end" font-family="{FONT_MONO}" font-size="10" fill="{t['ink_muted']}">4 disciplines, 25 tools</text>
+    <text x="{w - 18}" y="{h - 14}" text-anchor="end" font-family="{FONT_MONO}" font-size="10" fill="{t['ink_muted']}">{len(config['tech_stack'])} disciplines, {total_tools} tools</text>
   </g>
 
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="2" fill="none" stroke="{t['rule']}" stroke-width="1.5"/>
@@ -1654,9 +1729,14 @@ def main() -> int:
             (OUT_DIR / f"project-{proj['id']}-{mode}.svg").write_text(
                 render_project_card(proj, metrics, mode), encoding="utf-8"
             )
+        if config.get("featured_org"):
+            org = config["featured_org"]
+            (OUT_DIR / f"project-{org['id']}-{mode}.svg").write_text(
+                render_org_card(org, mode), encoding="utf-8"
+            )
 
     print(
-        f"Generated Swiss Editorial Pop-Ink SVGs for @{config['username']} "
+        f"Generated profile SVGs for @{config['username']} "
         f"(contribs={metrics['total_contributions']}, active_days={metrics['active_days']}, "
         f"streak={metrics['current_streak']}/{metrics['longest_streak']}, "
         f"private_scope={metrics['has_private_scope']})."
