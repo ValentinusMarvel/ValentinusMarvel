@@ -1,12 +1,12 @@
 {
-  "updated_date": "2026-12-27",
-  "total_contributions": 1018,
-  "total_commits": 889,
-  "total_prs": 113,
-  "repo_count": 10,
+  "updated_date": "2026-12-28",
+  "total_contributions": 1041,
+  "total_commits": 899,
+  "total_prs": 120,
+  "repo_count": 11,
   "total_stars": 2,
   "followers": 5,
-  "current_streak": 3,
+  "current_streak": 4,
   "longest_streak": 9,
   "weekly_16": [
     8,
@@ -24,48 +24,48 @@
     4,
     96,
     180,
-    4
+    27
   ],
   "top_languages": [
     {
       "name": "TypeScript",
-      "bytes": 638997,
-      "pct": 20.654021217823697
+      "bytes": 645953,
+      "pct": 20.551213468832742
+    },
+    {
+      "name": "Python",
+      "bytes": 628991,
+      "pct": 20.011561694077702
     },
     {
       "name": "C#",
       "bytes": 617292,
-      "pct": 19.952459973353278
-    },
-    {
-      "name": "Python",
-      "bytes": 587673,
-      "pct": 18.995097959993718
+      "pct": 19.639354046815637
     },
     {
       "name": "PHP",
       "bytes": 541515,
-      "pct": 17.503153066086067
+      "pct": 17.228483127371437
     },
     {
       "name": "JavaScript",
       "bytes": 269434,
-      "pct": 8.708797620024992
+      "pct": 8.572133962937675
     },
     {
       "name": "CSS",
-      "bytes": 195267,
-      "pct": 6.31153004026745
+      "bytes": 196317,
+      "pct": 6.245891844392451
     },
     {
       "name": "Java",
       "bytes": 146762,
-      "pct": 4.743724089424898
+      "pct": 4.669282735915509
     },
     {
       "name": "ShaderLab",
       "bytes": 96874,
-      "pct": 3.1312160330259027
+      "pct": 3.0820791196568527
     }
   ],
   "repo_stars": {
@@ -78,10 +78,11 @@
     "anatomy-xr": 0,
     "itch-profile": 0,
     "ValentinusMarvel": 0,
-    "valentinusmarvel.github.io": 0
+    "valentinusmarvel.github.io": 0,
+    "macos-mc-gl46-metal": 0
   },
   "has_private_scope": true,
   "grid_weeks": 53,
-  "active_days": 74,
+  "active_days": 75,
   "max_day": 118
 }
